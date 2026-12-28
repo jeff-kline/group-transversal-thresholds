@@ -22,7 +22,7 @@ theorem quotient_obstruction [Fintype G] {Q : Type v} [Group Q] [Fintype Q]
 /-- Addition modulo any even integer at least six, in multiplicative notation. -/
 theorem even_cyclic (k m : ℕ) (hk : 3 ≤ k) (hm : 2 ≤ m) (hlt : m < 3 * k / 2) :
     Obstruction (Multiplicative (ZMod (2 * k))) m := by
-  letI : NeZero (2 * k) := ⟨by omega⟩
+  let : NeZero (2 * k) := ⟨by omega⟩
   let q := ZMod.castHom (dvd_mul_right 2 k) (ZMod 2)
   let φ := AddMonoidHom.toMultiplicative q.toAddMonoidHom
   have hs : Function.Surjective φ := by
