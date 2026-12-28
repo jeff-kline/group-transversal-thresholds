@@ -15,6 +15,7 @@ def WeightObstruction (c : G → ℕ) (m : ℕ) : Prop :=
   ∃ X Y Z : Finset G, X.card = m ∧ Y.card = m ∧ Z.card = m ∧
     Compatible X Y Z ∧ mass c X + mass c Y < mass c Z
 
+omit [Group G] in
 /-- Reindex a charge along either of the two bijections of a transversal. -/
 theorem reindex_mass (c : G → ℕ) {X Y : Finset G} {f : G → G}
     (hb : Set.BijOn f (↑X : Set G) ↑Y) :

@@ -60,7 +60,7 @@ theorem adjust_one (c : G → ℕ) {K : ℕ} (cap : ∀ x, c x ≤ K) {S : Finse
   have he : insert x T = S := Finset.insert_erase hx
   refine ⟨insert (x * a) T, ?_, ?_, ?_⟩
   · rw [← he, Finset.card_insert_of_notMem hnot, Finset.card_insert_of_notMem hxt]
-  · change (∑ z ∈ insert (x * a) T, c z) + c x ≤ (∑ z ∈ S, c z) + 1
+  · unfold mass
     rw [← he, Finset.sum_insert hnot, Finset.sum_insert hxt]
     have hc := cap (x * a)
     omega
