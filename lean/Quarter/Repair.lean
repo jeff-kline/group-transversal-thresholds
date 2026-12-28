@@ -93,7 +93,7 @@ theorem repair (H : Subgroup G) {S Z : Finset G} {x y : G}
 
 theorem from_deficit (H : Subgroup G) {S Z : Finset G} {m : ℕ} {x : G}
     (hx : x ∈ S) (hsm : S.card = m) (hzm : Z.card = m)
-    (hgap : 2 * load H S + 2 < load H Z + cost H x) : Obstruction G m := by
+    (hgap : 2 * load H S + 2 < load H Z + cost H x) : ParityObstruction H m := by
   have hex : ∃ y : G, y ∉ S := by
     by_contra! hc
     have hsub : Z ⊆ S := fun z _ => hc z
@@ -104,8 +104,6 @@ theorem from_deficit (H : Subgroup G) {S Z : Finset G} {m : ℕ} {x : G}
   obtain ⟨y, hy⟩ := hex
   obtain ⟨X, Y, hX, hY, hl, hC⟩ := repair (Z := Z) H hx hy
   refine ⟨X, Y, Z, hX.trans hsm, hY.trans hsm, hzm, hC, ?_⟩
-  intro ht
-  have := parity_bound H ht
   omega
 
 end Quarter

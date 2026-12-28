@@ -35,7 +35,7 @@ a positive deficit. Above half size, start the repair at an odd input. -/
 theorem large_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     (he : E.card = k) (ho : O.card = k)
     (ein : ∀ x ∈ E, x ∈ H) (out : ∀ x ∈ O, x ∉ H)
-    (hk : 3 ≤ k) (hm : k ≤ m) (hgap : 2 * m + 1 < 3 * k) : Obstruction G m := by
+    (hk : 3 ≤ k) (hm : k ≤ m) (hgap : 2 * m + 1 < 3 * k) : ParityObstruction H m := by
   obtain ⟨B, hb, hbc⟩ := Finset.exists_subset_card_eq (show m - k ≤ O.card by omega)
   obtain ⟨D, hd, hdc⟩ := Finset.exists_subset_card_eq (show m - k ≤ E.card by omega)
   have hdj : Disjoint E O := Finset.disjoint_left.mpr (fun _ hx hy => out _ hy (ein _ hx))
@@ -65,7 +65,7 @@ theorem large_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
 theorem small_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     (he : E.card = k) (ho : O.card = k)
     (ein : ∀ x ∈ E, x ∈ H) (out : ∀ x ∈ O, x ∉ H)
-    (hm : 3 ≤ m) (hsmall : m ≤ k) : Obstruction G m := by
+    (hm : 3 ≤ m) (hsmall : m ≤ k) : ParityObstruction H m := by
   obtain ⟨S, hs, hsc⟩ := Finset.exists_subset_card_eq (show m ≤ E.card by omega)
   obtain ⟨Z, hz, hzc⟩ := Finset.exists_subset_card_eq (show m ≤ O.card by omega)
   have inside : ∀ x ∈ S, x ∈ H := fun x hx => ein x (hs hx)

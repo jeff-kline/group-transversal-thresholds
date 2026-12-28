@@ -62,4 +62,15 @@ theorem parity_bound (H : Subgroup G) {X Y Z : Finset G} (ht : HasTransversal X 
   · simp only [cost, ite_eq_right hx]
     split_ifs <;> omega
 
+/-- A compatible triple whose symbol list contains more odd labels
+than the two input lists together can supply. -/
+def ParityObstruction (H : Subgroup G) (m : ℕ) : Prop :=
+  ∃ X Y Z : Finset G, X.card = m ∧ Y.card = m ∧ Z.card = m ∧
+    Compatible X Y Z ∧ load H X + load H Y < load H Z
+
+theorem ParityObstruction.obstruction {H : Subgroup G} {m : ℕ}
+    (h : ParityObstruction H m) : Obstruction G m := by
+  obtain ⟨X, Y, Z, hx, hy, hz, hc, hlt⟩ := h
+  exact ⟨X, Y, Z, hx, hy, hz, hc, fun ht => (Nat.not_le_of_lt hlt) (parity_bound H ht)⟩
+
 end Quarter
