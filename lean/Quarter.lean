@@ -6,3 +6,4 @@ public import Quarter.Applications
 public import Quarter.ParityLimit
 public import Quarter.ProductOne
 public import Quarter.Three
+public import Quarter.General
