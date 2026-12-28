@@ -7,3 +7,5 @@ public import Quarter.ParityLimit
 public import Quarter.ProductOne
 public import Quarter.Three
 public import Quarter.General
+public import Quarter.Threshold
+public import Quarter.Paper

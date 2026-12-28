@@ -28,13 +28,13 @@ the second factor is trivial or some member of S moves out under it.
 If xg stays inside, route x through the omitted y. The second translation
 then carries y into S and must carry some member out by injectivity. -/
 theorem split_correction {S : Finset G} {y : G} (hy : y ∉ S) (x g : G) :
-    ∃ a b : G, x * a ∉ S ∧ (b = 1 ∨ ∃ t ∈ S, t * b ∉ S) ∧ a * b = g := by
+    ∃ a b : G, x * a ∉ S ∧ (b = 1 ∨ x * a = y ∧ ∃ t ∈ S, t * b ∉ S) ∧ a * b = g := by
   by_cases h : x * g ∈ S
   · let a := x⁻¹ * y
     let b := a⁻¹ * g
     have hxa : x * a = y := by simp [a]
     have hyb : y * b = x * g := by rw [← hxa, mul_assoc]; simp [b]
-    refine ⟨a, b, by rwa [hxa], Or.inr ?_, by simp [b]⟩
+    refine ⟨a, b, by rwa [hxa], Or.inr ⟨hxa, ?_⟩, by simp [b]⟩
     by_contra! hc
     have hsub : (insert y S).image (fun t => t * b) ⊆ S := by
       intro z hz
@@ -48,10 +48,10 @@ theorem split_correction {S : Finset G} {y : G} (hy : y ∉ S) (x g : G) :
     omega
   · exact ⟨g, 1, h, Or.inl rfl, mul_one _⟩
 
-/-- A replacement incurs at most K units, less the cost of the old label. -/
-theorem adjust_one (c : G → ℕ) {K : ℕ} (cap : ∀ x, c x ≤ K) {S : Finset G} {x a : G}
+/-- A replacement changes the weight by the difference in costs. -/
+theorem adjust_one (c : G → ℕ) {S : Finset G} {x a : G}
     (hx : x ∈ S) (hnew : x * a ∉ S) :
-    ∃ T : Finset G, T.card = S.card ∧ mass c T + c x ≤ mass c S + K ∧
+    ∃ T : Finset G, T.card = S.card ∧ mass c T + c x = mass c S + c (x * a) ∧
       ∀ (A : Type u) [CommGroup A] (π : G →* A),
         (∏ t ∈ T, π t) = (∏ s ∈ S, π s) * π a := by
   let T := S.erase x
@@ -62,28 +62,31 @@ theorem adjust_one (c : G → ℕ) {K : ℕ} (cap : ∀ x, c x ≤ K) {S : Finse
   · rw [← he, Finset.card_insert_of_notMem hnot, Finset.card_insert_of_notMem hxt]
   · unfold mass
     rw [← he, Finset.sum_insert hnot, Finset.sum_insert hxt]
-    have hc := cap (x * a)
     omega
   · intro A _ π
     rw [← he, Finset.prod_insert hnot, Finset.prod_insert hxt, map_mul]
     ac_rfl
 
 /-- With identical input lists, one can correct their total in every
-abelian image at once. A high-cost initial label x improves the bound. -/
+abelian image at once. The estimate improves for a cheap omitted label y. -/
 theorem repair (c : G → ℕ) {K : ℕ} (cap : ∀ x, c x ≤ K) {S Z : Finset G} {x y : G}
     (hx : x ∈ S) (hy : y ∉ S) :
     ∃ X Y : Finset G, X.card = S.card ∧ Y.card = S.card ∧
-      mass c X + mass c Y + c x ≤ 2 * mass c S + 2 * K ∧ Compatible X Y Z := by
+      mass c X + mass c Y + c x ≤ 2 * mass c S + K + c y ∧ Compatible X Y Z := by
   obtain ⟨u, hu⟩ := lift_product S
   obtain ⟨w, hw⟩ := lift_product Z
   obtain ⟨a, b, ha, hb, hab⟩ := split_correction hy x ((u * u)⁻¹ * w)
-  obtain ⟨X, hcx, hlx, hpx⟩ := adjust_one c cap hx ha
-  have hex : ∃ Y : Finset G, Y.card = S.card ∧ mass c Y ≤ mass c S + K ∧
+  obtain ⟨X, hcx, hlx, hpx⟩ := adjust_one c hx ha
+  have hex : ∃ Y : Finset G, Y.card = S.card ∧
+      mass c Y + c (x * a) ≤ mass c S + K + c y ∧
       ∀ (A : Type u) [CommGroup A] (π : G →* A),
         (∏ t ∈ Y, π t) = (∏ s ∈ S, π s) * π b := by
-    rcases hb with rfl | ⟨t, ht, hnew⟩
-    · exact ⟨S, rfl, by omega, by intros; simp⟩
-    obtain ⟨Y, hc, hl, hp⟩ := adjust_one c cap ht hnew
+    rcases hb with rfl | ⟨hxa, t, ht, hnew⟩
+    · have := cap (x * a)
+      exact ⟨S, rfl, by omega, by intros; simp⟩
+    obtain ⟨Y, hc, hl, hp⟩ := adjust_one c ht hnew
+    have := cap (t * b)
+    rw [hxa]
     exact ⟨Y, hc, by omega, hp⟩
   obtain ⟨Y, hcy, hly, hpy⟩ := hex
   refine ⟨X, Y, hcx, hcy, by omega, ?_⟩
@@ -103,6 +106,7 @@ theorem weighted_deficit (c : G → ℕ) {K : ℕ} (cap : ∀ x, c x ≤ K) {S Z
     omega
   obtain ⟨y, hy⟩ := hex
   obtain ⟨X, Y, hX, hY, hl, hC⟩ := repair (Z := Z) c cap hx hy
+  have := cap y
   refine ⟨X, Y, Z, hX.trans hsm, hY.trans hsm, hzm, hC, ?_⟩
   omega
 
