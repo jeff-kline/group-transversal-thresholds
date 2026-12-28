@@ -16,4 +16,4 @@
 
 **Prose.** The author approved, in dated entries kept with the release workspace: the title, the abstract (which is also the README introduction) and the rewritten Section 1, all on 28 December 2026. Earlier drafts went through process-separated Claude reviews and Codex checks, filed in [audit/reviews/](audit/reviews/).
 
-The primary object is a proof. The release has no numerical experiment or computer certificate. No independent human expert has examined the manuscript. The repository is a private GitHub repository, jeff-kline/group-transversal-thresholds, controlled by the author; it is not yet public.
+The primary object is a proof. The release has no numerical experiment or computer certificate. No independent human expert has examined the manuscript. The repository is a public GitHub repository, [jeff-kline/group-transversal-thresholds](https://github.com/jeff-kline/group-transversal-thresholds), controlled by the author; it was made public on 28 December 2026, with the author's approval, before any tag.
