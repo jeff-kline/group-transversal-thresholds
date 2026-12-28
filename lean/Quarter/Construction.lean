@@ -36,8 +36,8 @@ theorem large_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     (he : E.card = k) (ho : O.card = k)
     (ein : ∀ x ∈ E, x ∈ H) (out : ∀ x ∈ O, x ∉ H)
     (hm : k ≤ m) (hgap : 2 * m + 2 < 3 * k) : Obstruction G m := by
-  obtain ⟨B, hb, hbc⟩ := Finset.exists_subset_cardinality_eq (show m - k ≤ O.card by omega)
-  obtain ⟨D, hd, hdc⟩ := Finset.exists_subset_cardinality_eq (show m - k ≤ E.card by omega)
+  obtain ⟨B, hb, hbc⟩ := Finset.exists_subset_card_eq (show m - k ≤ O.card by omega)
+  obtain ⟨D, hd, hdc⟩ := Finset.exists_subset_card_eq (show m - k ≤ E.card by omega)
   have hdj : Disjoint E O := Finset.disjoint_left.mpr (fun hx hy => out _ hy (ein _ hx))
   have hEB : Disjoint E B := hdj.mono_right hb
   have hOD : Disjoint O D := hdj.symm.mono_right hd
@@ -63,8 +63,8 @@ theorem small_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     (he : E.card = k) (ho : O.card = k)
     (ein : ∀ x ∈ E, x ∈ H) (out : ∀ x ∈ O, x ∉ H)
     (hm : 3 ≤ m) (hsmall : m ≤ k) : Obstruction G m := by
-  obtain ⟨S, hs, hsc⟩ := Finset.exists_subset_cardinality_eq (show m ≤ E.card by omega)
-  obtain ⟨Z, hz, hzc⟩ := Finset.exists_subset_cardinality_eq (show m ≤ O.card by omega)
+  obtain ⟨S, hs, hsc⟩ := Finset.exists_subset_card_eq (show m ≤ E.card by omega)
+  obtain ⟨Z, hz, hzc⟩ := Finset.exists_subset_card_eq (show m ≤ O.card by omega)
   have inside : ∀ x ∈ S, x ∈ H := fun x hx => ein x (hs hx)
   have hls := load_inside H inside
   have hlz : load H Z = m := (load_outside H (S := Z) (fun x hx => out x (hz hx))).trans hzc
