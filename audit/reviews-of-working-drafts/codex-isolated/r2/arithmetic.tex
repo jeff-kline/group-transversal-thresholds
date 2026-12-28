@@ -1,0 +1,62 @@
+\secx{Obstructions at all smaller sizes}\label{lower}
+For $2\le m\le n/5$ put $1$ in $X_1$, choose $X_2$ arbitrarily and choose $X_3$ disjoint from $X_2^{-1}$. This isolates $1$. Write $D=|G'|$. If $m=2$, the other first-list entry has a prescribed image. If $D=1$ vary the last entry of $X_3$ so this image is nonzero. If $D>1$ any image has an available representative.
+
+For $m\ge3$ choose $m-2$ first-list entries including $1$. There is a prescribed sum $h$ for the last two images. If $D\ge2$ and no distinct unused pair realizes $h$, then in the involution $g\mapsto h-g$ on $A$ each two-element orbit contributes at most $D$ unused labels and each fixed point at most one. This contradicts having more than $n/2$ unused labels. If $D=1$ the unused set meets its reflection in more than $n/2$ points. Unless $G$ has exponent two, $2x=h$ has at most $n/2$ solutions. In exponent two vary the last entry of $X_3$ to ensure $h\ne0$. All variations have at least $n-2m+1$ choices.
+
+For the remaining sizes fix a quotient map $\psi:G\to\Z/p$. Assign the integer cost in $\{0,\ldots,p-1\}$ congruent to $\psi(x)$ in the first two parts, and to $\psi(x)-1$ in the third. Every edge costs at least $p-1$. Write $k=n/p$. Each cost occurs $k$ times per part, so the cheapest $m$ labels cost, with linear interpolation,
+\[
+ C(m)=k j(j-1)/2+j(m-kj),\qquad j=\lfloor m/k\rfloor .
+\]
+The deficit $F(m)=m(p-1)-3C(m)$ is concave. Its positive root occurs at $m=\rho_p n$. Indeed substitution gives $m/k=3/2,9/4$ for $p=2,3$ and $2u+1,(2u+1)(1+1/p)$ for $p=3u+1,3u+2$ with $p\ge5$, respectively.
+
+At $s=\lfloor\rho_p n\rfloor-20$ we have $F(s)\ge10p$ for large $n$. The slope in the last $21$ units before the root is at most $-p/2$. For $p\ge11$ use $j\ge (2/3-1/100)p-1$ away from breakpoints. For $p=2,3,5,7$ use $j\ge1,2,3,4$ respectively. Since $F(0)=0$, on $[n/5,s]$ we have $F(m)\ge(m/s)10p>2(p-1)$.
+
+Start with cheapest sets. With at most one change we can give $X_1$ trivial right stabilizer. If $k=1$ this is automatic. Otherwise $k\ge\sqrt n$. For even order this is immediate. In odd order, if $1<k<p$, a subgroup of order $p$ acts trivially on the kernel by conjugation, since all orbits have size below $p$. The resulting direct product would have a smaller prime quotient from the nontrivial solvable kernel. For $m\le k$ take $m-1$ labels of cost zero and one of cost one. For $m>k$ take $k-1$ of cost zero and the cheapest $m-k+1$ positive-cost elements. The multiplicities are nonconstant since in the second case $k-1>3k/4$ for large $n$. A stabilizing right translation therefore has zero quotient, and must fix the singleton or single omission within a fiber. It is the identity. If the total image is nonzero, lift its negative to $g\in G$. Replace some $x\in X_1$ by $xg\notin X_1$. This restores compatibility. The two changes cost at most $2(p-1)$, so the total cost is still too small.
+
+\secx{Product sets and plentiful solutions}\label{prod}
+We may take $0<\eps<1/20$. All constants below are uniform in $G$ and may depend on fixed density slack. We call three sets solution-free if their ordered product excludes $1$.
+\begin{lemma}[Small indices]\label{indices}
+Suppose $p\ge5$.
+Every proper subgroup has index at least $p$. The indices strictly between 1 and $3p$ are primes at least $p$, with at most one other possibility
+\[
+ d=3^a=2s+1,\qquad s\text{ prime},\qquad s\ge p,\qquad s\equiv1\pmod3.
+\]
+Thus distinct indices in this range are coprime.
+
+\end{lemma}
+\begin{proof}
+First take a maximal subgroup. On its cosets the faithful permutation image is solvable by \cite{ft} and primitive. A minimal nontrivial normal subgroup is elementary abelian and transitive by primitivity. As an abelian transitive faithful subgroup it is regular. Thus the index is $r^a$ for an odd prime $r$, and the point stabilizer embeds in ${\rm GL}(a,r)$ by conjugation, since a centralizing element fixing one point fixes every point. The stabilizer is a quotient of the permutation group by its regular subgroup.
+
+A trivial stabilizer gives a prime quotient by primitivity. Otherwise the stabilizer has a prime quotient of order $s\ge p$, dividing the order of the general linear group. For $a=1$ this implies $s\mid r-1$. For $a\ge2$ and $r^a<3p$ we have $r<p\le s$. Hence $s$ divides some $r^i-1$ with $i\le a$, and since $s>r$ it divides $(r^i-1)/(r-1)$. This gives $r^a\ge (r-1)s+1$, forcing $r=3$. Also $i=a$, since $3^{a-1}<p$. The positive multiple $(3^a-1)/2$ of $s$ is less than $3p/2$, so equals $s$. There is at most one power of three in $[p,3p)$. Finally a nonmaximal proper subgroup has index at least three times a maximal subgroup index.
+\end{proof}
+The exception can occur. In $(\mathbb F_{27},+)\rtimes C_{13}$ with faithful scalar action the abelianization has order 13 and a point stabilizer has index 27.
+\begin{lemma}\label{coset}
+Suppose $p\ge5$. If three nonempty solution-free sets have total size greater than $n+n/(3p)$, they are contained respectively in unions of $b_i$ one-sided cosets of subgroups of a common index $p\le d<3p$, with $\sum b_i=d+1$.
+\end{lemma}
+\begin{proof}
+For abelian groups take the stabilizer of the sum of the first two sets. Kneser's theorem \cite{kneser} shows that the counts of occupied cosets have sum at most $d+1$ for its index $d$, since the negative third set misses the sum. Total size forces equality and $1<d<3p$, so $d$ is prime in this abelian case.
+
+For arbitrary groups we invoke the classification of maximal critical subset trios \cite[Theorem 2.3]{devos}. Enlarge to a maximal solution-free trio. Its deficiency, total size minus $n$, is $>n/(3p)$. Similarities in that theorem preserve the coset description, allowing subgroups and sides to differ across parts.
+
+An impure beat or impure cyclic chord would have a nontrivial continuation of the same deficiency inside a proper subgroup $K$ \cite[pp.~12--14]{devos}. Within $K$ the first two sets have a proper product, so Corollary 1.3 of \cite{devos} bounds the deficiency by the size of a proper subgroup of $K$, at most $|K|/3\le n/(3p)$. The corollary's subgroup is proper because the product contains a coset of a conjugate of it. The trivial group has no nontrivial trio.
+
+Dihedral alternatives are impossible by odd order. Cases (3b) and (3c) require $2|H_2|=3|H_3|$ and $2|H_1|=|H_2|$, respectively, impossible in odd order, and (3d) requires an even quotient. In (3a), with the notation there, $|H_1|$ equals the deficiency and $|H_1|<|H_2|$, while the first set has size $2|H_2|$. Thus both subgroups are proper with indices $3p>d_1>d_2\ge p$. Left stability under $H_1$ implies $d_2\mid 2d_1$, impossible by Lemma~\ref{indices}.
+
+This leaves a pure beat or a pure cyclic chord of deficiency $|H|$. Both give unions of one-sided cosets. In a pure beat the first set is $H$, the second left $H$-stable and the third the inverse of the complement of the product. In a pure cyclic chord all three are $H$-stable. The index $d$ lies in $[p,3p)$, and summing sizes gives $d+1$ cosets.
+\end{proof}
+For distinct indices from Lemma~\ref{indices} below $3p$, say $d,e$, any coset of one index meets any coset of the other in $n/(de)$ points. Rewrite each individual right coset as a left coset of its own conjugate subgroup. The intersection of the two subgroups has index at least $de$ by divisibility and at most $de$ by the injection of coset spaces. This injection is therefore onto.
+
+We also use arithmetic removal \cite{removal}. For $\tau>0$ there is $\kappa>0$ such that fewer than $\kappa n^2$ solutions can be destroyed by deleting at most $\tau n$ elements per part. Indeed in three copies of $G$ draw cyclic edges labeled $g_i^{-1}g_{i+1}$ in the corresponding sets. Each solution gives $n$ edge-disjoint triangles. Apply graph triangle removal with fewer than $\tau n^2/3$ deleted edges and discard labels losing at least $n/3$ copies. Any remaining solution has a surviving triangle. Translating one list allows any prescribed product.
+
+\begin{lemma}\label{supply}
+Write $\lambda=\rho_p+\eps$. For $p\ge5$, if $P$ has density at least $\lambda$, $|S|,|T|\ge\eps n/4$ and $|S|+|T|\ge(2\lambda-1-\eps)n$, then $\Omega_\eps(n^2)$ pairs satisfy $st\in P$.
+\end{lemma}
+\begin{proof}
+Apply removal at tolerance $\tau<\eps/20$ to $S,T,P^{-1}$. The remaining total density is at least $3\rho_p-1+2\eps-3\tau$. For $p\equiv1\bmod 3$ this exceeds $1+1/p$. For $p=3u+2$ it exceeds $1+(p-1)/p^2>1+1/(p+2)$, forcing $d=p$. The remaining third set meets at least $2u+2$ cosets since $p\rho_p=(2u+1)(1+1/p)$. That leaves at most $u+1$ cosets for the other two together. Yet $2\rho_p-1\ge(u+1)/p$, a contradiction with the slack.
+\end{proof}
+
+\head{The mixing estimate}
+In the half-threshold regime we use the following standard form of quasirandom mixing \cite{gowers}. For sets $U,V',P$ the count of pairs $u\in U,v\in V'$ with $uv\in P$ differs from $|U||V'||P|/n$ by at most $n^2/\sqrt{D_\eps}$. Indeed invert the first variable. The matrix with entries $1_P(u^{-1}v)$ commutes with left translations. On the mean-zero space its largest squared singular value has multiplicity at least $D_\eps$ since the eigenspace is invariant and contains no trivial representation. The full squared Frobenius norm is at most $n^2$. This gives the estimate by Cauchy--Schwarz.
+
+In particular for fixed sets $U,P$ of densities at least $c>0$, all but $O_c(n/D_\eps)$ translates of $P$ meet $U$ in at least $c^2n/2$ points. Indeed apply the operator norm bound to the centered indicator to bound the sum of squared deviations by $n^3/D_\eps$. These facts are unchanged by switching sides or inverting a set.
+

@@ -1,0 +1,36 @@
+
+\secx{One list and no designated rows}\label{lines}
+Here is a test of the transfer in Theorem~\ref{gen}. A line in binary projective space consists of three distinct nonzero vectors summing to zero. In this setting each matching partitions a \emph{single} prescribed set into lines. A partition of the whole geometry is covered by the resolution results of \cite{vinetwo}.
+\begin{theorem}\label{lines-thm}
+Let $G$ be abelian of order $n$ and let $V\subseteq G$ have size $N=3m$ and sum zero. Consider either case below.
+\begin{enumerate}
+\item $G=\mathbb F_2^r$, $0\notin V$, and $\rho=3/4$.
+\item $\gcd(n,6)=1$ and $\rho=\rho_p$ for the smallest prime $p\mid n$.
+\end{enumerate}
+For fixed $\eps>0$, all sufficiently large $n$ and $N\ge(\rho+\eps)n$, the unordered zero-sum triples of distinct elements of $V$ admit a perfect matching even if up to $\beta'_\eps n$ triples at each vertex are forbidden, for some $\beta'_\eps>0$. The packing formula of Theorem~\ref{gen} holds, including the regular endpoint. Both leading densities are sharp.
+\end{theorem}
+\begin{proof}
+For the binary lower bound take all $n/2$ points outside a hyperplane and $n/4-3$ nonzero points inside it with sum zero. For the latter, take $n/4-5$ points with nonzero sum, varying the last point if necessary. More than half of the hyperplane is still available excluding zero, so two distinct remaining points can supply the required nonzero sum. The outside points sum to zero for $r\ge3$. Each line with outside points uses two of them and one inside point, requiring $n/4$ inside points. This gives failure at $N=3n/4-3$.
+
+For the odd case use a quotient $\psi:G\to\Z/p$. Price each element by the least nonnegative representative of $\psi(x)+b$, with $3b=-1$ in the quotient. Every triple costs at least $p-1$. Take the largest multiple $N$ of three at most $\rho_p n-20$. Section~\ref{lower} gives $N(p-1)-3C(N)>2(p-1)$, with $C$ there the cost of a cheapest set. Change at most two elements of that set to restore sum zero by the same stabilizer argument. The resulting cost is below $N(p-1)/3$.
+
+For the upper bound, take three copies of $V$ and forbid repeated entries and all orderings of forbidden triples. At a fixed entry the additional cost from repetitions is at most three in odd order and zero in the binary case. The total forbidden degree per copy is at most $2\beta'_\eps n+3$. Take $\beta'_\eps$ small compared with the allowances for slack $\eps/2$. Lemma~\ref{fraction} on every slightly shortened list gives weights on unordered triples by adding the six ordered weights and dividing by three. Each vertex then has degree one. The proof of Lemma~\ref{inv} with one part now gives (I) and (F). For (L) take the elements themselves as labels and use $2N-n$ available translates for any difference.
+
+It remains to prove (X). In the two initial matchings, remove the distinguished points from the two vertex sets. The two remaining sets are disjoint, with equal size and equal sum. Use a selector on these two sets to give each initial matching the remaining vertices of the other. Remove common edges. The minimax proof of Lemma~\ref{spread} applies verbatim once the selector avoids the extra $o(n)$ vertices and $o(n)$ local cell bans there.
+
+\head{Forgetting the tags}
+We justify the selector using Section~\ref{selectors} in additive notation. Require fresh physical labels to be distinct across all positions, except the deliberate agreements between matchings. To avoid a formal zero in the binary case choose an anchor $u$ and a starting value $z$ outside zero. For each of the two options, start at $w=z$ and for each entry $y$ use
+\[
+              e_w+e_y-e_u-e_{w+y-u},\qquad w\gets w+y-u.
+\]
+Subtract the second sum of rectangles from the first. The final $w$ agrees, giving exactly the requested difference. For fixed $u$ each running value rules out at most one choice of $z$ for vanishing, so avoid all such choices. Drop zero rectangles. In odd order the same representation needs no zero exclusions.
+
+In the first walk the physical labels on a step are $a,a+\delta$, middle labels drawn from $t,t-\delta$, and $-a-t$. The new possible coincidence of the last label with a first label requires $2a=-t$ or $2a=-t-\delta$. In odd order this fixes the free $a$. In the binary case both $t$ and $t-\delta$ are nonzero, even at formal endpoints. Coincidence with a middle label fixes $a$ once the middle variables are fixed. First and middle positions use independent variables.
+
+On the replacement walks the physical positions are $b,b+\Delta,-c,-c-\Delta$, with matching middle label $c-b$. A coincidence with this middle label requires
+\[
+            c=2b\ \text{or}\ 2b+\Delta,\qquad
+            \text{or}\qquad b=2c\ \text{or}\ 2c+\Delta .
+\]
+In odd order this costs a free variable since at least one endpoint of the step is free. In the binary case it would force a physical position to be zero. Equalities across different steps with an unshared free variable cost that variable. If a middle label uses one fixed endpoint and its only free variable is a position being compared, the displayed same-step tests already cover that comparison. First and last position collisions also cost a variable or concern old endpoints already distinct. Thus the discarded walks remain $O_\eps(n^{l-2})$ at a stage of length $l$, as in Lemma~\ref{select}. This proves (X), and Theorem~\ref{gen} completes the proof.
+\end{proof}

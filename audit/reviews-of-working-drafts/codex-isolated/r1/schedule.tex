@@ -1,0 +1,81 @@
+
+\secx{Incidence and the regular case}\label{regular}
+Write $W\subseteq\mathbb R^V$ for the vectors whose sums on the three parts agree. We first need two consequences of Lemma~\ref{fraction}.
+\begin{lemma}\label{inv}
+For a sufficiently small fixed $\eta>0$ the following hold.
+\begin{enumerate}
+\item Demands of equal part totals and entries in $[1-\eta,1+\eta]$ can be attained with weights in $[0,C_0/n]$. This remains true when up to $\eps n/4$ vertices are removed \emph{independently} from each part and an additional $o(n)$ cells at each vertex are forbidden, interpreting the demands on the surviving parts.
+\item On the original lists there are unit-degree weights $y^0$ with $c_0/n\le y^0_e\le C_0/n$ on all allowed cells. There is a linear right inverse $S$ of $C$ on $W$, with $\|Su\|_\infty\le C_0\|u\|_\infty/n$.
+\end{enumerate}
+Constants here may depend on $\eps$. Both conclusions hold with an additional bounded number of deletions at each vertex.
+\end{lemma}
+\begin{proof}
+For (1) write $s$ for the common demand total and $l=\lfloor s/(1+\eta)\rfloor$. For small enough $\eta$, $l\ge m-\eps n/2$. In each part the demands multiplied by $l/s$ are the inclusion probabilities of a random $l$-subset. Indeed the vertices of the unit cube cut by a fixed integer sum are integral, since two fractional entries permit a perturbation. Average Lemma~\ref{fraction} on such sublists and multiply by $s/l$. For the positive lower bound in (2), put $\eta/(2n)$ on each allowed cell and apply (1) to the residual demands. Scaling any fractional matching from Lemma~\ref{fraction} by $n/C_0$ gives $K\ge n/C_0$.
+
+Here are details ensuring \emph{linearity} of the inverse. Subtract two solutions from (1) and scale. Each $u\in W$ has some signed preimage of norm at most $C_1\|u\|_\infty/n$. Thus
+\begin{equation}\label{dualnorm}
+                \|w\|_1\le(C_2/n)\|C^T w\|_1\qquad (w\in W).
+\end{equation}
+Indeed take $u$ equal to the orthogonal projection of $\operatorname{sign} w$ to $W$, obtained by equalizing the three part means, so $\|u\|_\infty\le3$. Put $B=CC^T/n$ restricted to $W$. On the full space its diagonal is at least a positive constant and each off-diagonal entry is at most $1/n$ by linearity of the hypergraph. For $w\in W$ of maximum norm one, either $\|Bw\|_\infty$ is bounded below by half the minimum diagonal or, looking at a largest coordinate of $w$, $\|w\|_1\ge c n$. In the latter case \eqref{dualnorm} and Cauchy--Schwarz yield
+\[
+ 3n\|Bw\|_\infty\ge \langle w,Bw\rangle
+       =\|C^T w\|_2^2/n\ge c' n ,
+\]
+since $|H|\le n^2$. Hence $B$ has bounded inverse on $W$. Take $S=C^TB^{-1}/n$.
+\end{proof}
+
+\head{Vine's criterion}
+We use \cite[Theorem 2.1]{vinetwo} with $N=3m$ points in three equal parts, one point per part in each edge. In this case it counts partitions into $d=\Omega(N)$ indexed matchings with prescribed uncovered sets of bounded size per class and per vertex. The required degrees of each vertex must equal the number of classes requiring it, with the same number of vertices required from each part in a given class. Under (I), (L), (X) below, the only further requirement is zero label sum on each required set. For $E$ the edges to partition, its count is $\exp(|E|(\log d-3+O(N^{-c})))$ for some $c>0$.
+
+Remove the prescribed $F_i$ from $H$ and declare their vertices gaps in their respective classes. This verifies the degree and size assumptions (E), even for empty prescriptions. Each required set has sum zero. Condition (I) is Lemma~\ref{inv}(2) after removal. For (L) use $A$ and $\pi$. Every difference $s\in A$ occurs in the first list since a lift $g$ gives at least $2m-n$ pairs $(gx,x)$. For $s\ne0$ each vertex occurs in at most two such pairs, hence there are $\Omega_\eps(n)$ disjoint pairs. This applies to all the binary digits of every cyclic factor, and $|A|\le n$. Condition (X) is Lemma~\ref{spread} after deletion of the prescriptions, taking the two matchings minus their respective initial edges. Increase the constant in the logarithmic bound if needed. Thus the criterion applies. Since $|E|=md-O(n)$ this proves the completion assertion and the regular endpoint of Theorem~\ref{packs}. In particular this step uses the abstract criterion in the companion paper, beyond the full-list group-table theorem \cite[Theorem C]{vine}.
+
+\secx{Temporary classes for incomplete packs}\label{schedule}
+We turn to arbitrary $H$. Fix $\xi>0$ and a constant $\zeta>0$. For now let
+\[
+            \zeta n\le h\le(1-\xi)K.
+\]
+We use $N=3m$ and the parameters of \cite[Equation (2.4)]{vinetwo} for triples, renaming some to avoid conflicts,
+\[
+ a=10^{-7},\quad t=N^{-a},\quad p_0=t^4,\quad r=t+p_0,\quad
+ b=t^{24},\quad q=N^{-a/13}.
+\]
+All polynomial error estimates are asymptotic and provide no practical bound on order. Constants may also depend on $\xi,\zeta$. We give the details of which parts of the resolution argument apply without regularity.
+
+Independently for every real class $i\le h$ and vertex $v$, put $v$ into $R_i$ or $T_i$ with probabilities $r,t$ respectively, disjointly. Independently reserve a set $E_0$ of cells by including each with probability $p_0$ and designating one of its three vertices uniformly at random. We can fix choices satisfying all of the following.
+\begin{enumerate}
+\item Each class and vertex occurs in $O(tN)$ marked pairs. The degree of $E_0$ at every vertex is $O(p_0N)$.
+\item In each class, $|R_i\cap X_j|-|T_i\cap X_j|=p_0 m+O(N^{2/3})$ for all three parts.
+\item For each $(i,v)$ at least $c p_0r^2 N$ cells designated at $v$ have their other two vertices in $R_i$.
+\end{enumerate}
+The first two properties follow by concentration. For the last use minimum degree $\Omega_\eps(N)$ and independence of the indicators through $v$ by disjointness outside $v$, then Chernoff and a union bound.
+
+Add a temporary class $i+h$ with $R_{i+h}=T_i$, $T_{i+h}=R_i$ for each real class. A defect is a matrix $\Delta$ on the $2h$ classes and $V$ with entries zero except possibly $+1$ at $T_i$ and $-1$ at $R_i$ in each row. Its column sums must vanish. In each row its three part sums must agree and $\sum_v\Delta_{iv}\pi(v)=0$. If the real rows have the two row properties, appending their negatives always gives a defect.
+
+
+\begin{lemma}[Installation, after Vine]\label{install}
+There are disjoint sets $P_i\subset H\setminus E_0$ for all $2h$ classes, fixed before the defect is known. In $P_i$ the degrees are zero on $R_i$, two on $T_i$ and at most one elsewhere. We have $|P_i|=O(\sqrt q N)$ and maximum degree $O(\sqrt q N)$ in their union. For any defect their union can be repartitioned so the degrees in every class change by $-\Delta_{iv}$.
+\end{lemma}
+\begin{proof}
+We apply the construction in \cite[Sections 5--6]{vinetwo}, specifically the proofs of Theorem 5.1 and Proposition 6.1 there. The hypotheses of the overall resolution theorem need not hold. We spell out the transfer.
+
+Use the signed positions $\Gamma$ on $R_i,T_i$, no forbidden positions, and forbidden cells $E_0$ for moves. We have $2h=\Theta(N)$ with $2h\le 2m<N$, $|H|\ge cN^2$, $|E_0|=o(N^2)$, and at most $O(tN)\le N^{1-0.99a}$ positions in each row and column. The bound $h\le m$ follows from $K\le\min_v d_H(v)\le m$. These are the size bounds used in Section 5 of that paper in place of its (2.3).
+\begin{itemize}
+\item Its Proposition 5.3 chooses moves of single cells between classes to correct the common part sums. It requires the lower bound on $|H|$, the upper bound $N$ on degrees and the position bounds just verified. The moved cells are distinct and avoid $E_0$. The additional signed positions have load $O(N^{1-0.99a}\log N)$.
+\item For the remaining zero-margin matrices, its Proposition 5.4 applies on each part, with $2h$ rows and $m$ columns. The proof of its Theorem 5.1, Section 5.4, adds digit pairs so each operation respects the labels, balances binary carries and equalizes the choices by another use of Proposition 5.4. The digit supply was verified in Section~\ref{regular}. Its disjoint families have size $\Omega(N/\log N)$ per digit, above $N/(\log N)^2$ as required for the second application. The construction uses no other information about the cells at this step. For trivial $A$ the first rectangles suffice.
+\end{itemize}
+Thus we obtain its list of moves and balanced operations. A balanced operation transfers opposite sets of paired vertices between two classes as in Lemma~\ref{spread}. The list generates any prescribed defect by a sublist using each position at most once positively and once negatively. At most $qN$ positions per row and column are used, each $O(1)$ times. A positive use at a given position with a given other class is unique. Positive positions of moves have no other positive use. These are precisely properties (a)--(e) of the cited theorem, including the sign convention on $\Gamma$.
+
+Here are the details relevant to applying its installation proof. Include the marked and used positions in sets $W_i$ of size at most $2qN$ and column load at most $2qN$. For each $v\in W_i\setminus R_i$ install an initial cell through $v$, with an extra one on $T_i$. A cell moved out of $i$ already supplies the initial cell at each of its three vertices. For other initial cells list their two auxiliary vertices at $i$ and at each other class in an operation using $(i,v)$ positively, only at $i$ for the extra cell. Use distinct auxiliary vertices at each listing class, outside its $W$, and avoid previously used cells, moved cells and $E_0$. As in \cite[Section 6]{vinetwo}, each choice involves $O(1)$ classes with $O(qN)$ listings apiece. Bound the number of cells listing any one vertex by $CqN$. At most $O(N/C)$ vertices are thereby excluded, since there are $O(qN^2)$ initial cells. Through $v$ at most $O_C(qN)+O(p_0N)$ cells are already unavailable. Linearity and the lower degree bound permit this choice for large $C$.
+
+In a balanced operation the initial cells are disjoint by the listing rule. Apply Lemma~\ref{spread}, avoiding as free vertices the two $W$ sets, vertices listed there, and vertices used freely at either class earlier. Avoid also vertices already used freely in $\sqrt q N$ operations, and exclude all reserved, moved, initial and previously installed cells from the new cells. The excluded vertices number $O(\sqrt q N\log N)$, since there are $O(qN^2)$ operations and $O(qN)$ per class. Excluded cells have maximum degree $O(\sqrt q N)$, counting imposed incidences by the initial load and bounded reuse. Hence the failure probability is $O(\sqrt q\,(\log N)^5)=o(1)$ by the two cell bounds of Lemma~\ref{spread}, separating cells touching the $O(\log N)$ imposed vertices. Install the two extensions in the respective initial classes.
+
+A free vertex occurs once in each participating class. An auxiliary vertex listed at its initial class is covered there by its initial cell alone. At another listing class it is covered by the opposite extension exactly once by uniqueness of positive use with that class. Thus the degrees and loads are as claimed. Execute the selected moves and swap both matchings of every selected balanced operation. Only initial cells can recur, and each transfers at most once by the positive-use rule. Consequently these simultaneous changes subtract exactly the prescribed defect. This is the verification of \cite[Proposition 6.1]{vinetwo}. No independence of the temporary marks, or requirement to fill the temporary classes, is used.
+\end{proof}
+
+\head{What a partial assignment must do}
+For each real $i$ let $U_i$ be the active vertices, those outside $R_i$ and outside the vertices of $P_i$. Use only cells of $H_* = H\setminus(E_0\cup\bigcup_{i=1}^{2h}P_i)$. Assign disjoint matchings to the real classes inside $U_i$, leaving at most $bN$ active vertices per class and at most $bN$ uncovered active occurrences of each vertex across classes. We show how to finish any such assignment.
+
+For each uncovered active occurrence $(i,v)$ use an unused cell of $E_0$ designated at $v$ with its other two vertices in $R_i$, unused there so far. At most $bN$ designated cells have been used and at most $2bN$ other candidates are lost to previous vertices in that class by linearity. Since $3b=o(p_0r^2)$, property 3 suffices. This is the first step of \cite[Proposition 3.2]{vinetwo}. There is no requirement to use all remaining cells.
+
+Include $P_i$ for real classes. Degrees in each real class now equal one, except for double coverage of $T_i$ and possible holes in $R_i$. Subtract one to obtain the real rows of the defect. Their part sums agree since each cell meets each part once. Their label sums vanish since each cell and the full lists have sum zero. Use the negative rows in the temporary classes and apply Lemma~\ref{install}. Discard the temporary classes. Every real degree is now one and no cell was repeated. All assigned cells from $H_*$ remain in their classes.
+

@@ -1,0 +1,111 @@
+\secx{Local selectors}\label{selectors}
+A unit is a set of $O(\log n)$ distinct labels in one part. Two units are equivalent if they lie in the same tagged part and have equal size and equal sum of images. A selector for two disjoint equivalent units is a set of fresh auxiliary labels which, together with any one of the offered units, admits a perfect matching. Cyclic rotation preserves $xyz=1$, so use the middle part for the options. Write $U_1$ for the first list, $V_1$ for the middle and $P$ for the inverse of the third. We view an edge as two positions $a\in U_1,c\in P$ with middle label $a^{-1}c$.
+
+\head{Conventions on slack}
+Use Lemma~\ref{fraction} also on lists shortened by up to $\eps n/2$ with local degree of bans up to $2\beta n$. Choose $\beta$ sufficiently small and $D_\eps$ sufficiently large for all the fixed requirements below. In the arithmetic case $p=2,3$ we keep $\beta=\eps/100$. In the walk and selector proofs allow extra bans of degree $o(n)$, writing $\beta_*=\beta+o(1)$. We may also avoid any specified $o(n)$ vertices as fresh labels. These two allowances will be used independently.
+\begin{lemma}[Walk supply after local deletions]\label{walk}
+In the arithmetic regime let both sides of a bipartite graph have size at least $(2\lambda-1)n$, where $\lambda=\rho_p+\eps$. Adjacency is a product test in a set of density at least $\lambda$, allowing inversion of an input. The two prescribed endpoints may be outside their sides, with the same adjacency rule. At each vertex, including those endpoints, delete at most $2\beta_* n$ adjacencies. For sufficiently small $\beta>0$ depending only on $\eps$, each sufficiently large length $l$ fixed in terms of $\eps$ of the correct parity has $\Omega_\eps(n^{l-1})$ surviving walks between the endpoints. Here $l$ may be fixed in terms of $\eps$. For $p=2,3$ take $\beta=\eps/100$.
+
+In the half-threshold regime let the sides have size at least $2\eps n$, with the same product test in a set of density at least $1/2+\eps$. Assume each prescribed endpoint has at least $\eps^2 n$ neighbors after deletions. Then the same conclusion holds for lengths four and five with the correct parity.
+\end{lemma}
+\begin{proof}
+Every vertex retains at least $(3\lambda-2-2\beta_*)n$ neighbors in the ordinary opposite side, by intersection. If $p=2,3$, any two vertices on the same side have at least $(4\lambda-3-4\beta_*)n$ common neighbors. Take $l-2$ arbitrary successive steps from the first endpoint and use this common-neighbor bound to finish. We allow repetitions here.
+
+Suppose $p\ge5$. Let $c_2 n^2$ be the lower bound in Lemma~\ref{supply}. Take $\beta\le\min(\eps/100,c_2/8)$. Start with neighbors of the first endpoint and from a reached set $S$ pass to all vertices of the ordinary opposite side having at least $\eta n$ surviving neighbors in $S$, where $0<\eta<\min(c_2/4,\eps/4)$. If the omitted set $T'$ has size at least $\eps n/4$, then $|S|+|T'|<(2\lambda-1-\eps)n$. Otherwise the lemma applied before deletions gives at least $c_2 n^2$ adjacencies, of which at most $2\beta_* n^2$ were lost, contradicting the definition of $T'$. Thus the reached set grows by at least $\eps n$ or misses fewer than $\eps n/4$ vertices. In the latter case one more step reaches the entire opposite side by minimum degree. All subsequent steps also reach an entire side. A vertex reached at step $j$ has at least $(\eta n)^{j-1}$ walks. Finish using the neighbors of the other endpoint, after $O(1/\eps)$ steps with the required parity.
+
+For the half threshold, any two sets on opposite sides of densities at least $c=\eps^2$ have at least $c^2n^2/4$ surviving adjacencies by mixing, for our choice of constants. Thus for either endpoint all but fewer than $cn$ vertices on its own side have at least $c^2 n/8$ neighbors in its neighborhood, by applying the same estimate to the exceptional vertices. For length four choose a common such central vertex. For length five choose an edge between the two sets of such vertices. The choices on either side give the required count.
+\end{proof}
+\begin{lemma}[Two options]\label{select}
+Two disjoint equivalent units have a selector of size $O_\eps(\log n)$, using allowed edges and respecting the extra exclusions above.
+\end{lemma}
+\begin{proof}
+\head{Binary choices as signed rectangles}In the free abelian group on symbols $e_x$, the difference of equivalent units is a sum of $O(\log n)$ signed rectangles
+\[
+ e_u+e_v-e_1-e_{uv}.
+\]
+Indeed set $f_x=e_x-e_1$. Modulo the displayed relations we have $f_u+f_v=f_{uv}$ and $f_{x^{-1}}=-f_x$. Multiply the labels of the positive unit and the inverses from the negative unit. Their product lies in $G'$ and is a product of $O(\log n)$ commutators, which expand by the same identities at linear cost.
+
+For the last assertion, the average matrix of a uniform random commutator in an irreducible unitary representation of degree $d$ is $I/d^2$ by Schur averaging and character orthogonality. In the regular character formula for $n$ times the probability that $j$ independent commutators multiply to $g\in G'$, each linear character contributes one. The remaining sum has modulus at most $\sum_{d\ge2}d^2d^{-2j}\le n4^{-j}$, summed over irreducibles. Take $j=\lceil\log_2 n\rceil$.
+
+Use the general form $e_x+e_y-e_u-e_v$ with $\delta=xu^{-1}=vy^{-1}$. Drop zero rectangles, so $\delta\ne1$ and $x\ne v$. Each formal occurrence is separately indexed. Use
+\[
+ U=\{a:a,a\delta\in U_1\},\qquad V=\{t:t,\delta^{-1}t\in V_1\},
+ \qquad a\sim t\ \Longleftrightarrow\ at\in P .
+\]
+Before taking a walk, delete an adjacency $(a,t)$ if either table edge
+\[
+ (a,t,(at)^{-1}),\qquad (a\delta,\delta^{-1}t,(at)^{-1})
+\]
+is forbidden, using the cyclically rotated order of the parts throughout. With $a$ fixed, the first positions are fixed and the middle labels vary injectively. With $t$ fixed, the middle labels are fixed and first positions vary injectively. Thus the loss is at most $2\beta_* n$ at every vertex, including a formal endpoint. The test also makes sense for formal labels outside the lists since $\mathcal F$ was extended by the empty set. For the half threshold the endpoint degrees may be small. We ensure the degree hypothesis shortly. Take a surviving even walk of length $2j\ge4$, written $x=t_0,a_1,t_1,\ldots,a_j,t_j=v$. In link $i$ the first positions are $a_i,a_i\delta$ and the last positions $a_it_{i-1},a_it_i$. The two pairings use respectively
+\[
+ (t_{i-1},\delta^{-1}t_i)\qquad\text{or}\qquad
+ (\delta^{-1}t_{i-1},t_i).
+\]
+All first pairings versus all second pairings use the same internal labels $t_i,\delta^{-1}t_i$ for $0<i<j$, and exchange $\{x,y\}$ with $\{u,v\}$. Only these four formal middle occurrences are exempt from membership tests. Reverse the roles for a negative sign.
+
+Lemma~\ref{walk} gives $\Omega_\eps(n^{2j-1})$ assignments. Any collision among fresh labels in a part or with a fixed terminal costs $O(n^{2j-2})$ assignments. For first and middle positions different free variables are involved, or the two translates differ by $\delta$. For last positions across different links there is an unshared $a_i$. Within a link equality requires $t_{i-1}=t_i$, which costs a free variable or is impossible for $j=1$. A fixed fresh vertex also costs one free variable. Thus even $o(n)$ additional forbidden fresh labels remove $o(n^{2j-1})$ assignments. Reserve these actual positions separately across all rectangles.
+
+\head{Ensuring the first endpoint degrees}
+In the half-threshold regime first split each rectangle as
+\[
+ (e_x+e_w-e_z-e_v)+(e_y+e_z-e_w-e_u),\qquad
+ z=s^{-1}x,\quad w=s^{-1}v.
+\]
+These rectangles have shifts $s,\delta^{-1}s$ and endpoints $(x,v),(y,u)$, respectively. Require $s\notin\{1,\delta\}$. For an endpoint $t$ and shift $b$ the neighbors before bans are
+\[
+                  (U_1\cap P t^{-1})\cap U_1 b^{-1}.
+\]
+The first factor has size at least $2\eps n$. By the translate estimate all but $O_\eps(n/D_\eps)$ choices of $b$ give size at least $2\eps^2 n$. Exclude the four exceptional sets of choices of $s$, independently for each original rectangle. After bans each endpoint has at least $\eps^2 n$ neighbors. Both new rectangles are nonzero. Henceforth the rectangles include this refinement.
+\head{Removing formal labels}Keep one occurrence of the proper sign for each actual terminal. Pair all remaining occurrences by equal symbol and opposite sign. Within a nonzero rectangle no opposite symbols coincide, so paired occurrences use different rectangles. For two such edges $(a,az),(a',a'z)$ we have $\Delta=a'a^{-1}\ne1$. Use a second bipartite graph
+\[
+ U'=\{b:b,\Delta b\in U_1\},\quad
+ V'=\{c:c,\Delta c\in P\},\quad
+ b\sim c\ \Longleftrightarrow\ b^{-1}c\in V_1.
+\]
+Delete $(b,c)$ if either of the following lies in $\mathcal F$.
+\[
+ (b,b^{-1}c,c^{-1}),\qquad
+ (\Delta b,b^{-1}c,(\Delta c)^{-1}).
+\]
+At fixed $b$ use the first positions, at fixed $c$ the last ones. Their other endpoints vary injectively, so at most $2\beta_* n$ adjacencies are deleted at any vertex. Choose the notation so the first occurrence comes from the earlier rectangle. Subject to the endpoint check below, by Lemma~\ref{walk} take a surviving odd walk of bounded length $l\ge5$ from $a$ to $az$ and its simultaneous left translate by $\Delta$. The two walks have identical sequences of middle labels. In one matching take the odd steps of the first and even steps of the second. Reverse these roles in the other. Thus the original endpoints are consumed exactly when their old edge was used, all internal positions are covered in either matching and each new middle label is used once. No copy of $z$ is required.
+
+\head{Ensuring the second endpoint degrees}
+In the half-threshold regime fix the occurrence pairing \emph{before} choosing any first walks. For the first occurrence $(a,az)$, the two neighborhoods before bans in the replacement graph are
+\[
+                  (P\cap a V_1)\cap\Delta^{-1} P,\qquad
+             (U_1\cap az V_1^{-1})\cap\Delta^{-1} U_1 .
+\]
+As before, at most $O_\eps(n/D_\eps)$ shifts fail the degree test. When choosing the first walk for the later rectangle, $a'$ is a free first position or a fixed right translate of it. Thus a previously chosen occurrence rules out $O_\eps(n^{2j-1}/D_\eps)$ assignments. At most four such restrictions apply at this step. The positive constants in the length-four count are independent of $D_\eps$ once it is sufficiently large. Increasing it once pays for all four restrictions, regardless of the number of rectangles. Now all the replacement walks can be chosen successively.
+\head{Coverage invariant}For clarity call the two configurations $+$ and $-$. Number the edges on each of the two replacement paths from its first-part endpoint. Label the path replacing a positive occurrence $Q_+$, and the other $Q_-$. Their contributions are
+\[
+\begin{array}{c|cc|l}
+ &Q_+&Q_-&\text{old endpoints covered here}\\ \hline
+ +&\text{odd}&\text{even}&\text{the two of the positive edge}\\
+ -&\text{even}&\text{odd}&\text{the two of the negative edge}.
+\end{array}
+\]
+Equivalently, in state $s$ remove from the original pairings all canceled occurrences of sign $s$. Insert the odd steps on each path of sign $s$ and the even steps on the opposite path. At an old first or last position every replacement contributes exactly the incidence of the edge removed there in that state. Summing these incidences still gives one, even if the other state replaces a different edge at that same position. Internal positions of different paths are fresh. At each step number exactly one of the two copies uses its middle label. The original inner middle labels $t_i,\delta^{-1}t_i$ also occur once per state, independently of the signs of the rectangles. Only the unpaired formal occurrences remain, precisely the requested positive or negative unit.
+
+There are $\Omega_\eps(n^{l-1})$ surviving walks. Repeated positions including collisions with translates cost $O(n^{l-2})$, or are impossible since $\Delta\ne1$. Distinct steps with the same middle label have an unshared free variable, except possibly adjacent steps where equality forces equality of the two outer positions, again costing one free variable. The chosen length precludes a constraint solely between fixed endpoints. Avoid fixed terminals, earlier positions and repeated middle labels except the deliberate identification between translated copies. A specified new vertex costs one free variable as before. Again $o(n)$ extra exclusions are harmless. There are $O(\log n)$ bounded walks in all.
+\end{proof}
+
+\secx{From local choices to distributed exchanges}\label{dist}
+We verify the exchange hypothesis (X) of \cite[Section 2]{vinetwo}. Let $(x_j,y_j)$ be $k\le 1+2\log_2 n$ disjoint pairs within parts with $\sum_j(\pi(x_j)-\pi(y_j))=0$. There may be pairs in any part. Fix $2k$ mutually vertex-disjoint allowed initial edges $e_j\ni x_j,f_j\ni y_j$. All their vertices are called imposed.
+\begin{lemma}\label{spread}
+There are two matchings of allowed cells extending respectively the $e_j$ and the $f_j$ which cover the same vertices except that the first alone covers the $x_j$, the second alone the $y_j$. They have no common edges and each has size $O_\eps(\log n)$. They admit a joint distribution under which, for $\ell=(\log n)^4$,
+\begin{itemize}
+\item a nonimposed vertex occurs with probability at most $\ell/n$,
+\item a noninitial cell occurs with probability at most $\ell/n$ if it meets an imposed vertex, and at most $\ell/n^2$ otherwise.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+We first give a construction avoiding $o(n)$ specified nonimposed vertices and extra forbidden cells of maximum degree $o(n)$ outside the initial edges. All fresh choices also avoid the imposed vertices.
+
+Call the third part the symbol part. In each of the other two parts the first and second initial matchings have equally many vertices apart from the distinguished $x_j,y_j$. Pair up these nondistinguished vertices across the two matchings. For a pair $u,v$, add an edge containing $u$ to the second and an edge containing $v$ to the first, with a common fresh vertex on the other nonsymbol side. Use fresh distinct symbols. For example for rows $u,v$ choose a column $b$ with $ub,vb$ in the inverse symbol list. In the arithmetic regime there are at least $(3m/n-2-2\beta_*)n$ choices before fresh-vertex exclusions, and fixing any fresh vertex costs $O(1)$ choices.
+
+For the half threshold, for any fixed $u$ all but $O_\eps(n/D_\eps)$ candidates $w$ share at least $2\eps^2 n$ such neighbors before bans. Indeed intersect the columns admissible at $u$ before bans, of size at least $2\eps n$, with the translate of the inverse symbol list for $w$, using Section~\ref{prod}. The column version uses right translates. Pick a fresh $w$ good for both $u,v$. Do the construction for $u,w$ and $w,v$ with fresh choices at both steps, so that $w$ occurs once in each matching.
+
+The two resulting symbol sets, after excluding distinguished symbols, are disjoint, of equal size and of equal image sum. This follows by summing the edge identities, since the differences elsewhere are precisely the prescribed differences. Use Lemma~\ref{select} to let each matching take the other's nondistinguished symbols with identical auxiliary coverage, avoiding all prior vertices except the specified options. If both sets are empty there is nothing to add. Delete common edges from both matchings. No initial edge can be common since it contains a distinguished vertex. This proves the avoidance assertion.
+
+For the distribution, assign arbitrary nonnegative prices of total one to the events in the lemma. Put $L=\log n$. Exclude vertices priced above $L^2/n$, and noninitial cells priced above $L^2/n$ if touching an imposed vertex or $L^2/n^2$ otherwise. The first cell type contributes at most $n/L^2$ exclusions. At most $3n/L$ vertices meet more than $n/L$ excluded cells of the second type. None of these vertices is imposed. Exclude these vertices and drop second-type bans incident with them. We are now within the avoidance assertion, and the dropped bans are automatically respected. Weight each event indicator by $n$ or $n^2$ according to its desired bound. The total price of the resulting vector is $O_\eps(L^3)$, at most $L^4$. By finite minimax (equivalently separation from the coordinatewise lower box), a single distribution satisfies all the bounds.
+\end{proof}

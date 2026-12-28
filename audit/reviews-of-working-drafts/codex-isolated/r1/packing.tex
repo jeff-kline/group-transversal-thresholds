@@ -1,0 +1,98 @@
+
+\secx{Sampling an irregular occupied set}\label{sample}
+For fixed $h$ in the linear range of Section~\ref{schedule} let $x^*$ optimize $B(h)$. Choose
+\[
+              \tau=q^{1/8},\qquad \alpha=\tau^2 .
+\]
+In particular $\sqrt q=o(\alpha)$, and every fixed power of $\log N$ times $\tau$ tends to zero.
+
+\head{Interior weights}
+Take a feasible degree-$K$ vector $z$. The vector $hz/K$ has entries at most $1-\xi$. The degree-$h$ vector $hy^0$ of Lemma~\ref{inv} has entries between positive constants, possibly exceeding one. Mixing a small fixed positive proportion of the second into the first gives a degree-$h$ vector $z^0$ with all entries in $[c,1-c]$ for some $c>0$. Thus
+\[
+        x=(1-\tau)x^*+\tau z^0,\qquad
+        c\tau\le x_e\le1-c\tau,\qquad Cx=h\mathbf1.
+\]
+
+\head{Balancing unequal active lists}
+A pair $(i,e)$ with $i\le h$ is eligible when $e\in H_*$ and $e\subseteq U_i$. For each $i$ place weight $(1-\alpha)x_e/h$ on eligible pairs. At each active $v$ the total is $1-\alpha+O(\sqrt q)$. Indeed there are $O(\sqrt q N)$ missing cells at $v$ from reservations and installations. At most $O(\sqrt q N)$ others meet vertices outside $U_i$, by linearity. Each weighs $O(1/N)$.
+
+Write $m_{ij}=|U_i\cap X_j|$. Since $P_i$ covers every vertex it meets once except for the double occurrences at $T_i$, we have
+\[
+             m_{ij}=m-|P_i|-|R_i\cap X_j|+|T_i\cap X_j|
+                     =m-|P_i|-p_0m+O(N^{2/3}).
+\]
+The three totals need not agree. Let $\bar m_i$ be their mean and target degree $\bar m_i/m_{ij}=1+O(N^{-1/3})$ on each active vertex of part $j$. The residual demands have equal part totals and entries $\alpha+o(\alpha)$. Divide by $\alpha$ and apply Lemma~\ref{inv}(1) on these active lists with the additional cell exclusions. This adds weights in $[0,C_0\alpha/n]$ and attains the targets exactly. Denote the final weights by $y_{ie}$, setting them to zero on ineligible pairs.
+
+Every $e\in H_*$ is eligible for all but $O(\sqrt q N)$ classes by the column loads on the marks and installed cells. Its sampling probability will be $s_e=\sum_{i\le h}y_{ie}$. Consequently
+\[
+ \left|s_e-x_e\right|=O(\alpha),\qquad
+ \tfrac12 c\tau\le s_e\le 1-\tfrac12 c\tau,\qquad
+            \frac{y_{ie}}{s_e}=\frac{1+O(\tau)}h
+                 \quad\text{when eligible}.
+\]
+Put $s_e=0$ outside $H_*$. Only $O(\sqrt q N^2)$ cells are excluded. By uniform continuity,
+$\sum_e H_2(s_e)=B(h)+o(N^2)$.
+
+\head{Typical samples}
+Include each $e\in H_*$ independently with probability $s_e$ to obtain $F$. The resources are the sampled cells and all active pairs $(i,v)$ with $v\in U_i$, $i\le h$. An eligible assignment of a sampled cell uses that cell and its three active pairs. Give this four-element edge weight $y_{ie}/s_e$. Each cell sees weight one. Each active pair sees expected weight $1+O(N^{-1/3})$, a sum of at most $N$ independent terms bounded by $O(1/N)$. Hoeffding and a union bound put every weight sum within $N^{-1/4}$ of one with probability $1-o(1)$.
+
+Write $4M$ for the resource count. We have $\E |F|=\sum_i\bar m_i=hm+O(\sqrt q N^2)$, while there are $3\sum_i\bar m_i$ active pairs. With high probability $M=hm+O(\sqrt q N^2)$ by concentration. Also $-\log\Pr(F)$, evaluated at the random sample, is a sum of independent terms bounded by $O(\log N)$, with expectation $\sum_e H_2(s_e)$. With high probability it is within $N^{3/2}$ of its mean. Thus the number of samples with all these properties is at least
+\[
+                              \exp(B(h)-o(N^2)).
+\]
+
+\head{Assigning a sample}
+Use the weighted greedy estimate \cite[Proposition 4.2]{vinetwo}. We specify its parameters because the normalization by the \emph{number of classes} affects the answer. For triples its input is a linear four-uniform system on $4M$ resources, $N^{1.9}\le M\le N^2$, with weight sums $1\pm N^{-1/4}$ and positive weights at most $(1+O(\theta))/D$ for $D=\Theta(N)$, where $\theta=C_1\sqrt q$. Its test sets have size bounded by their scale in $[N^{0.7},4M]$, with at most $N^3$ tests. Its conclusion gives at least
+\[
+                 \exp\big(M(\log D-3-O(\theta\log N))\big)
+\]
+matchings of size $M(1-O(\theta))$ missing at most $b/2$ times the scale in each test. The parameter $D$ in this estimate is a weight bound. The proof in that section only uses $D=\Omega(N)$ for its increment estimates and the individual weight bound for counting.
+
+Here every two resources have at most one common assignment. Take $D=\lfloor h/(1+C_3\tau)\rfloor$ for a sufficiently large fixed $C_3$, so every weight is at most $1/D$. Take the sets of active pairs per class and per vertex, each with scale $N$. Thus the assignment count for each good $F$ is at least
+\[
+                      \exp\big(hm(\log h-3)-o(N^2)\big).
+\]
+Every assignment matching so counted extends by Section~\ref{schedule}. A completed ordered pack retains the entire assignment matching. It determines that matching up to the choice of $O(\sqrt q N^2)$ removed assignments, and then $F$ up to $O(\sqrt q N^2)$ extra cells. Even encoding each choice by $O(\log N)$ bits gives multiplicity at most $\exp(o(N^2))$. This proves the lower bound in the linear range.
+
+\secx{Entropy bounds and passage to a single class}\label{small}
+\head{Upper bound for growing $h$}
+For a uniform ordered pack first expose its occupied set. Its entropy is at most the sum of its individual cell entropies, at most $B(h)$ since the marginals have common degree $h$. Given this set, expose the class of each cell in independent uniform priority order, largest first. By the entropy chain rule a step costs at most the expected logarithm of the number of available classes. For a fixed pack and a cell of priority $u$, each other class is available only if three other cells have smaller priorities. They are distinct since the table is linear and every class covers each vertex. Thus Jensen's inequality bounds the expected cost per occupied cell by
+\[
+             \int_0^1\log(1+(h-1)u^3)\,du=\log h-3+o(1)
+                    \qquad(h\to\infty).
+\]
+The limit after subtracting $\log h$ follows by domination by $-3\log u$. This is the resolution entropy argument of \cite[Section 2.3]{vinetwo}, conditional on the occupied set.
+
+\head{The single-class optimizer}
+Write
+\[
+                  S=\max_{y\ge0,\ Cy=\mathbf1}
+                          \sum_e -y_e\log y_e .
+\]
+We prove that the maximizing vector $y$ has $c/n\le y_e\le C_4/n$ on all cells. It is positive, since mixing toward $y^0$ of Lemma~\ref{inv} at a zero entry gives infinite positive one-sided derivative. By the multiplier rule on this affine space there are prices $a_v$ with
+\[
+                          \log(ny_e)=\sum_{v\in e}a_v.
+\]
+Absorb any constant into the prices, and choose the three part means equal by shifts summing to zero. Thus $a\in W$. Both $\sum_e y_e\log(ny_e)$ and $\sum_e y^0_e\log(ny_e)$ equal $\sum_v a_v$. This is bounded above by $O(n)$ by optimality against $y^0$, and below by $-O(n)$ since $x\log x\ge-1/e$ for $x\ge0$. The positive part of the second sum is $O(n)$ by $\log^+(ny_e)\le ny_e$ and $y^0_e\le C_0/n$. The negative part has the same bound. Hence $\sum_e|\log(ny_e)|=O(n^2)$ by the lower bound on $y^0$. Now \eqref{dualnorm} yields $\sum_v|a_v|=O(n)$.
+
+At each $v$ there are $\Omega(n)$ incident cells with both other prices bounded in absolute value by a sufficiently large constant, by minimum degree and linearity. Since the weights sum to one there, $a_v$ is uniformly bounded above. This upper bound on the other two prices and the degree bound $n$ then give a uniform lower bound on $a_v$. This proves the assertion.
+
+\head{Counting one transversal}
+Expose its cells by independent uniform priorities on the first part. In a row $v$ let $Z_v$ be the total $y$-mass still available. The conditional entropy of the choice is at most the conditional expectation of $-\log y_e+\log Z_v$ by relative entropy against the weights normalized on available choices. Along every perfect matching $\sum -\log y_e=S$, by the price identity and the unit margins. For a fixed transversal and row priority $u$, each competing cell needs two distinct blocking rows to come later, by linearity. Therefore
+\[
+         \log N_1\le S+m\int_0^1\log(C_4/n+u^2)\,du
+                         = S-2m+o(n).
+\]
+For $h\le n/(2C_4)$ we have uniformly
+\begin{equation}\label{taylor}
+              B(h)=hS-hm\log h+hm+O(h^2).
+\end{equation}
+For the upper estimate use $-(1-x)\log(1-x)\le x$ and normalize a feasible vector by $h$. For the lower estimate use $hy$ and $\sum_e(hy_e)^2=O(h^2)$. This proves the upper bound for $h=o(n)$ by $N_h\le N_1^h$.
+
+\head{Projection}
+For $1\le h\le k$ with $N_k>0$, apply the entropy chain rule to a uniform ordered $k$-pack. Each $h$-coordinate projection has entropy at most $\log N_h$. Summing the chain rule over all projections, a coordinate occurs $\binom{k-1}{h-1}$ times and conditioning on fewer predecessors can only increase its contribution. Thus $\log N_h/h\ge\log N_k/k$. Take $k=\lfloor\delta n\rfloor$ for any sufficiently small fixed $\delta>0$ so $k\le(1-\xi)K$ and \eqref{taylor} applies. The linear-range lower bound gives, for $h=o(n)$,
+\[
+                  \frac{\log N_h}h\ge S-2m-O(\delta n)-o_\delta(n).
+\]
+The constant on $\delta n$ is independent of $\delta$. Let $\delta$ decrease to zero and use \eqref{taylor} again. Every sequence of ratios $h/n$ has a subsequence converging either to zero or to a positive limit, so the error is uniform. This proves Theorem~\ref{packs}, including $\log N_1=S-2m+o(n)$, and completes both threshold proofs.
+

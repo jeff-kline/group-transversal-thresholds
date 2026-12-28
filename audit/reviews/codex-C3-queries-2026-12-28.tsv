@@ -1,0 +1,187 @@
+date	source	query	outcome	record
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works/2612.08730	Retrieved metadata	vine-latest.json
+2026-12-28	GitHub	gh search code TheoremMain --repo emmavine/asymptotic-combinatorics --limit 10 --json repository,path,url	10 items returned	gh-control-code.json
+2026-12-28	arxiv.org	https://arxiv.org/pdf/2612.35504	Document retrieved	hou.pdf
+2026-12-28	GitHub	gh search repos asymptotic-combinatorics --owner emmavine --json fullName,description,url	1 items returned	gh-control-repos.json
+2026-12-28	itsdavis.com	https://itsdavis.com/solved-conjectures/results/ryser-latin-square/resilience-audit/	Document retrieved	davis-audit.html
+2026-12-28	itsdavis.com	https://itsdavis.com/solved-conjectures/results/ryser-latin-square/resilience/	Document retrieved	davis.html
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=cites:W4408219644&per_page=200&select=id,title,doi,publication_year,abstract_inverted_index	Retrieved, 65 indexed appearances	mp-cites.json
+2026-12-28	api.semanticscholar.org	https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s00222-025-01328-x/citations?fields=title,year,externalIds,abstract&limit=200	Retrieved, 5 indexed appearances	mp-ss.json
+2026-12-28	api.github.com	https://api.github.com/repos/emmavine/asymptotic-combinatorics/commits?path=group-transversals&per_page=10	1 items returned	vine-source.json
+2026-12-28	export.arxiv.org	https://export.arxiv.org/api/query?search_query=%28all:%22transversals%22+OR+all:%22Hall-Paige%22+OR+all:%22group+tables%22+OR+all:%22Latin+squares%22%29+AND+submittedDate:%5B202612120000+TO+202612292359%5D&sortBy=submittedDate&sortOrder=descending&max_results=100	Retrieved, 100 indexed appearances	arx.xml
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=group%20tables&limit=100	Retrieved, 2 indexed appearances	group-tables-hex.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?search=%22group%20tables%22%20AND%20%22transversals%22&sort=publication_date:desc&per_page=75&select=id,title,doi,publication_year,abstract_inverted_index	Retrieved, 75 indexed appearances	openalex-tr.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22group%20tables%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	group-tables-zen.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=Hall-Paige&limit=100	0 works returned	Hall-Paige-hex.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22Hall-Paige%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	Hall-Paige-zen.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=group%20tables&limit=50	Retrieved, 50 indexed appearances	group-tables-aix.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=transversals&limit=100	Retrieved, 28 indexed appearances	transversals-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=Hall-Paige&limit=50	Retrieved, 1 indexed appearances	Hall-Paige-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22transversals%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	transversals-zen.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=transversals&limit=50	Retrieved, 50 indexed appearances	transversals-aix.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=resolutions&limit=100	Retrieved, 27 indexed appearances	resolutions-hex.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22resolutions%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	resolutions-zen.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=Latin%20squares&limit=100	Retrieved, 23 indexed appearances	Latin-squares-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=resolutions&limit=50	Retrieved, 50 indexed appearances	resolutions-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22Latin%20squares%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	Latin-squares-zen.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=transversal%20decomposition&limit=100	0 works returned	transversal-decomposition-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=Latin%20squares&limit=50	Retrieved, 50 indexed appearances	Latin-squares-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22transversal%20decomposition%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	transversal-decomposition-zen.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=complete%20mappings&limit=100	Retrieved, 2 indexed appearances	complete-mappings-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=transversal%20decomposition&limit=50	Retrieved, 27 indexed appearances	transversal-decomposition-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22complete%20mappings%22&sort=mostrecent&size=40	NOT PERFORMED — curl: (22) The requested URL returned error: 400	complete-mappings-zen.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=complete%20mappings&limit=50	Retrieved, 22 indexed appearances	complete-mappings-aix.json
+2026-12-28	GitHub	gh search repos '"group transversals"' --limit 40 --json fullName,url,description	0 items returned	rep-1.json
+2026-12-28	GitHub	gh search repos '"Hall-Paige"' --limit 40 --json fullName,url,description	1 items returned	rep-2.json
+2026-12-28	GitHub	gh search repos '"Latin square" transversal' --limit 40 --json fullName,url,description	0 items returned	rep-3.json
+2026-12-28	GitHub	gh search repos '"asymptotic-combinatorics" fork:true' --limit 40 --json fullName,url,description	2 items returned	rep-4.json
+2026-12-28	GitHub	gh search code 'group-transversals' --limit 40 --json repository,path,url	16 items returned	code-5.json
+2026-12-28	GitHub	gh search code '"Decompositions of group tables"' --limit 40 --json repository,path,url	0 items returned	code-6.json
+2026-12-28	GitHub	gh search code '"Hall-Paige" transversals' --limit 40 --json repository,path,url	0 items returned	code-7.json
+2026-12-28	GitHub	gh search code '"Pokrovskiy" "7.4"' --limit 40 --json repository,path,url	0 items returned	code-8.json
+2026-12-28	GitHub	gh search code '"Group tables" transversal resilience' --limit 40 --json repository,path,url	0 items returned	code-9.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22group%20tables%22&sort=mostrecent&size=20	Retrieved, 7 indexed appearances	group-tables-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22Hall-Paige%22&sort=mostrecent&size=20	0 hits returned	Hall-Paige-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22transversals%22&sort=mostrecent&size=20	Retrieved, 20 indexed appearances	transversals-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22resolutions%22&sort=mostrecent&size=20	Retrieved, 20 indexed appearances	resolutions-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22Latin%20squares%22&sort=mostrecent&size=20	Retrieved, 20 indexed appearances	Latin-squares-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22transversal%20decomposition%22&sort=mostrecent&size=20	0 hits returned	transversal-decomposition-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22complete%20mappings%22&sort=mostrecent&size=20	Retrieved, 8 indexed appearances	complete-mappings-zen.json
+2026-12-28	export.arxiv.org	https://export.arxiv.org/api/query?search_query=all:%22quasirandom%20groups%22%20AND%20%28cat:math.CO%20OR%20cat:math.GR%29&sortBy=submittedDate&sortOrder=descending&max_results=100	Retrieved, 21 indexed appearances	quasi-arx.xml
+2026-12-28	export.arxiv.org	https://export.arxiv.org/api/query?search_query=cat:math.CO%20AND%20%28abs:%22Latin%20squares%22%20OR%20abs:%22group%20tables%22%20OR%20abs:%22Hall-Paige%22%29&sortBy=submittedDate&sortOrder=descending&max_results=100	Retrieved, 100 indexed appearances	partial-arx.xml
+2026-12-28	api.openalex.org	https://api.openalex.org/works?search=%22quasirandom%20groups%22%20AND%20%22transversals%22&per_page=60&select=id,title,doi,publication_year,abstract_inverted_index	Retrieved, 21 indexed appearances	quasi-oa.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2612.35504	Retrieved metadata	hou-refs.json
+2026-12-28	api.github.com	https://api.github.com/repos/emmavine/asymptotic-combinatorics/contents/	37 items returned	em-vine.json
+2026-12-28	api.github.com	https://api.github.com/repos/1337isnot1337/solved-conjectures/commits?path=results/ryser-latin-square&per_page=10	1 items returned	davis-commits.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=quasirandom%20groups&limit=100	Retrieved, 1 indexed appearances	quasirandom-groups-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=quasirandom%20groups&limit=50	0 papers returned	quasirandom-groups-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22quasirandom%20groups%22&sort=mostrecent&size=20	0 hits returned	quasirandom-groups-zen.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=transversal%20packings&limit=100	0 works returned	transversal-packings-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=transversal%20packings&limit=50	Retrieved, 5 indexed appearances	transversal-packings-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22transversal%20packings%22&sort=mostrecent&size=20	0 hits returned	transversal-packings-zen.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=orthogonal%20mates&limit=100	0 works returned	orthogonal-mates-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=orthogonal%20mates&limit=50	Retrieved, 4 indexed appearances	orthogonal-mates-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22orthogonal%20mates%22&sort=mostrecent&size=20	Retrieved, 1 indexed appearances	orthogonal-mates-zen.json
+2026-12-28	arxiv.org	https://arxiv.org/pdf/2209.02180	Document retrieved	quasi-latin.pdf
+2026-12-28	arxiv.org	https://arxiv.org/pdf/2003.01798	Document retrieved	emm.pdf
+2026-12-28	api.openalex.org	https://api.openalex.org/works/W4408219644	Retrieved metadata	mp-openalex-meta.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25117445	Retrieved metadata	ab11.json
+2026-12-28	raw.githubusercontent.com	https://raw.githubusercontent.com/emmavine/asymptotic-combinatorics/HEAD/abelian-resolutions/article/abelian-resolutions.pdf	Document retrieved	vine-companion.pdf
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25117446/files/Abelian-Transversals-and-Generated-Groups.pdf/content	Document retrieved	ab11.pdf
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25669021	Retrieved metadata	companion.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=doi:10.48550/arxiv.2204.09666&per_page=200&select=id,title,doi,publication_year,abstract_inverted_index	1 records returned	mp-arx-cites.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=title.search:a%20random%20hall-paige%20conjecture&select=id,title,doi,cited_by_count	1 records returned	mp-title.json
+2026-12-28	api.github.com	https://api.github.com/repos/emmavine/asymptotic-combinatorics/commits?path=abelian-resolutions&per_page=10	1 items returned	comp-revisions.json
+2026-12-28	mkwn.github.io	https://mkwn.github.io/CPMDH.pdf	Document retrieved	cpmdh.pdf
+2026-12-28	arxiv.org	https://arxiv.org/pdf/0710.3877	Document retrieved	gowers.pdf
+2026-12-28	users.monash.edu.au	https://users.monash.edu.au/~iwanless/papers/transurveyBCC.pdf	NOT PERFORMED — curl: (56) The requested URL returned error: 503	survey.pdf
+2026-12-28	GitHub	gh search repos 'open-math-agents' --limit 10 --json fullName,url,description	10 items returned	oma-reps.json
+2026-12-28	GitHub	gh search prs '"Hall-Paige"' --limit 65 --json repository,url,title	8 items returned	pr-0.json
+2026-12-28	GitHub	gh search prs '"group table" transversal' --limit 65 --json repository,url,title	0 items returned	pr-1.json
+2026-12-28	GitHub	gh search prs '"Müyesser" "7.4"' --limit 65 --json repository,url,title	0 items returned	pr-2.json
+2026-12-28	GitHub	gh search prs '"transversals" "Pokrovskiy"' --limit 65 --json repository,url,title	0 items returned	pr-3.json
+2026-12-28	GitHub	gh search prs '"abelian" "transversals"' --limit 65 --json repository,url,title	3 items returned	pr-4.json
+2026-12-28	GitHub	gh search prs '"complete mappings" transversals' --limit 65 --json repository,url,title	0 items returned	pr-5.json
+2026-12-28	arxiv.org	https://arxiv.org/pdf/2606.13764	Document retrieved	zy.pdf
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22zero-sum%20triples%22&sort=mostrecent&size=20	Retrieved, 2 indexed appearances	xy-zen.json
+2026-12-28	dmtcs.episciences.org	https://dmtcs.episciences.org/articles/10998/download	Document retrieved	cichacz.pdf
+2026-12-28	dmtcs.episciences.org	https://dmtcs.episciences.org/articles/14599/download	Document retrieved	cichacz2.pdf
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=cites:W4408219644,is_paratext:true%7Cfalse,is_retracted:true%7Cfalse&per_page=200&select=id,title,doi,publication_year	65 records returned	mp-unfiltered.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=cites:W4408219644,to_publication_date:2019-12-31&per_page=200&select=id,title,doi,publication_year	2 records returned	mp-early.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=zero-sum%20partitions&limit=100	0 works returned	zero-part-hex.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?q=zero-sum%20triples&limit=100	Retrieved, 2 indexed appearances	zero-sum-hex.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=zero-sum%20partitions&limit=50	Retrieved, 24 indexed appearances	zero-part-aix.json
+2026-12-28	aixiv.online	https://aixiv.online/api/v1/papers?q=zero-sum%20triples&limit=50	Retrieved, 38 indexed appearances	zero-sum-aix.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22zero-sum%20partition%22&sort=mostrecent&size=20	0 hits returned	zero-part-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records?q=title:%22partial%20line%20spreads%22&sort=mostrecent&size=20	0 hits returned	code-holes-zen.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25414077	Retrieved metadata	latest-LF.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25264334	Retrieved metadata	latest-Wang.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25419516	Retrieved metadata	latest-block.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=cites:W4408219644,publication_year:2024&per_page=200&select=id,title,doi,publication_year	3 records returned	mp-2024.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=cites:W4408219644,publication_year:2025&per_page=200&select=id,title,doi,publication_year	8 records returned	mp-2025.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25414077/versions/latest	Retrieved metadata	recheck-0.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25264334/versions/latest	Retrieved metadata	recheck-1.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25419516/versions/latest	Retrieved metadata	recheck-2.json
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25669021/versions/latest	Retrieved metadata	recheck-3.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works/2612.08727	Retrieved metadata	hex-status.json
+2026-12-28	api.semanticscholar.org	https://api.semanticscholar.org/graph/v1/paper/ARXIV:2204.09666/citations?fields=title,year,externalIds,abstract&limit=200	NOT PERFORMED — curl: (56) The requested URL returned error: 429	mp-doi-ss.json
+2026-12-28	api.openalex.org	https://api.openalex.org/works?filter=cites:W4408219644&include_xpac=true&per_page=200&select=id,title,doi,publication_year,abstract_inverted_index	Retrieved, 67 indexed appearances	mp-xpac.json
+2026-12-28	hexagonmath.org	https://hexagonmath.org/api/v1/works?orcid=0009-0009-2762-9654&limit=100	NOT PERFORMED as author search — unfiltered response	kline-recheck.json
+2026-12-28	arxiv.org	https://arxiv.org/pdf/2410.22245	Document retrieved	survey-zeros.pdf
+2026-12-28	zenodo.org	https://zenodo.org/api/records/25412699	Retrieved metadata	multiplicative.json
+2026-12-28	export.arxiv.org	https://export.arxiv.org/api/query?search_query=%28all:%22resolutions%22+OR+all:%22Steiner+triple%22+OR+all:%22Hall-Paige%22+OR+all:%22transversals%22%29+AND+cat:math.CO&sortBy=submittedDate&sortOrder=descending&max_results=60	Retrieved, 60 indexed appearances	candidates2026.xml
+2026-12-28	Web search	"group tables" "decomposition" transversals resilience regular deletions Emma Vine linear prescribed gaps	6 result fields logged	web0
+2026-12-28	Web search	"Resolutions of random designs and regular hypergraphs" applications criteria near group tables Hou Zhang vertex-transitive	14 result fields logged	web2
+2026-12-28	Web search	"transversals" group table regular partial latin squares decomposed disjoint group linear deletions orthogonal mates 2026 December	19 result fields logged	web1
+2026-12-28	Web search	"Decompositions of group tables" theorem C generalization Vine prescribed deletions partial Latin square group tables site:github.com OR site:zenodo.org OR site:arxiv.org	NOT PERFORMED for evidence — no result retained	web3
+2026-12-28	Web search	"Hall-Paige" "abelianization" sharp threshold deletion prescribed Müyesser Pokrovskiy asymptotic group transversal dense subsets 2026	18 result fields logged	web4
+2026-12-28	Web search	rainbow matching exact completion partial orthogonal mates group table latin square disjoint transversals dense 2026	18 result fields logged	web5
+2026-12-28	Web search	"quasirandom groups" "perfect matching" group table density 1/2 rainbow matching abelianization partial transversal groups	11 result fields logged	web7
+2026-12-28	Web search	"quasirandom groups" "transversals" Hall–Paige arbitrarily prescribed matching group table subsets half density	12 result fields logged	web6
+2026-12-28	Web search	"Hall–Paige" quasirandom group threshold group table density deletion 2026 universal perfect matching	14 result fields logged	web8
+2026-12-28	Web search	counting perfect matchings regular hypergraphs maximum entropy fractional design almost perfect matchings Luria Kevin Kwan Simkin partial decomposition entropy formula	19 result fields logged	web11
+2026-12-28	Web search	transversals latin square entropy "orthogonal mates" enumeration full decomposition partial packing k transversals maximum entropy number	18 result fields logged	web10
+2026-12-28	Web search	"Gowers" "quasirandom groups" product mixing theorem nontrivial representations product size bound Babai Nikolov Pyber	21 result fields logged	web9
+2026-12-28	Web search	rainbow decomposition "group tables" quasirandom groups transversals perfect matching Hall–Paige arbitrary subsets density threshold site:github.com OR site:arxiv.org OR site:hexagonmath.org	7 result fields logged	web13
+2026-12-28	Web search	"Latin square" dense partial "orthogonal mate" completions sparse forbidden linear deletions group Cayley tables orthogonal mate existence	19 result fields logged	web12
+2026-12-28	Web search	"orthogonal mate" "completion" sparse partial Latin squares group tables linear dense preassigned entries partial transversal completion	14 result fields logged	web14
+2026-12-28	Web search	"orthogonal mates" transversal extension "partial" group tables sparse orthogonal mate existence prescribed transversals group table 2026	11 result fields logged	web15
+2026-12-28	Web search	"A random Hall-Paige conjecture" "Problem 7.3" Pokrovskiy group tables 7.4 2026	3 result fields logged	web16
+2026-12-28	Web search	"Counting resolutions" Emma Vine abelian quotient triple systems group transversals recent	5 result fields logged	web17
+2026-12-28	Web search	"maximum entropy" counting perfect matchings linear hypergraphs fractional matchings Dirac Sara Kwan entropy 2026	19 result fields logged	web18
+2026-12-28	Web search	"entropy" "partial" orthogonal mate group transversals counting maximum entropy group tables Hall Paige asymptotic	8 result fields logged	web19
+2026-12-28	Web search	"counting" "disjoint transversals" Latin squares entropy upper lower bounds decompositions 2026	14 result fields logged	web20
+2026-12-28	Web search	"quasirandom groups" dense subsets transversals prescribed rows columns group tables group perfect matchings half product mixing Gowers arxiv	21 result fields logged	web21
+2026-12-28	Web search	"group tables" "transversals" site:github.com/open-math-agents OR site:github.com/teorth	1 result fields logged	web22
+2026-12-28	Web search	"transversals" "Müyesser" site:github.com "threshold" Hall-Paige problem 7.4	NOT PERFORMED for evidence — no result retained	web23
+2026-12-28	Web search	"group transversals" arxiv deletion asymptotic sharp leading density Zp 2/3 rainbow matching problem Pokrovskiy prescribed lists	12 result fields logged	web24
+2026-12-28	Web search	"Counting resolutions of projective and affine geometries" Vine generalization group tables linear transversal partition	6 result fields logged	web25
+2026-12-28	Web search	"prescribed" "rainbow matchings" Hall Paige group table sharp "intervals" half table universal 2026	10 result fields logged	web26
+2026-12-28	Web search	prescribed lists sharp density "group tables" 3/4 "Hall-Paige" problem 7.3 7.4 resilient orthogonal mate 2026 site:zenodo.org OR site:hexagonmath.org OR site:arxiv.org	4 result fields logged	web27
+2026-12-28	Web search	"least non-partitionable" zero sum triples asymptotic Yang Zhang follow-up Müyesser groups "non-partite"	13 result fields logged	web28
+2026-12-28	Web search	"zero-sum triples" "Müyesser" partition 3/4 threshold density conjecture finite Abelian sets 2026	6 result fields logged	web29
+2026-12-28	Web search	"Steiner triple systems" "zero-sum" packings resolutions subset robustness linear vertex deletion threshold 2026 3/4	11 result fields logged	web30
+2026-12-28	Web search	"partial resolutions" counting perfect matchings "entropy" hypergraphs edge disjoint linear Steiner triple systems theorem regular Vine	8 result fields logged	web31
+2026-12-28	Web search	"projective" triple system "partial resolutions" density threshold arbitrary subset disjoint lines 3/4 F2 resilience Steiner 2026	7 result fields logged	web32
+2026-12-28	Web search	"zero-sum triples" "elementary abelian" dense subset partitions zero-sum partitions F2^n 3/4 arbitrary sets additive complete mappings	3 result fields logged	web33
+2026-12-28	Web search	"zero-sum triples" "partition" "subsets" finite abelian 3/4 largest nonpartitionable cyclic group partitions 2026 Yang	14 result fields logged	web34
+2026-12-28	Web search	"partition into lines" binary projective space subset spread holes sufficiently large Steiner triple systems density 3/4	8 result fields logged	web35
+2026-12-28	Web search	"resilience" "Steiner triple systems" induced subhypergraph after vertex deletions matching projective geometry F2 zero sum partition 3/4	8 result fields logged	web36
+2026-12-28	Web search	"zero sum" "triples" dense "subset" elementary abelian 2-group partition F_2^n partial spreads large subsets zero sum matching	17 result fields logged	web37
+2026-12-28	Web search	"zero sum partitions" subsets abelian groups "triples" elementary abelian Cichacz projective geometry spanning matching partitions 2026	15 result fields logged	web38
+2026-12-28	Web search	"partial line spread" "prescribed holes" binary projective divisible sets complement extend partition lines 3/4	NOT PERFORMED for evidence — no result retained	web39
+2026-12-28	Web search	"F_2" "prescribed holes" binary partial spreads divisible sets optimal triples vector space complement 3/4	10 result fields logged	web40
+2026-12-28	Web search	"counting" "edge-disjoint perfect matchings" linear hypergraphs entropy lower bound approximate factorization transversal design partial resolution	16 result fields logged	web41
+2026-12-28	Web search	Vine "abelian quotient" hypergraphs "counting" resolutions homogeneous labels 2026 triple systems arbitrary dense transfer arxiv	11 result fields logged	web42
+2026-12-28	Web search	"Complete mappings stabilizing a subgroup" Gail Evans parities cosets cyclic extension result groups	16 result fields logged	web43
+2026-12-28	Web search	"Disjoint Zero-Sum Subsets in Abelian Groups" Cichacz survey partitions prescribed subsets zero sum 2026	16 result fields logged	web44
+2026-12-28	Web search	"Compositions and parities of complete mappings" orthomorphisms subgroup complete map theorem extension	13 result fields logged	web45
+2026-12-28	Web search	"Timeline of 21st Century Mathematics" algebra Latin squares Hall Paige 2026 Springer section	11 result fields logged	web46
+2026-12-28	Web search	"Coset and Fiber Constructions for Rainbow Trees" graph abelian	5 result fields logged	web47
+2026-12-28	Web search	"Large-scale structures in groups" Müyesser UCL thesis "largest" asymptotic problem cyclic transversals deletion discussion 2024 site:discovery.ucl.ac.uk	NOT PERFORMED for evidence — no result retained	web48
+2026-12-28	hexagonmath.org	https://hexagonmath.org/robots.txt	Retrieved rules for release refresh	rules-hexagonmath.org
+2026-12-28	zenodo.org	https://zenodo.org/robots.txt	Retrieved rules for release refresh	rules-zenodo.org
+2026-12-28	github.com	https://github.com/robots.txt	Retrieved rules for release refresh	rules-github.com
+2026-12-28	api.openalex.org	https://api.openalex.org/robots.txt	Retrieved rules for release refresh	rules-api.openalex.org
+2026-12-28	api.github.com	https://api.github.com/robots.txt	NOT PERFORMED — HTTP 404. GitHub searches used the supported gh client.	rules-api.github.com
+2026-12-28	GitHub	gh search code Muyesser Pokrovskiy transversal --limit 40 --json repository,path,url	6 results, plasma-ai/erdos, alpmuye/alpmuye.github.io, AlexenderSokolov/cross-theory-formal-database, tamnd/arxiv	codeM
+2026-12-28	GitHub	gh search repos Muyesser Pokrovskiy transversal --limit 40 --json fullName,url,description	0 results	reposM
+2026-12-28	GitHub	gh search code Hall-Paige deletion threshold --limit 40 --json repository,path,url	16 results, TRBF/kogaion, plasma-ai/erdos, zianyan233/proof-atlas, zianyan233/random-hall-paige-counting, HeinrichHartmann/arxiv_meta, zianyan233/zianyan233.github.io, mathesis-papers/human-in-the-loop-automated-research, V1999B/math-singularity-radar, mathesis-papers/10.5281-zenodo.24626945-human-in-the-loop-automated-research-verification-centered-scientific	codeH
+2026-12-28	GitHub	gh search repos Hall-Paige deletion threshold --limit 40 --json fullName,url,description	0 results	reposH
+2026-12-28	Hexagon	https://hexagonmath.org/rss/all	50 entries, initial field count	hexrss
+2026-12-28	Hexagon	https://hexagonmath.org/rss/all	50 titles screened, no target title judged close	hxrss2
+2026-12-28	Hexagon	https://hexagonmath.org/list/2612	Retrieved, first text filter inconclusive due to HTML layout. Reparsed below	hexlist
+2026-12-28	Hexagon	https://hexagonmath.org/list/2612	Retrieved, output truncated by embedded script. Reparsed below	hxlist2
+2026-12-28	Hexagon	https://hexagonmath.org/list/2612	First page, Latin square comparison under GRH	hex
+2026-12-28	Hexagon	https://hexagonmath.org/list/2612?page=35	Both Vine works found	hex?page=35
+2026-12-28	Hexagon	https://hexagonmath.org/list/2612?page=36	Row symmetry and transversal extensions, different problem (2612.08860)	hex?page=36
+2026-12-28	OpenAlex	https://api.openalex.org/works?filter=cites:W7253997452&include_xpac=true&per_page=200&select=id,title	4 citing titles screened, listed in report	hou2
+2026-12-28	OpenAlex	https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2209.02180?select=id,title,cited_by_count	https://openalex.org/W4378092965 — Transversals in quasirandom latin squares	emm2meta
+2026-12-28	OpenAlex	https://api.openalex.org/works?filter=cites:W4378092965&include_xpac=true&per_page=200&select=id,title	16 citing titles screened, listed in report	emm2
+2026-12-28	OpenAlex	https://api.openalex.org/works/https://doi.org/10.5281/zenodo.25669021?select=id,title,cited_by_count	https://openalex.org/W7254800590 — Counting resolutions of projective and affine geometries, and of triple systems with an abelian quotient	vine2meta
+2026-12-28	OpenAlex	https://api.openalex.org/works?filter=cites:W7254800590&include_xpac=true&per_page=200&select=id,title	1 citing titles screened, listed in report	vine2
+2026-12-28	Zenodo	https://zenodo.org/api/records/25264334/files/zianyan233/random-hall-paige-counting-v1.0.0.zip/content	Archive contents listed, paper/main.tex present	wang-archive
+2026-12-28	Zenodo	https://zenodo.org/api/records/25264334/files/zianyan233/random-hall-paige-counting-v1.0.0.zip/content	Read main theorem and perturbation hypotheses in paper/main.tex	wang-source
+2026-12-28	Zenodo	https://zenodo.org/api/records/25419516/files/Sun-Minimum-blockers-v1.0.0.pdf/content	Checked Li–Feng blocker results against PDF	block-source
+2026-12-28	arXiv	https://arxiv.org/pdf/2209.02180	Opened v2 and checked Theorem 1.2	EMM-verify
+2026-12-28	Workspace	Other review trees, Hall–Paige, Müyesser and Pokrovskiy, group tables and transversal, disjoint perfect matchings, zero-sum triples, partitions into lines, resolutions of projective geometries	17 matching text files. Screened excerpts. See limitations in report	local

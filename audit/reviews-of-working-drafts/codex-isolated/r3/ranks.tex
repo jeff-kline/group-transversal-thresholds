@@ -1,0 +1,76 @@
+\secx{Small weights for a fractional solution}\label{lp}
+\begin{lemma}\label{fraction}
+For $m=\lambda n$ satisfying either upper density hypothesis and $\Delta(\mathcal F)\le\beta n$ with $\beta$ sufficiently small in terms of $\eps$ (any $\beta\le\eps/10$ for the arithmetic regime with $p=2,3$), the hypergraph of allowed edges has nonnegative edge weights at most $C_\eps/n$ summing to $1$ at each vertex. No sum hypothesis is needed.
+\end{lemma}
+\begin{proof}
+Here the slack $\eps$ denotes the slack available to this lemma. In the arithmetic regime if $p=2,3$, $\beta\le\eps/10$ suffices in its proof. All edge sums below use only allowed edges. Give vertices arbitrary real weights $w_v$, put $L(e)=(-\sum_{v\in e}w_v)_+$ and $L_0=\sum_e L(e)$. By separating the all-ones vector from the incidence image of the box $[0,C_\eps/n]^E$, it suffices to show
+\begin{equation}\label{dual}
+ -\sum_v w_v\le (C_\eps/n)L_0.
+\end{equation}
+Order each part increasingly by weight. A rank $r\in(0,\lambda]$ denotes position $\lceil nr\rceil$. We couple three ranks, each uniform on $[0,\lambda]$, writing $W$ for the sum of their weights. The aim is to see many edges below the selected weights.
+
+\head{The case $p=2,3$}Randomly permute three ranks, one uniform on $[0,\lambda/3]$ and two opposite uniforms on $[\lambda/3,\lambda]$ summing to $4\lambda/3$. The marginals are uniform. For the vertex $x$ at the small rank the other two prefixes give at least $(4\lambda/3-1-\beta)n$ allowed edges through $x$ by intersection and the local deletion bound. Each contributes at least $(-W)_+$. Summing the bound over possible $x$, each with probability at most $1/m$ of being the distinguished small vertex, gives
+\[
+ -\sum_v w_v/m=-\E W\le\E(-W)_+
+ \le 3L_0/[m(4\lambda/3-1-\beta)n].
+\]
+
+\head{The half threshold}
+Here use $\gamma=\eps/16$. With probability $3\gamma/\lambda$, take one rank uniform on $[0,\gamma]$ and two uniform on $[\lambda-2\gamma,\lambda]$, in random order. Otherwise take three uniforms on $[\gamma,\lambda-2\gamma]$. These marginals are uniform on $[0,\lambda]$. In the first case the two large ranks sum to more than $1+\eps$, so the preceding small-vertex estimate applies to the expectation times the indicator of this case, with denominator $(\eps-\beta)n$ in place of $(4\lambda/3-1-\beta)n$. Indeed each vertex has unconditional probability at most $1/m$ of being the small vertex. In the second, mixing gives at least $(\gamma^3-D_\eps^{-1/2}-\beta)n^2$ allowed edges in the prefixes. Take $D_\eps$ large and $\beta$ small so this exceeds $\gamma^3n^2/2$. Then $(-W)_+\le2L_0/(\gamma^3n^2)$ in this case, proving \eqref{dual}.
+
+\head{A coupling for a prime $d\ge5$}Now suppose $p\ge5$. For any prime $d\ge p$ first construct three uniform ranks $s_i$ on $[0,\rho_d]$ with
+\begin{equation}\label{ranks}
+ \sum_i\lfloor ds_i\rfloor=d-1,\qquad
+ \sum_i s_i\ge1+\sigma_d,\quad
+ \sigma_d=\begin{cases}1/(2d)&d\equiv1\bmod3,\\
+ 1/(3d)&d\equiv2\bmod3.
+ \end{cases}
+\end{equation}
+Write $d=3u+1$ or $3u+2$, $t=2u+1$. Start with $J$ uniform on $\{0,\ldots,2u\}$, $K=J+u\bmod t$ and $M=3u-J-K$. The integer sums $J+K$ run once through $u,\ldots,3u$ by the two parities, so all three coordinates are uniform. These are the desired integer parts for $d=3u+1$.
+
+For $d=3u+2$ increment exactly one coordinate, giving a coordinate of current value $x$ probability $(x+1)/(3u+3)$ of being chosen. These probabilities sum to one. For one coordinate the probability flow from $j$ to $j+1$ is $(j+1)/[t(3u+3)]$. Hence levels $0,\ldots,t-1$ each have mass $d/[t(d+1)]$ and the last level $t$ has mass $1/(d+1)$. This is the integer part of a uniform number on $[0,t+\alpha]$ with $\alpha=t/d$ and $t+\alpha=d\rho_d$. At most one coordinate has the truncated last level.
+
+\head{Filling the levels}To couple uniform variables on three intervals whose lengths satisfy the triangle inequalities, choose planar vectors with these lengths summing to zero. Their scalar products with one uniform point on the unit sphere in three dimensions are uniform on the intervals centered at zero of twice those lengths, by the spherical zone area formula. Halving and translating gives uniforms with sum equal to the sum of the midpoints. For $d=3u+1$, take fractional parts on $[0,1]$ by this construction. Adding them to the levels and dividing by $d$ gives \eqref{ranks}.
+
+For $d=3u+2$ let $J'_i$ denote the output level after incrementing. Let $E$ mean that a coordinate reaches the truncated top level $t$. Given an ordinary output level $j<t$ at coordinate $i$, put $r_{ij}=\Pr(E\mid J'_i=j)$. On $E$ the increment was assigned to the unique input at level $2u$, so an ordinary coordinate had input $j$. An input at a given coordinate determines the integer triple. The joint probability is at most $(1/t)t/(d+1)$. Dividing by the ordinary output probability $d/[t(d+1)]$ gives $r_{ij}\le t/d$. In particular $r_{ij}/(1-r_{ij})\le(2u+1)/(u+1)$.
+
+Put $c=1/(6d)$. On $E$, conditionally on the integer triple, choose fractional parts with the truncated coordinate uniform on $[0,t/d]$ and the others uniform on $[c,1]$. The three lengths satisfy the triangle inequalities. The sphere construction above gives the constant sum of the midpoints $1+c+t/(2d)=4/3$.
+
+Off $E$, first take three uniform fractions of constant sum $3/2$. For each coordinate transform its fraction by the quantile function of
+\[
+ \frac{\operatorname{Unif}[0,1]-r_{ij}\operatorname{Unif}[c,1]}{1-r_{ij}} .
+\]
+This is a probability distribution because $r_{ij}<1-c$. The quantile is piecewise linear, with its maximum downward shift $c r_{ij}/(1-r_{ij})$ at input $c/(1-r_{ij})$. Thus the total downward shift is at most $3c(2u+1)/(u+1)\le1/6$, since $3(2u+1)\le(3u+2)(u+1)$ for $u\ge1$. The conditional mixture given each ordinary output level is exactly uniform. The integer sum is $d-1$, so the unscaled sum of ranks is at least $1+1/(3d)$.
+
+Rescale to $r_i=\lambda s_i/\rho_d$. We claim
+\begin{equation}\label{margin}
+                  \sum_i r_i\ge 1+1/(3p)+\eps .
+\end{equation}
+Here $\rho_d$ decreases along primes at least five. Even a step of two from a corrected to an uncorrected value drops by $(d-2)/(3d^2(d+2))$. For a corrected prime $d\equiv2\bmod3$ the lower sum divided by $\rho_d$ is
+\[
+ f(d)=\frac{3d^2+d}{2d^2+d-1}
+     =\frac32-\frac{d-3}{2(2d^2+d-1)}.
+\]
+This increases from 7 onward and $f(11)>f(5)$. For $p\equiv2$ this gives $\rho_p f(d)\ge 1+1/(3p)$ for every corrected prime $d\ge p$. For $p\equiv1$, use $\rho_p(d-3)/(2(2d^2+d-1))\le(2p+1)/(12pd)\le1/(6p)$ because $d\ge p+2$. Uncorrected primes always use the stronger ratio $3/2$. The additional slack contributes at least $\varepsilon$.
+
+\head{Choosing just one index}Put $\gamma=\eps/8$, $\tau=\eps^2/1000$ and choose the removal constant $\kappa$ for $\tau$. Require $\beta\le\min(\kappa/2,\eps/100)$. Consider \emph{all} rank vectors with $r_i\in[\gamma,\lambda]$ satisfying \eqref{margin} whose three prefixes have fewer than $\kappa n^2/2$ allowed edges. The entire forbidden set has size at most $n\Delta(\mathcal F)\le\kappa n^2/2$ by counting in the first part. Thus these prefixes contain fewer than $\kappa n^2$ table edges. Removing at most $\tau n$ entries per prefix leaves nonempty solution-free sets of total size $>n+n/(3p)$. Lemma~\ref{coset} gives an index $d$ with coset counts $b_i$ of sum $d+1$.
+
+All possible such indices, across all vectors and all permitted removals and covers, coincide. Otherwise take two such vectors with indices $d,e$ and counts $b_i,c_i$. In at least two parts one vector has prefixes no longer than the other. Name it the $d$-vector and call these parts 1 and 2. The smaller prefix in each lies inside the intersection of the two coset covers except for at most $2\tau n$ labels. The intersection count after Lemma~\ref{coset} gives for this vector
+\[
+ \sum r_i\le \frac{b_1 c_1+b_2 c_2}{de}+\frac{b_3}d+5\tau
+ \le\frac{\max(b_1,b_2)+b_3}{d}+5\tau\le1+5\tau,
+\]
+since $c_1+c_2\le e$ and each count is positive. This contradicts \eqref{margin}.
+
+
+If the unique index is $d=2s+1=3^a$, use three uniform ranks on $[0,\lambda]$ with constant sum $3\lambda/2$. Indeed $3\rho_p/2-1\ge 1/d$. For $p\equiv1\bmod3$ use $d>2p$, and for $p\equiv2\bmod3$ use $s\equiv1$, hence $s\ge p+2$ and $(p-1)/(2p^2)>1/(2p+5)$. This coupling satisfies \eqref{margin}. For ranks at least $\gamma$ a sparse prefix triple would have remaining total density above $1+1/d$, impossible.
+
+Otherwise use the unique prime index, or $p$ if no such vector exists, for the coupling above. When all $r_i\ge\gamma$, we have $r_i-s_i\ge\gamma\eps>\tau$. Were there fewer than $\kappa n^2/2$ allowed edges, the surviving prefixes would require at least $\lfloor ds_i\rfloor+1$ cosets each at that index. Their sum is $d+2$, impossible. In either construction $(-W)_+\le 2L_0/(\kappa n^2)$ in this case.
+
+If some $r_i<\gamma$, the other two ranks sum to more than $1+\eps-\gamma$. Through the small vertex there are at least $(\eps-\gamma-\beta)n$ allowed edges in the other prefixes. The first case of this proof now gives
+\[
+ -\sum_v w_v/m\le \E(-W)_+
+ \le 2L_0/(\kappa n^2)+3L_0/[m(\eps-\gamma-\beta)n].
+\]
+This proves \eqref{dual} uniformly. The ordering and the index may depend on the dual weights.
+\end{proof}

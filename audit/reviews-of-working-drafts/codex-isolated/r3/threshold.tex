@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[margin=1.02in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor,graphicx,pdfpages}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{ink}{HTML}{142940}
+\definecolor{slate}{HTML}{45596C}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Sharp thresholds, packing and completion for group transversals},pdfauthor={Internal research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}RESILIENT GROUP TRANSVERSALS}
+\fancyhead[R]{\small\sffamily\color{slate}Research draft\quad 28 Dec 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Internal working argument\quad / \quad Internal review only}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand\headrulewidth{0.3pt}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{sea}#1.}\enspace}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ab}{A}
+\newcommand{\ord}{\mathop{\rm ord}}
+\DeclareMathOperator{\rank}{rank}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\secx}[1]{\section{#1}}
+\setlength{\parindent}{1.28em}
+\setlength{\parskip}{1.5pt}
+\allowdisplaybreaks
+\raggedbottom
+\widowpenalty=8000\clubpenalty=8000
+\begin{document}
+\noindent{\color{ink}\LARGE\bfseries How much of a group table can we delete?}\par
+\smallskip\noindent{\color{sea}\large\bfseries Sharp thresholds, packing and completion for transversals}\par\medskip
+\noindent\textbf{\color{sea}Abstract.}
+A transversal selects one cell in each prescribed row and column, using each prescribed symbol once. How large must the three lists be for the necessary sum condition to suffice? Answering the asymptotic questions of M\"uyesser and Pokrovskiy for nontrivial list sizes, we determine the leading threshold for every abelian group, every odd-order group and the worst group of each order. For odd-order groups the governing prime is the smallest prime divisor of the order of the abelianization. For groups of growing minimum nontrivial representation degree the answer falls to one half. The guarantees survive a positive linear number of cell deletions at each label. We count packs up to any fixed fraction below fractional capacity, and at capacity in regular tables. The proof couples ranks, constructs local exchanges and applies Vine's resolution method. The packing law extends to irregular linear hypergraphs under explicit hypotheses. One application gives a sharp three-quarter density for partitions into lines in binary projective space.
+\secx{The threshold}
+Write $\pi:G\to A=G/G'$ for abelianization, with $A$ written additively. Take three lists $X_1,X_2,X_3\subseteq G$ of the same size $m$. Labels in different parts are tagged separately. A table edge is a triple $xyz=1$ in this order. A perfect matching partitions all labels into edges. Inverting the third list gives the row, column and symbol formulation. Call the lists compatible if
+\[
+ \sum_{i=1}^3\sum_{x\in X_i}\pi(x)=0.
+\]
+Compatibility is necessary by summing the edge equations. Let $n=|G|>1$. In even order put $p=2$. In odd order let $p$ be the smallest prime divisor of $|A|$, which is nontrivial by the odd order theorem \cite{ft}. Define
+\[
+ \rho_p=\begin{cases}
+ 3/4 &p=2,3,\\
+ (2p+1)/(3p)&p\equiv1\pmod 3,\\
+ (2p+1)/(3p)-1/(3p^2)&p\ge5,\quad p\equiv2\pmod 3 .
+ \end{cases}
+\]
+Let $\mathcal F$ be a set of forbidden table edges on the lists. Write $\Delta(\mathcal F)$ for the maximum number incident with any \emph{one} retained row, column or symbol. An edge outside $\mathcal F$ is allowed. Extend $\mathcal F$ by the empty set outside the lists.
+\begin{theorem}\label{main}
+For each $0<\eps<1/20$ there are $\beta=\beta(\eps)>0$ and $n_0(\eps)$ such that for every group of order $n\ge n_0(\eps)$ and every three compatible lists, the conditions
+\[
+ m\ge(\rho_p+\eps)n,\qquad \Delta(\mathcal F)\le\beta n
+\]
+guarantee a perfect matching of allowed edges. If $p=2$ or $3$, one may take $\beta=\eps/100$.
+
+If $G$ has a quotient of order $p$, or of order three in even order, then for every $2\le m\le\lfloor\rho_p n\rfloor-20$ there are compatible lists without a perfect matching even for $\mathcal F=\varnothing$.
+\end{theorem}
+\begin{theorem}[The half threshold]\label{half}
+For fixed $0<\eps<1/20$ there are $D_\eps,\beta>0$ such that the same guarantee holds for $m\ge(1/2+\eps)n$ if every nontrivial irreducible complex representation of $G$ has dimension at least $D_\eps$ and $n$ is sufficiently large. For every $2\le m\le\lfloor n/2\rfloor$ there are counterexamples without bans.
+\end{theorem}
+In Theorem~\ref{half} take $D_\eps>1$, so $G$ is perfect. For the lower bound put $1$ in $X_1$ and take $X_3$ disjoint from $X_2^{-1}$. There is no sum constraint and no way to cover $1$.
+
+\head{The deletion questions}
+M\"uyesser and Pokrovskiy \cite[Section 7.4]{mp} ask how many entries one can delete from each of the three lists, in particular for cyclic groups. At zero retained entries the empty matching works, and one entry is automatic for abelian groups. For nontrivial sizes $m\ge2$, both the first size that always works and the first size from which all sizes work are
+\[
+                        \rho_p n+o(n)
+\]
+for cyclic groups, all abelian groups, every odd-order group and each even-order group with a quotient of order two or three. Thus the corresponding deletion count is $(1-\rho_p)n+o(n)$. For the worst group of each order use the smallest prime dividing $n$, since $\rho_p$ is nonincreasing along the primes and cyclic groups attain the bound. No finite monotonicity assumption is needed. For sequences with minimum nontrivial representation degree tending to infinity, the two sizes are $n/2+o(n)$.
+
+\head{Which prime matters?}
+Let $G=(\mathbb F_{125}^{\,j},+)\rtimes C_{31}$ with faithful scalar action. Each nonidentity scalar minus one is invertible, hence $G'$ is the additive part. The order has smallest prime divisor $5$, but $p=31$. As $j$ grows the leading threshold is $21/31$ (about $67.74\%$), below the worst-case $18/25$ for this order.
+
+\head{Many transversals}
+In either upper regime write $V$ for the tagged lists and $H$ for the allowed cells. Any two distinct cells have at most one common vertex. Every vertex has degree at least $2m-n-\beta n$. Let $N_h$ count ordered packs of $h$ cell-disjoint perfect matchings. Write $C$ for the incidence map from cell weights to vertex sums. Define
+\[
+ K=\max\{s:Cx=s\mathbf 1,\ 0\le x\le1\},\quad
+ B(h)=\max_{\substack{Cx=h\mathbf 1\\0\le x\le1}}\ \sum_{e\in H} H_2(x_e),
+\]
+where $H_2(x)=-x\log x-(1-x)\log(1-x)$, logs are natural and $0\log0=0$. Every pack marks a feasible set of cells for the first program.
+\begin{theorem}[Counting packs]\label{packs}
+In either upper regime on compatible lists, $K\ge c_\eps n$. For fixed $0<\xi<1$, uniformly for integers $1\le h\le(1-\xi)K$,
+\[
+              \log N_h=hm(\log h-3)+B(h)+o(hn).
+\]
+In particular the maximum pack size is $(1-o(1))K$. If $H$ is $d$-regular, then $K=d$ and the formula holds also at $h=d$, with $B(d)=0$.
+\end{theorem}
+The upper regimes use the same $\beta$ throughout. In particular, at density $76\%$ in even order one can ban $n/10{,}000$ cells per label. With no initial bans one may iterate Theorem~\ref{main} to obtain more than $n/10{,}000$ disjoint transversals. Theorem~\ref{packs} gives the asymptotic optimum. On the full compatible table the constant vector $h/n$ optimizes $B(h)$ by concavity.
+
+\input{completion-statement}
+\input{arithmetic}
+\input{ranks}
+\input{exchange}
+\input{schedule}
+\input{packing}
+\input{lines}
+\input{references}
+\end{document}

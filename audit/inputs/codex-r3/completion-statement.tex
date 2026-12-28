@@ -1,0 +1,37 @@
+
+\head{Completion}
+In a $d$-regular compatible table as above fix disjoint partial transversals $F_i$, $1\le i\le d$. If each has bounded size and each vertex belongs to boundedly many, they extend simultaneously to a partition of $H$ into perfect matchings, with $\log$ count $md(\log d-3+o(1))$. Also, whenever the full lists are compatible, \emph{any} collection of at most $\beta n$ disjoint whole transversals in the full table extends to a decomposition. Indeed after their deletion the residual table is regular. The latter permits linearly many entire prescribed classes. In the full table such a decomposition labels the cells by a Latin square orthogonal to the table.
+
+\head{What enters the proof}
+The arithmetic obstruction prices residues in a prime quotient. For sufficiency we sort labels by a dual functional. A structural theorem of DeVos and a coprimality argument show that only one subgroup index can obstruct the relevant prefixes. We correlate the three ranks for that index. This produces a fractional matching with controlled weights on every sufficiently large sublist. At the half threshold we replace the subgroup argument by mixing, both for ranks and for two kinds of walks. The walks implement formal group identities with auxiliary labels inside the lists.
+
+For the integral step we use Vine's resolution method \cite{vine,vinetwo}. Once we establish a bounded incidence inverse and distributed exchanges, the regular assertion and bounded prescriptions follow from her abstract criterion. For irregular tables the degrees need not be close to a common value. We add temporary classes to balance errors and sample the occupied cells using adjusted assignment weights. This yields both terms in the counting formula. We derive the range down to a single transversal by projection and a separate entropy bound. Thus Theorems~\ref{main} and \ref{half} follow from Theorem~\ref{packs} for $h=1$ without using the regular case.
+
+
+\head{Proof dependencies}
+The nonabelian odd-order case with $p\ge5$ invokes DeVos's critical-product classification \cite{devos}. In the proof presented here even the single-matching assertion uses the correction and greedy arguments of Vine's companion preprint \cite{vinetwo}. Section~\ref{schedule} explains which steps remain valid without regularity. Theorem~\ref{gen} requires all four hypotheses stated there. In particular it makes no general assertion about difference matrices.
+
+\head{Where this advances earlier work}
+The group-specific inputs to the general result are proved here. The table distinguishes them from the resolution results we invoke directly.
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.435\textwidth}@{\hspace{.04\textwidth}}p{.515\textwidth}@{}}
+\toprule
+\textbf{Precedent} & \textbf{Contribution here}\\
+\midrule
+M\"uyesser--Pokrovskiy \cite{mp}. Random lists and deletion questions. &
+A sharp leading density for worst-case lists, including the cyclic asymptotic.\\[4pt]
+Davis project \cite{davis}. Simultaneous small linear local deletions in odd abelian tables. &
+Arbitrary groups above the stated densities. Local resilience persists down to any fixed slack.\\[4pt]
+Vine \cite{vine,vinetwo}. Bounded gaps in group tables and an abstract criterion for resolutions. &
+Verification on damaged lists. Temporary classes and sampling for irregular packs in Theorem~\ref{gen}.\\[4pt]
+Eberhard--Manners--Mrazovi\'c \cite{emm,emmq}. Precise full-table counts. &
+An entropy formula on restricted lists from one transversal through the linear range.\\[4pt]
+Cichacz--Suchan \cite{cs}. Partitions of the full nonzero set for groups of order a power of two. &
+Arbitrary dense zero-sum subsets in binary geometry, including a sharp barrier.\\[4pt]
+Zhang--Yang \cite{zy}. Smallest zero-sum sets failing to partition. &
+Upper and lower density bounds at the large-set end for two families in Theorem~\ref{lines-thm}.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}

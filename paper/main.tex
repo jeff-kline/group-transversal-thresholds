@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in,headheight=14pt]{geometry}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,fancyhdr,xcolor}
+\definecolor{pine}{RGB}{17,86,87}
+\colorlet{sea}{pine}\colorlet{ink}{black}\colorlet{slate}{black!75}
+\usepackage[colorlinks,allcolors=pine,pdftitle={Sharp density thresholds for transversals in group tables},pdfauthor={Jeffery Kline}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{pine}Sharp density thresholds for transversals in group tables}
+\fancyhead[R]{\small Release candidate 1.0.0}
+\fancyfoot[C]{\thepage}
+\renewcommand\headrulewidth{0.4pt}
+\setlength{\parskip}{2pt plus .5pt minus .5pt}
+\setlength{\parindent}{12pt}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ab}{A}
+\newcommand{\ord}{\mathop{\rm ord}}
+\DeclareMathOperator{\rank}{rank}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\secx}[1]{\section{#1}}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sharp density thresholds for transversals\\[2pt] in group tables\par}
+\vspace{10pt}
+{\large Jeffery Kline\par}
+\vspace{4pt}
+{\small December 28, 2026\\[3pt]Release candidate for version 1.0.0\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+We determine how large sets of rows, columns and symbols in the multiplication table of a finite group must be to guarantee a transversal, for every choice of sets that satisfies the necessary sum condition. For every abelian group and every group of odd order the answer is asymptotically an explicit fraction $\rho_p$ of the group order, set by the least prime $p$ dividing the order of the abelianization; for cyclic groups of even order it is three quarters. This answers asymptotically, for every size at least two, the deletion questions that M\"uyesser and Pokrovskiy asked in their work on the random Hall--Paige conjecture, for the worst group of each order and for cyclic groups.
+
+Choose sets of $m$ rows, $m$ columns and $m$ symbols in a group $G$ of order $n$ such that, in the abelianization, the rows and columns sum to the symbols. A transversal uses one cell in each chosen row and each chosen column, and each chosen symbol once. Put $p=2$ when $n$ is even. For each $\varepsilon>0$ and all large $n$, $m\ge(\rho_p+\varepsilon)n$ guarantees a transversal, where $\rho_p=3/4$ for $p=2,3$, $\rho_p=(2p+1)/(3p)$ for $p\equiv1\pmod 3$, and $\rho_p=(2p+1)/(3p)-1/(3p^2)$ for $p\ge5$ with $p\equiv2\pmod 3$. If $G$ has a quotient of order $p$, or of order three when $n$ is even, then for large $n$ and every size $m$ from $2$ to $\rho_p n-20$ some sets satisfy the condition but have no transversal. The threshold is therefore sharp to leading order for every group of odd order, and for every group of even order with a quotient of order two or three. Over all groups of order $n$ the worst case is $\rho_q$, where $q$ is the least prime dividing $n$, attained by the cyclic group. For groups whose nontrivial irreducible representations all have dimension tending to infinity, the threshold falls to one half, which is also sharp. Each guarantee survives the removal of up to $\beta n$ cells at each row, column and symbol, for some $\beta=\beta(\varepsilon)>0$.
+
+Above these thresholds by a fixed margin, we count ordered collections of $h$ cell-disjoint transversals, to leading order in the exponent, for every $h$ up to $(1-\xi)K$, where $\xi>0$ is fixed and $K$ is the largest $s$ for which weights in $[0,1]$ on the allowed cells sum to $s$ at every chosen row, column and symbol, and for $h=K$ when every chosen row, column and symbol meets the same number of allowed cells. The counting law extends to linear hypergraphs under explicit hypotheses. One application: for large $r$, every zero-sum set of at least $(3/4+\varepsilon)2^r$ nonzero vectors of $\mathbb F_2^r$, of size divisible by three, can be partitioned into lines (triples of distinct vectors with sum zero), and three quarters is sharp.
+\end{abstract}
+
+\secx{Introduction and results}
+This section sets up the problem and states the three main theorems. It then relates them to a question on deletions, explains where the constants come from, counts collections of transversals, and outlines the proofs and how they relate to earlier work.
+
+Write $\pi:G\to A=G/G'$ for abelianization, with $A$ written additively, and take three lists $X_1,X_2,X_3\subseteq G$ of the same size $m$, tagging labels in different parts separately. A table edge is a triple $xyz=1$ in this order, and a perfect matching partitions all labels into edges. Inverting the third list gives the row, column and symbol formulation. We call the lists compatible if
+\[
+ \sum_{i=1}^3\sum_{x\in X_i}\pi(x)=0.
+\]
+Summing the edge equations shows that compatibility is necessary. Let $n=|G|>1$. In even order put $p=2$. In odd order let $p$ be the smallest prime divisor of $|A|$; here $A$ is nontrivial by the odd order theorem \cite{ft}. Define
+\[
+ \rho_p=\begin{cases}
+ 3/4 &p=2,3,\\
+ (2p+1)/(3p)&p\equiv1\pmod 3,\\
+ (2p+1)/(3p)-1/(3p^2)&p\ge5,\quad p\equiv2\pmod 3 .
+ \end{cases}
+\]
+Let $\mathcal F$ be a set of forbidden table edges on the lists, and write $\Delta(\mathcal F)$ for the maximum number of them incident with any \emph{one} retained row, column or symbol. An edge outside $\mathcal F$ is allowed. We extend $\mathcal F$ by the empty set outside the lists.
+\begin{theorem}\label{main}
+For each $0<\eps<1/20$ there are $\beta=\beta(\eps)>0$ and $n_0(\eps)$ such that for every group of order $n\ge n_0(\eps)$ and every three compatible lists, the conditions
+\[
+ m\ge(\rho_p+\eps)n,\qquad \Delta(\mathcal F)\le\beta n
+\]
+guarantee a perfect matching of allowed edges. If $p=2$ or $3$, one may take $\beta=\eps/100$.
+
+If $G$ has a quotient of order $p$, or of order three in even order, then for every $2\le m\le\lfloor\rho_p n\rfloor-20$ there are compatible lists without a perfect matching even for $\mathcal F=\varnothing$.
+\end{theorem}
+\begin{theorem}[The half threshold]\label{half}
+For fixed $0<\eps<1/20$ there are $D_\eps,\beta>0$ such that the same guarantee holds for $m\ge(1/2+\eps)n$ if every nontrivial irreducible complex representation of $G$ has dimension at least $D_\eps$ and $n$ is sufficiently large. For every $2\le m\le\lfloor n/2\rfloor$ there are counterexamples without bans.
+\end{theorem}
+In Theorem~\ref{half} we take $D_\eps>1$, so that $G$ is perfect. For the lower bound, put $1$ in $X_1$ and take $X_3$ disjoint from $X_2^{-1}$: there is no sum constraint and no way to cover $1$.
+
+\head{The deletion questions}
+M\"uyesser and Pokrovskiy \cite[Section 7.4]{mp} ask how many entries one can delete from each of the three lists, in particular for cyclic groups. When no entries are retained the empty matching works, and the case of one entry is automatic for abelian groups. We therefore look at the nontrivial sizes $m\ge2$, and at two quantities: the first size that always works, and the first size from which all sizes work. Both are
+\[
+                        \rho_p n+o(n)
+\]
+for cyclic groups, all abelian groups, every odd-order group and each even-order group with a quotient of order two or three. The corresponding deletion count is thus $(1-\rho_p)n+o(n)$. For the worst group of each order, use the smallest prime dividing $n$, since $\rho_p$ is nonincreasing along the primes and cyclic groups attain the bound. No finite monotonicity assumption is needed. For sequences with minimum nontrivial representation degree tending to infinity, the two sizes are $n/2+o(n)$.
+
+\head{Where the constants come from}
+To see why three quarters appears, consider addition modulo an even $n$, and take $m>n/2$. Use all even labels in the row and column lists, but all odd labels in the symbol list. Producing the $n/2$ odd symbols needs $n/2$ pairs of opposite parity, and the two lists together have only $2(m-n/2)$ odd inputs. Thus
+\[
+                    2(m-n/2)\ge n/2,\qquad m\ge 3n/4 .
+\]
+These cheapest choices need not have compatible sums. Section~\ref{lower} repairs compatibility with at most two changes, and for other primes it replaces parity by residue costs.
+
+The prime that sets the threshold need not be the smallest prime dividing $n$. For example, let $G=(\mathbb F_{125}^{\,j},+)\rtimes C_{31}$ with faithful scalar action. Each nonidentity scalar minus one is invertible, so $G'$ is the additive part. The smallest prime divisor of the order is $5$, but $p=31$. As $j$ grows the leading threshold is $21/31$ (about $67.74\%$), below the worst-case $18/25$ for this order.
+
+\head{Many transversals}
+In either upper regime, write $V$ for the tagged lists and $H$ for the allowed cells. Any two distinct cells have at most one common vertex, and every vertex has degree at least $2m-n-\beta n$. Let $N_h$ count ordered packs of $h$ cell-disjoint perfect matchings, and write $C$ for the incidence map from cell weights to vertex sums. Define
+\[
+ K=\max\{s:Cx=s\mathbf 1,\ 0\le x\le1\},\quad
+ B(h)=\max_{\substack{Cx=h\mathbf 1\\0\le x\le1}}\ \sum_{e\in H} H_2(x_e),
+\]
+where $H_2(x)=-x\log x-(1-x)\log(1-x)$, logs are natural and $0\log0=0$. Every pack marks a feasible set of cells for the first program.
+\begin{theorem}[Counting packs]\label{packs}
+In either upper regime on compatible lists, $K\ge c_\eps n$. For fixed $0<\xi<1$, uniformly for integers $1\le h\le(1-\xi)K$,
+\[
+              \log N_h=hm(\log h-3)+B(h)+o(hn).
+\]
+In particular the maximum pack size is $(1-o(1))K$. If $H$ is $d$-regular, then $K=d$ and the formula holds also at $h=d$, with $B(d)=0$.
+\end{theorem}
+The two terms in this formula have separate meanings. We first choose the occupied cells and then color them by the matching that uses them. The entropy program measures the first choice, while the term $hm(\log h-3)$ accounts for assigning the colors under three simultaneous constraints in the linear range. For a single matching we give the equivalent formula in Section~\ref{small}.
+
+The upper regimes use the same $\beta$ throughout. In particular, at density $76\%$ in even order one can ban $n/10{,}000$ cells per label. With no initial bans one may iterate Theorem~\ref{main} to obtain more than $n/10{,}000$ disjoint transversals, and Theorem~\ref{packs} gives the asymptotic optimum. On the full compatible table, concavity shows that the constant vector $h/n$ optimizes $B(h)$.
+
+We can also complete partial transversals. In a $d$-regular compatible table as above, fix disjoint partial transversals $F_i$, $1\le i\le d$. If each has bounded size and each vertex belongs to boundedly many, they extend simultaneously to a partition of $H$ into perfect matchings, with $\log$ count $md(\log d-3+o(1))$. Also, whenever the full lists are compatible, \emph{any} collection of at most $\beta n$ disjoint whole transversals in the full table extends to a decomposition, because after their deletion the residual table is regular and the deletions meet the local bound. This second statement permits linearly many entire prescribed classes. In the full table such a decomposition labels the cells by a Latin square orthogonal to the table.
+
+\head{Proofs and earlier work}
+The arithmetic obstruction prices residues in a prime quotient. For sufficiency we sort labels by a dual functional. A structural theorem of DeVos and a coprimality argument show that only one subgroup index can obstruct the relevant prefixes, and we correlate the three ranks for that index. This produces a fractional matching with controlled weights on every sufficiently large sublist. At the half threshold we replace the subgroup argument by mixing, both for ranks and for two kinds of walks. The walks implement formal group identities with auxiliary labels inside the lists.
+
+For the integral step we use Vine's resolution method \cite{vine,vinetwo}. Once we establish a bounded incidence inverse and distributed exchanges, the regular assertion and bounded prescriptions follow from Vine's abstract criterion. For irregular tables the degrees need not be close to a common value, so we add temporary classes to balance errors and sample the occupied cells using adjusted assignment weights. This yields both terms in the counting formula. We derive the range down to a single transversal by projection and a separate entropy bound. Thus the upper bounds in Theorems~\ref{main} and \ref{half} follow from Theorem~\ref{packs} for $h=1$ without using the regular case.
+
+As for dependencies, the nonabelian odd-order case with $p\ge5$ invokes DeVos's critical-product classification \cite{devos}. In the proof presented here, even the single-matching assertion uses the correction and greedy arguments of Vine's companion preprint \cite{vinetwo}. Section~\ref{schedule} explains which steps remain valid without regularity. Theorem~\ref{gen} requires all four hypotheses stated there; in particular it makes no general assertion about difference matrices.
+
+The group-specific inputs to the general result are proved here. The table below shows where this paper advances earlier work, and distinguishes these inputs from the resolution results we invoke directly.
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.435\textwidth}@{\hspace{.04\textwidth}}p{.515\textwidth}@{}}
+\toprule
+\textbf{Precedent} & \textbf{Contribution here}\\
+\midrule
+M\"uyesser--Pokrovskiy \cite{mp}. Random lists and deletion questions. &
+A sharp leading density for worst-case lists, including the cyclic asymptotic.\\[4pt]
+Davis project \cite{davis}. Simultaneous small linear local deletions in odd abelian tables. &
+Arbitrary groups above the stated densities. Local resilience persists down to any fixed slack.\\[4pt]
+Vine \cite{vine,vinetwo}. Bounded gaps in group tables and an abstract criterion for resolutions. &
+Verification on damaged lists. Temporary classes and sampling for irregular packs in Theorem~\ref{gen}.\\[4pt]
+Eberhard--Manners--Mrazovi\'c \cite{emm,emmq}. Precise full-table counts. &
+An entropy formula on restricted lists from one transversal through the linear range.\\[4pt]
+Cichacz--Suchan \cite{cs}. Zero-sum partitions of all nonzero elements in noncyclic abelian 2-groups. &
+Arbitrary dense zero-sum subsets in binary geometry, including a sharp barrier.\\[4pt]
+Zhang--Yang \cite{zy}. Smallest zero-sum sets failing to partition. &
+Upper and lower density bounds at the large-set end for two families in Theorem~\ref{lines-thm}.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\secx{Obstructions at all smaller sizes}\label{lower}
+For $2\le m\le n/5$ put $1$ in $X_1$, choose $X_2$ arbitrarily and choose $X_3$ disjoint from $X_2^{-1}$. This isolates $1$. Write $D=|G'|$. If $m=2$, the other first-list entry has a prescribed image. If $D=1$ vary the last entry of $X_3$ so this image is nonzero. If $D>1$ any image has an available representative.
+
+For $m\ge3$ choose $m-2$ first-list entries including $1$. There is a prescribed sum $h$ for the last two images. If $D\ge2$ and no distinct unused pair realizes $h$, then in the involution $g\mapsto h-g$ on $A$ each two-element orbit contributes at most $D$ unused labels and each fixed point at most one. This contradicts having more than $n/2$ unused labels. If $D=1$ the unused set meets its reflection in more than $n/2$ points. Unless $G$ has exponent two, $2x=h$ has at most $n/2$ solutions. In exponent two vary the last entry of $X_3$ to ensure $h\ne0$. All variations have at least $n-2m+1$ choices.
+
+For the remaining sizes fix a quotient map $\psi:G\to\Z/p$. In the extra even case with an order-three quotient use $p=3$ locally, since $\rho_2=\rho_3$. Assign the integer cost in $\{0,\ldots,p-1\}$ congruent to $\psi(x)$ in the first two parts, and to $\psi(x)-1$ in the third. Every edge costs at least $p-1$. Write $k=n/p$. Each cost occurs $k$ times per part, so the cheapest $m$ labels cost, with linear interpolation,
+\[
+ C(m)=k j(j-1)/2+j(m-kj),\qquad j=\lfloor m/k\rfloor .
+\]
+The deficit $F(m)=m(p-1)-3C(m)$ is concave. Its positive root occurs at $m=\rho_p n$. Indeed substitution gives $m/k=3/2,9/4$ for $p=2,3$ and $2u+1,(2u+1)(1+1/p)$ for $p=3u+1,3u+2$ with $p\ge5$, respectively.
+
+At $s=\lfloor\rho_p n\rfloor-20$ we have $F(s)\ge10p$ for large $n$. The slope in the last $21$ units before the root is at most $-p/2$. For $p\ge11$ use $j\ge (2/3-1/100)p-1$ away from breakpoints. For $p=2,3,5,7$ use $j\ge1,2,3,4$ respectively. Since $F(0)=0$, on $[n/5,s]$ we have $F(m)\ge(m/s)10p>2(p-1)$.
+
+Start with cheapest sets. With at most one change we can give $X_1$ trivial right stabilizer. If $k=1$ this is automatic. Otherwise $k\ge\sqrt n$. For even order here $p\le3$, so this holds for large $n$. In odd order, if $1<k<p$, a subgroup of order $p$ acts trivially on the kernel by conjugation, since all orbits have size below $p$. The resulting direct product would have a smaller prime quotient from the nontrivial solvable kernel. For $m\le k$ take $m-1$ labels of cost zero and one of cost one. For $m>k$ take $k-1$ of cost zero and the cheapest $m-k+1$ positive-cost elements. The multiplicities are nonconstant since in the second case $k-1>3k/4$ for large $n$. A stabilizing right translation therefore has zero quotient, and must fix the singleton or single omission within a fiber. It is the identity. If the total image is nonzero, lift its negative to $g\in G$. Replace some $x\in X_1$ by $xg\notin X_1$. This restores compatibility. The two changes cost at most $2(p-1)$, so the total cost is still too small.
+
+\secx{Product sets and plentiful solutions}\label{prod}
+We may take $0<\eps<1/20$. All constants below are uniform in $G$ and may depend on fixed density slack. We call three sets solution-free if their ordered product excludes $1$.
+\begin{lemma}[Small indices]\label{indices}
+Suppose $p\ge5$.
+Every proper subgroup has index at least $p$. The indices strictly between 1 and $3p$ are primes at least $p$, with at most one other possibility
+\[
+ d=3^a=2s+1,\qquad s\text{ prime},\qquad s\ge p,\qquad s\equiv1\pmod3.
+\]
+Thus distinct indices in this range are coprime.
+
+\end{lemma}
+\begin{proof}
+First take a maximal subgroup. On its cosets the faithful permutation image is solvable by \cite{ft} and primitive. A minimal nontrivial normal subgroup is elementary abelian and transitive by primitivity. As an abelian transitive faithful subgroup it is regular. Thus the index is $r^a$ for an odd prime $r$, and the point stabilizer embeds in ${\rm GL}(a,r)$ by conjugation, since a centralizing element fixing one point fixes every point. The stabilizer is a quotient of the permutation group by its regular subgroup.
+
+A trivial stabilizer gives a prime quotient by primitivity. Otherwise the stabilizer has a prime quotient of order $s\ge p$, dividing the order of the general linear group. For $a=1$ this implies $s\mid r-1$. For $a\ge2$ and $r^a<3p$ we have $r<p\le s$. Hence $s$ divides some $r^i-1$ with $i\le a$, and since $s>r$ it divides $(r^i-1)/(r-1)$. This gives $r^a\ge (r-1)s+1$, forcing $r=3$. Also $i=a$, since $3^{a-1}<p$. The positive multiple $(3^a-1)/2$ of $s$ is less than $3p/2$, so equals $s$. There is at most one power of three in $[p,3p)$. Finally a nonmaximal proper subgroup has index at least three times a maximal subgroup index.
+\end{proof}
+The exception can occur. In $(\mathbb F_{27},+)\rtimes C_{13}$ with faithful scalar action the abelianization has order 13 and a point stabilizer has index 27.
+\begin{lemma}\label{coset}
+Suppose $p\ge5$. If three nonempty solution-free sets have total size greater than $n+n/(3p)$, they are contained respectively in unions of $b_i$ one-sided cosets of subgroups of a common index $p\le d<3p$, with $\sum b_i=d+1$.
+\end{lemma}
+\begin{proof}
+For abelian groups take the stabilizer of the sum of the first two sets. Kneser's theorem \cite{kneser} shows that the counts of occupied cosets have sum at most $d+1$ for its index $d$, since the negative third set misses the sum. Total size forces equality and $1<d<3p$, so $d$ is prime in this abelian case.
+
+For arbitrary groups we invoke the classification of maximal critical subset trios \cite[Theorem 2.3]{devos}. Enlarge to a maximal solution-free trio. Its deficiency, total size minus $n$, is $>n/(3p)$. Similarities in that theorem preserve the coset description, allowing subgroups and sides to differ across parts.
+
+An impure beat or impure cyclic chord would have a nontrivial continuation of the same deficiency inside a proper subgroup $K$ \cite[pp.~12--14]{devos}. Within $K$ the first two sets have a proper product, so Corollary 1.3 of \cite{devos} bounds the deficiency by the size of a proper subgroup of $K$, at most $|K|/3\le n/(3p)$. The corollary's subgroup is proper because the product contains a coset of a conjugate of it. The trivial group has no nontrivial trio.
+
+Dihedral alternatives are impossible by odd order. Cases (3b) and (3c) require $2|H_2|=3|H_3|$ and $2|H_1|=|H_2|$, respectively, impossible in odd order, and (3d) requires an even quotient. In (3a), with the notation there, $|H_1|$ equals the deficiency and $|H_1|<|H_2|$, while the first set has size $2|H_2|$. Thus both subgroups are proper with indices $3p>d_1>d_2\ge p$. Left stability under $H_1$ implies $d_2\mid 2d_1$, impossible by Lemma~\ref{indices}.
+
+This leaves a pure beat or a pure cyclic chord of deficiency $|H|$. Both give unions of one-sided cosets. In a pure beat the first set is $H$, the second left $H$-stable and the third the inverse of the complement of the product. In a pure cyclic chord all three are $H$-stable. The index $d$ lies in $[p,3p)$, and summing sizes gives $d+1$ cosets.
+\end{proof}
+For distinct indices from Lemma~\ref{indices} below $3p$, say $d,e$, any coset of one index meets any coset of the other in $n/(de)$ points. Rewrite each individual right coset as a left coset of its own conjugate subgroup. The intersection of the two subgroups has index at least $de$ by divisibility and at most $de$ by the injection of coset spaces. This injection is therefore onto.
+
+We also use arithmetic removal \cite{removal}. For $\tau>0$ there is $\kappa>0$ such that fewer than $\kappa n^2$ solutions can be destroyed by deleting at most $\tau n$ elements per part. Indeed in three copies of $G$ draw cyclic edges labeled $g_i^{-1}g_{i+1}$ in the corresponding sets. Each solution gives $n$ edge-disjoint triangles. Apply graph triangle removal with fewer than $\tau n^2/3$ deleted edges and discard labels losing at least $n/3$ copies. Any remaining solution has a surviving triangle. Translating one list allows any prescribed product.
+
+\begin{lemma}\label{supply}
+Write $\lambda=\rho_p+\eps$. For $p\ge5$, if $P$ has density at least $\lambda$, $|S|,|T|\ge\eps n/4$ and $|S|+|T|\ge(2\lambda-1-\eps)n$, then $\Omega_\eps(n^2)$ pairs satisfy $st\in P$.
+\end{lemma}
+\begin{proof}
+Apply removal at tolerance $\tau<\eps/20$ to $S,T,P^{-1}$. The remaining total density is at least $3\rho_p-1+2\eps-3\tau$. For $p\equiv1\bmod 3$ this exceeds $1+1/p$. For $p=3u+2$ it exceeds $1+(p-1)/p^2>1+1/(p+2)$, forcing $d=p$. The remaining third set meets at least $2u+2$ cosets since $p\rho_p=(2u+1)(1+1/p)$. That leaves at most $u+1$ cosets for the other two together. Yet $2\rho_p-1\ge(u+1)/p$, a contradiction with the slack.
+\end{proof}
+
+\head{The mixing estimate}
+In the half-threshold regime we use the following standard form of quasirandom mixing \cite{gowers}. For sets $U,V',P$ the count of pairs $u\in U,v\in V'$ with $uv\in P$ differs from $|U||V'||P|/n$ by at most $n^2/\sqrt{D_\eps}$. Indeed invert the first variable. The matrix with entries $1_P(u^{-1}v)$ commutes with left translations. On the mean-zero space its largest squared singular value has multiplicity at least $D_\eps$ since the eigenspace is invariant and contains no trivial representation. The full squared Frobenius norm is at most $n^2$. This gives the estimate by Cauchy--Schwarz.
+
+In particular for fixed sets $U,P$ of densities at least $c>0$, all but $O_c(n/D_\eps)$ translates of $P$ meet $U$ in at least $c^2n/2$ points. Indeed apply the operator norm bound to the centered indicator to bound the sum of squared deviations by $n^3/D_\eps$. These facts are unchanged by switching sides or inverting a set.
+\secx{Small weights for a fractional solution}\label{lp}
+\begin{lemma}\label{fraction}
+For $m=\lambda n$ satisfying either upper density hypothesis and $\Delta(\mathcal F)\le\beta n$ with $\beta$ sufficiently small in terms of $\eps$ (any $\beta\le\eps/10$ for the arithmetic regime with $p=2,3$), the hypergraph of allowed edges has nonnegative edge weights at most $C_\eps/n$ summing to $1$ at each vertex. No sum hypothesis is needed.
+\end{lemma}
+\begin{proof}
+Here the slack $\eps$ denotes the slack available to this lemma. In the arithmetic regime if $p=2,3$, $\beta\le\eps/10$ suffices in its proof. All edge sums below use only allowed edges. Give vertices arbitrary real weights $w_v$, put $L(e)=(-\sum_{v\in e}w_v)_+$ and $L_0=\sum_e L(e)$. By separating the all-ones vector from the incidence image of the box $[0,C_\eps/n]^E$, it suffices to show
+\begin{equation}\label{dual}
+ -\sum_v w_v\le (C_\eps/n)L_0.
+\end{equation}
+Order each part increasingly by weight. A rank $r\in(0,\lambda]$ denotes position $\lceil nr\rceil$. We couple three ranks, each uniform on $[0,\lambda]$, writing $W$ for the sum of their weights. The aim is to see many edges below the selected weights.
+
+\head{The case $p=2,3$}Randomly permute three ranks, one uniform on $[0,\lambda/3]$ and two opposite uniforms on $[\lambda/3,\lambda]$ summing to $4\lambda/3$. The marginals are uniform. For the vertex $x$ at the small rank the other two prefixes give at least $(4\lambda/3-1-\beta)n$ allowed edges through $x$ by intersection and the local deletion bound. Each contributes at least $(-W)_+$. Summing the bound over possible $x$, each with probability at most $1/m$ of being the distinguished small vertex, gives
+\[
+ -\sum_v w_v/m=-\E W\le\E(-W)_+
+ \le 3L_0/[m(4\lambda/3-1-\beta)n].
+\]
+
+\head{The half threshold}
+Here use $\gamma=\eps/16$. With probability $3\gamma/\lambda$, take one rank uniform on $[0,\gamma]$ and two uniform on $[\lambda-2\gamma,\lambda]$, in random order. Otherwise take three uniforms on $[\gamma,\lambda-2\gamma]$. These marginals are uniform on $[0,\lambda]$. In the first case the two large ranks sum to more than $1+\eps$, so the preceding small-vertex estimate applies to the expectation times the indicator of this case, with denominator $(\eps-\beta)n$ in place of $(4\lambda/3-1-\beta)n$. Indeed each vertex has unconditional probability at most $1/m$ of being the small vertex. In the second, mixing gives at least $(\gamma^3-D_\eps^{-1/2}-\beta)n^2$ allowed edges in the prefixes. Take $D_\eps$ large and $\beta$ small so this exceeds $\gamma^3n^2/2$. Then $(-W)_+\le2L_0/(\gamma^3n^2)$ in this case, proving \eqref{dual}.
+
+\head{A coupling for a prime $d\ge5$}Now suppose $p\ge5$. For any prime $d\ge p$ first construct three uniform ranks $s_i$ on $[0,\rho_d]$ with
+\begin{equation}\label{ranks}
+ \sum_i\lfloor ds_i\rfloor=d-1,\qquad
+ \sum_i s_i\ge1+\sigma_d,\quad
+ \sigma_d=\begin{cases}1/(2d)&d\equiv1\bmod3,\\
+ 1/(3d)&d\equiv2\bmod3.
+ \end{cases}
+\end{equation}
+Write $d=3u+1$ or $3u+2$, $t=2u+1$. Start with $J$ uniform on $\{0,\ldots,2u\}$, $K=J+u\bmod t$ and $M=3u-J-K$. The integer sums $J+K$ run once through $u,\ldots,3u$ by the two parities, so all three coordinates are uniform. These are the desired integer parts for $d=3u+1$.
+
+For $d=3u+2$ increment exactly one coordinate, giving a coordinate of current value $x$ probability $(x+1)/(3u+3)$ of being chosen. These probabilities sum to one. For one coordinate the probability flow from $j$ to $j+1$ is $(j+1)/[t(3u+3)]$. Hence levels $0,\ldots,t-1$ each have mass $d/[t(d+1)]$ and the last level $t$ has mass $1/(d+1)$. This is the integer part of a uniform number on $[0,t+\alpha]$ with $\alpha=t/d$ and $t+\alpha=d\rho_d$. At most one coordinate has the truncated last level.
+
+\head{Filling the levels}To couple uniform variables on three intervals whose lengths satisfy the triangle inequalities, choose planar vectors with these lengths summing to zero. Their scalar products with one uniform point on the unit sphere in three dimensions are uniform on the intervals centered at zero of twice those lengths, by the spherical zone area formula. Halving and translating gives uniforms with sum equal to the sum of the midpoints. For $d=3u+1$, take fractional parts on $[0,1]$ by this construction. Adding them to the levels and dividing by $d$ gives \eqref{ranks}.
+
+For $d=3u+2$ let $J'_i$ denote the output level after incrementing. Let $E$ mean that a coordinate reaches the truncated top level $t$. Given an ordinary output level $j<t$ at coordinate $i$, put $r_{ij}=\Pr(E\mid J'_i=j)$. On $E$ the increment was assigned to the unique input at level $2u$, so an ordinary coordinate had input $j$. An input at a given coordinate determines the integer triple. The joint probability is at most $(1/t)t/(d+1)$. Dividing by the ordinary output probability $d/[t(d+1)]$ gives $r_{ij}\le t/d$. In particular $r_{ij}/(1-r_{ij})\le(2u+1)/(u+1)$.
+
+Put $c=1/(6d)$. On $E$, conditionally on the integer triple, choose fractional parts with the truncated coordinate uniform on $[0,t/d]$ and the others uniform on $[c,1]$. The three lengths satisfy the triangle inequalities. The sphere construction above gives the constant sum of the midpoints $1+c+t/(2d)=4/3$.
+
+Off $E$, first take three uniform fractions of constant sum $3/2$. For each coordinate transform its fraction by the quantile function of
+\[
+ \frac{\operatorname{Unif}[0,1]-r_{ij}\operatorname{Unif}[c,1]}{1-r_{ij}} .
+\]
+This is a probability distribution because $r_{ij}<1-c$. The quantile is piecewise linear, with its maximum downward shift $c r_{ij}/(1-r_{ij})$ at input $c/(1-r_{ij})$. Thus the total downward shift is at most $3c(2u+1)/(u+1)\le1/6$, since $3(2u+1)\le(3u+2)(u+1)$ for $u\ge1$. The conditional mixture given each ordinary output level is exactly uniform. The integer sum is $d-1$, so the unscaled sum of ranks is at least $1+1/(3d)$.
+
+Rescale to $r_i=\lambda s_i/\rho_d$. We claim
+\begin{equation}\label{margin}
+                  \sum_i r_i\ge 1+1/(3p)+\eps .
+\end{equation}
+Here $\rho_d$ decreases along primes at least five. Even a step of two from a corrected to an uncorrected value drops by $(d-2)/(3d^2(d+2))$. For a corrected prime $d\equiv2\bmod3$ the lower sum divided by $\rho_d$ is
+\[
+ f(d)=\frac{3d^2+d}{2d^2+d-1}
+     =\frac32-\frac{d-3}{2(2d^2+d-1)}.
+\]
+This increases from 7 onward and $f(11)>f(5)$. For $p\equiv2$ this gives $\rho_p f(d)\ge 1+1/(3p)$ for every corrected prime $d\ge p$. For $p\equiv1$, use $\rho_p(d-3)/(2(2d^2+d-1))\le(2p+1)/(12pd)\le1/(6p)$ because $d\ge p+2$. Uncorrected primes always use the stronger ratio $3/2$. The additional slack contributes at least $\varepsilon$.
+
+\head{Choosing just one index}Put $\gamma=\eps/8$, $\tau=\eps^2/1000$ and choose the removal constant $\kappa$ for $\tau$. Require $\beta\le\min(\kappa/2,\eps/100)$. Consider \emph{all} rank vectors with $r_i\in[\gamma,\lambda]$ satisfying \eqref{margin} whose three prefixes have fewer than $\kappa n^2/2$ allowed edges. The entire forbidden set has size at most $n\Delta(\mathcal F)\le\kappa n^2/2$ by counting in the first part. Thus these prefixes contain fewer than $\kappa n^2$ table edges. Removing at most $\tau n$ entries per prefix leaves nonempty solution-free sets of total size $>n+n/(3p)$. Lemma~\ref{coset} gives an index $d$ with coset counts $b_i$ of sum $d+1$.
+
+All possible such indices, across all vectors and all permitted removals and covers, coincide. Otherwise take two such vectors with indices $d,e$ and counts $b_i,c_i$. In at least two parts one vector has prefixes no longer than the other. Name it the $d$-vector and call these parts 1 and 2. The smaller prefix in each lies inside the intersection of the two coset covers except for at most $2\tau n$ labels. The intersection count after Lemma~\ref{coset} gives for this vector
+\[
+ \sum r_i\le \frac{b_1 c_1+b_2 c_2}{de}+\frac{b_3}d+5\tau
+ \le\frac{\max(b_1,b_2)+b_3}{d}+5\tau\le1+5\tau,
+\]
+since $c_1+c_2\le e$ and each count is positive. This contradicts \eqref{margin}.
+
+
+If the unique index is $d=2s+1=3^a$, use three uniform ranks on $[0,\lambda]$ with constant sum $3\lambda/2$. Indeed $3\rho_p/2-1\ge 1/d$. For $p\equiv1\bmod3$ use $d>2p$, and for $p\equiv2\bmod3$ use $s\equiv1$, hence $s\ge p+2$ and $(p-1)/(2p^2)>1/(2p+5)$. This coupling satisfies \eqref{margin}. For ranks at least $\gamma$ a sparse prefix triple would have remaining total density above $1+1/d$, impossible.
+
+Otherwise use the unique prime index, or $p$ if no such vector exists, for the coupling above. When all $r_i\ge\gamma$, we have $r_i-s_i\ge\gamma\eps>\tau$. Were there fewer than $\kappa n^2/2$ allowed edges, the surviving prefixes would require at least $\lfloor ds_i\rfloor+1$ cosets each at that index. Their sum is $d+2$, impossible. In either construction $(-W)_+\le 2L_0/(\kappa n^2)$ in this case.
+
+If some $r_i<\gamma$, the other two ranks sum to more than $1+\eps-\gamma$. Through the small vertex there are at least $(\eps-\gamma-\beta)n$ allowed edges in the other prefixes. The first case of this proof now gives
+\[
+ -\sum_v w_v/m\le \E(-W)_+
+ \le 2L_0/(\kappa n^2)+3L_0/[m(\eps-\gamma-\beta)n].
+\]
+This proves \eqref{dual} uniformly. The ordering and the index may depend on the dual weights.
+\end{proof}
+\secx{Local selectors}\label{selectors}
+A unit is a set of $O(\log n)$ distinct labels in one part. Two units are equivalent if they lie in the same tagged part and have equal size and equal sum of images. A selector for two disjoint equivalent units is a set of fresh auxiliary labels which, together with any one of the offered units, admits a perfect matching. Cyclic rotation preserves $xyz=1$, so use the middle part for the options. Write $U_1$ for the first list, $V_1$ for the middle and $P$ for the inverse of the third. We view an edge as two positions $a\in U_1,c\in P$ with middle label $a^{-1}c$.
+
+\head{Conventions on slack}
+Use Lemma~\ref{fraction} also on lists shortened by up to $\eps n/2$ with local degree of bans up to $2\beta n$. Choose $\beta$ sufficiently small and $D_\eps$ sufficiently large for all the fixed requirements below. In the arithmetic case $p=2,3$ we keep $\beta=\eps/100$. In the walk and selector proofs allow extra bans of degree $o(n)$, writing $\beta_*=\beta+o(1)$. We may also avoid any specified $o(n)$ vertices as fresh labels. These two allowances will be used independently.
+\begin{lemma}[Walk supply after local deletions]\label{walk}
+In the arithmetic regime let both sides of a bipartite graph have size at least $(2\lambda-1)n$, where $\lambda=\rho_p+\eps$. Adjacency is a product test in a set of density at least $\lambda$, allowing inversion of an input. The two prescribed endpoints may be outside their sides, with the same adjacency rule. At each vertex, including those endpoints, delete at most $2\beta_* n$ adjacencies. For sufficiently small $\beta>0$ depending only on $\eps$, each sufficiently large length $l$ fixed in terms of $\eps$ of the correct parity has $\Omega_\eps(n^{l-1})$ surviving walks between the endpoints. Here $l$ may be fixed in terms of $\eps$. For $p=2,3$ take $\beta=\eps/100$.
+
+In the half-threshold regime let the sides have size at least $2\eps n$, with the same product test in a set of density at least $1/2+\eps$. Assume each prescribed endpoint has at least $\eps^2 n$ neighbors after deletions. Then the same conclusion holds for lengths four and five with the correct parity.
+\end{lemma}
+\begin{proof}
+Every vertex retains at least $(3\lambda-2-2\beta_*)n$ neighbors in the ordinary opposite side, by intersection. If $p=2,3$, any two vertices on the same side have at least $(4\lambda-3-4\beta_*)n$ common neighbors. Take $l-2$ arbitrary successive steps from the first endpoint and use this common-neighbor bound to finish. We allow repetitions here.
+
+Suppose $p\ge5$. Let $c_2 n^2$ be the lower bound in Lemma~\ref{supply}. Take $\beta\le\min(\eps/100,c_2/8)$. Start with neighbors of the first endpoint and from a reached set $S$ pass to all vertices of the ordinary opposite side having at least $\eta n$ surviving neighbors in $S$, where $0<\eta<\min(c_2/4,\eps/4)$. If the omitted set $T'$ has size at least $\eps n/4$, then $|S|+|T'|<(2\lambda-1-\eps)n$. Otherwise the lemma applied before deletions gives at least $c_2 n^2$ adjacencies, of which at most $2\beta_* n^2$ were lost, contradicting the definition of $T'$. Thus the reached set grows by at least $\eps n$ or misses fewer than $\eps n/4$ vertices. In the latter case one more step reaches the entire opposite side by minimum degree. All subsequent steps also reach an entire side. A vertex reached at step $j$ has at least $(\eta n)^{j-1}$ walks. Finish using the neighbors of the other endpoint, after $O(1/\eps)$ steps with the required parity.
+
+For the half threshold, any two sets on opposite sides of densities at least $c=\eps^2$ have at least $c^2n^2/4$ surviving adjacencies by mixing, for our choice of constants. Thus for either endpoint all but fewer than $cn$ vertices on its own side have at least $c^2 n/8$ neighbors in its neighborhood, by applying the same estimate to the exceptional vertices. For length four choose a common such central vertex. For length five choose an edge between the two sets of such vertices. The choices on either side give the required count.
+\end{proof}
+\begin{lemma}[Two options]\label{select}
+Two disjoint equivalent units have a selector of size $O_\eps(\log n)$, using allowed edges and respecting the extra exclusions above.
+\end{lemma}
+\begin{proof}
+\head{Binary choices as signed rectangles}In the free abelian group on symbols $e_x$, the difference of equivalent units is a sum of $O(\log n)$ signed rectangles
+\[
+ e_u+e_v-e_1-e_{uv}.
+\]
+Indeed set $f_x=e_x-e_1$. Modulo the displayed relations we have $f_u+f_v=f_{uv}$ and $f_{x^{-1}}=-f_x$. Multiply the labels of the positive unit and the inverses from the negative unit. Their product lies in $G'$ and is a product of $O(\log n)$ commutators, which expand by the same identities at linear cost.
+
+For the last assertion, the average matrix of a uniform random commutator in an irreducible unitary representation of degree $d$ is $I/d^2$ by Schur averaging and character orthogonality. In the regular character formula for $n$ times the probability that $j$ independent commutators multiply to $g\in G'$, each linear character contributes one. The remaining sum has modulus at most $\sum_{d\ge2}d^2d^{-2j}\le n4^{-j}$, summed over irreducibles. Take $j=\lceil\log_2 n\rceil$.
+
+Use the general form $e_x+e_y-e_u-e_v$ with $\delta=xu^{-1}=vy^{-1}$. Drop zero rectangles, so $\delta\ne1$ and $x\ne v$. Each formal occurrence is separately indexed. Use
+\[
+ U=\{a:a,a\delta\in U_1\},\qquad V=\{t:t,\delta^{-1}t\in V_1\},
+ \qquad a\sim t\ \Longleftrightarrow\ at\in P .
+\]
+Before taking a walk, delete an adjacency $(a,t)$ if either table edge
+\[
+ (a,t,(at)^{-1}),\qquad (a\delta,\delta^{-1}t,(at)^{-1})
+\]
+is forbidden, using the cyclically rotated order of the parts throughout. With $a$ fixed, the first positions are fixed and the middle labels vary injectively. With $t$ fixed, the middle labels are fixed and first positions vary injectively. Thus the loss is at most $2\beta_* n$ at every vertex, including a formal endpoint. The test also makes sense for formal labels outside the lists since $\mathcal F$ was extended by the empty set. For the half threshold the endpoint degrees may be small. We ensure the degree hypothesis shortly. Take a surviving even walk of length $2j\ge4$, written $x=t_0,a_1,t_1,\ldots,a_j,t_j=v$. In link $i$ the first positions are $a_i,a_i\delta$ and the last positions $a_it_{i-1},a_it_i$. The two pairings use respectively
+\[
+ (t_{i-1},\delta^{-1}t_i)\qquad\text{or}\qquad
+ (\delta^{-1}t_{i-1},t_i).
+\]
+All first pairings versus all second pairings use the same internal labels $t_i,\delta^{-1}t_i$ for $0<i<j$, and exchange $\{x,y\}$ with $\{u,v\}$. Only these four formal middle occurrences are exempt from membership tests. Reverse the roles for a negative sign.
+
+Lemma~\ref{walk} gives $\Omega_\eps(n^{2j-1})$ assignments. Any collision among fresh labels in a part or with a fixed terminal costs $O(n^{2j-2})$ assignments. For first and middle positions different free variables are involved, or the two translates differ by $\delta$. For last positions across different links there is an unshared $a_i$. Within a link equality requires $t_{i-1}=t_i$, which costs a free variable or is impossible for $j=1$. A fixed fresh vertex also costs one free variable. Thus even $o(n)$ additional forbidden fresh labels remove $o(n^{2j-1})$ assignments. Reserve these actual positions separately across all rectangles.
+
+\head{Ensuring the first endpoint degrees}
+In the half-threshold regime first split each rectangle as
+\[
+ (e_x+e_w-e_z-e_v)+(e_y+e_z-e_w-e_u),\qquad
+ z=s^{-1}x,\quad w=s^{-1}v.
+\]
+These rectangles have shifts $s,\delta^{-1}s$ and endpoints $(x,v),(y,u)$, respectively. Require $s\notin\{1,\delta\}$. For an endpoint $t$ and shift $b$ the neighbors before bans are
+\[
+                  (U_1\cap P t^{-1})\cap U_1 b^{-1}.
+\]
+The first factor has size at least $2\eps n$. By the translate estimate all but $O_\eps(n/D_\eps)$ choices of $b$ give size at least $2\eps^2 n$. Exclude the four exceptional sets of choices of $s$, independently for each original rectangle. After bans each endpoint has at least $\eps^2 n$ neighbors. Both new rectangles are nonzero. Henceforth the rectangles include this refinement.
+\head{Removing formal labels}Keep one occurrence of the proper sign for each actual terminal. Pair all remaining occurrences by equal symbol and opposite sign. Within a nonzero rectangle no opposite symbols coincide, so paired occurrences use different rectangles. For two such edges $(a,az),(a',a'z)$ we have $\Delta=a'a^{-1}\ne1$. Use a second bipartite graph
+\[
+ U'=\{b:b,\Delta b\in U_1\},\quad
+ V'=\{c:c,\Delta c\in P\},\quad
+ b\sim c\ \Longleftrightarrow\ b^{-1}c\in V_1.
+\]
+Delete $(b,c)$ if either of the following lies in $\mathcal F$.
+\[
+ (b,b^{-1}c,c^{-1}),\qquad
+ (\Delta b,b^{-1}c,(\Delta c)^{-1}).
+\]
+At fixed $b$ use the first positions, at fixed $c$ the last ones. Their other endpoints vary injectively, so at most $2\beta_* n$ adjacencies are deleted at any vertex. Choose the notation so the first occurrence comes from the earlier rectangle. Subject to the endpoint check below, by Lemma~\ref{walk} take a surviving odd walk of bounded length $l\ge5$ from $a$ to $az$ and its simultaneous left translate by $\Delta$. The two walks have identical sequences of middle labels. In one matching take the odd steps of the first and even steps of the second. Reverse these roles in the other. Thus the original endpoints are consumed exactly when their old edge was used, all internal positions are covered in either matching and each new middle label is used once. No copy of $z$ is required.
+
+\head{Ensuring the second endpoint degrees}
+In the half-threshold regime fix the occurrence pairing \emph{before} choosing any first walks. For the first occurrence $(a,az)$, the two neighborhoods before bans in the replacement graph are
+\[
+                  (P\cap a V_1)\cap\Delta^{-1} P,\qquad
+             (U_1\cap az V_1^{-1})\cap\Delta^{-1} U_1 .
+\]
+As before, at most $O_\eps(n/D_\eps)$ shifts fail the degree test. When choosing the first walk for the later rectangle, $a'$ is a free first position or a fixed right translate of it. Thus a previously chosen occurrence rules out $O_\eps(n^{2j-1}/D_\eps)$ assignments. At most four such restrictions apply at this step. The positive constants in the length-four count are independent of $D_\eps$ once it is sufficiently large. Increasing it once pays for all four restrictions, regardless of the number of rectangles. Now all the replacement walks can be chosen successively.
+\head{Coverage invariant}For clarity call the two configurations $+$ and $-$. Number the edges on each of the two replacement paths from its first-part endpoint. Label the path replacing a positive occurrence $Q_+$, and the other $Q_-$. Their contributions are
+\[
+\begin{array}{c|cc|l}
+ &Q_+&Q_-&\text{old endpoints covered here}\\ \hline
+ +&\text{odd}&\text{even}&\text{the two of the positive edge}\\
+ -&\text{even}&\text{odd}&\text{the two of the negative edge}.
+\end{array}
+\]
+Equivalently, in state $s$ remove from the original pairings all canceled occurrences of sign $s$. Insert the odd steps on each path of sign $s$ and the even steps on the opposite path. At an old first or last position every replacement contributes exactly the incidence of the edge removed there in that state. Summing these incidences still gives one, even if the other state replaces a different edge at that same position. Internal positions of different paths are fresh. At each step number exactly one of the two copies uses its middle label. The original inner middle labels $t_i,\delta^{-1}t_i$ also occur once per state, independently of the signs of the rectangles. Only the unpaired formal occurrences remain, precisely the requested positive or negative unit.
+
+There are $\Omega_\eps(n^{l-1})$ surviving walks. Repeated positions including collisions with translates cost $O(n^{l-2})$, or are impossible since $\Delta\ne1$. Distinct steps with the same middle label have an unshared free variable, except possibly adjacent steps where equality forces equality of the two outer positions, again costing one free variable. The chosen length precludes a constraint solely between fixed endpoints. Avoid fixed terminals, earlier positions and repeated middle labels except the deliberate identification between translated copies. A specified new vertex costs one free variable as before. Again $o(n)$ extra exclusions are harmless. There are $O(\log n)$ bounded walks in all.
+\end{proof}
+
+\secx{From local choices to distributed exchanges}\label{dist}
+We verify the exchange hypothesis (X) of \cite[Section 2]{vinetwo}. Let $(x_j,y_j)$ be $k\le 1+2\log_2 n$ disjoint pairs within parts with $\sum_j(\pi(x_j)-\pi(y_j))=0$. There may be pairs in any part. Fix $2k$ mutually vertex-disjoint allowed initial edges $e_j\ni x_j,f_j\ni y_j$. All their vertices are called imposed.
+\begin{lemma}\label{spread}
+There are two matchings of allowed cells extending respectively the $e_j$ and the $f_j$ which cover the same vertices except that the first alone covers the $x_j$, the second alone the $y_j$. They have no common edges and each has size $O_\eps(\log n)$. They admit a joint distribution under which, for $\ell=(\log n)^4$,
+\begin{itemize}
+\item a nonimposed vertex occurs with probability at most $\ell/n$,
+\item a noninitial cell occurs with probability at most $\ell/n$ if it meets an imposed vertex, and at most $\ell/n^2$ otherwise.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+We first give a construction avoiding $o(n)$ specified nonimposed vertices and extra forbidden cells of maximum degree $o(n)$ outside the initial edges. All fresh choices also avoid the imposed vertices.
+
+Call the third part the symbol part. In each of the other two parts the first and second initial matchings have equally many vertices apart from the distinguished $x_j,y_j$. Pair up these nondistinguished vertices across the two matchings. For a pair $u,v$, add an edge containing $u$ to the second and an edge containing $v$ to the first, with a common fresh vertex on the other nonsymbol side. Use fresh distinct symbols. For example for rows $u,v$ choose a column $b$ with $ub,vb$ in the inverse symbol list. In the arithmetic regime there are at least $(3m/n-2-2\beta_*)n$ choices before fresh-vertex exclusions, and fixing any fresh vertex costs $O(1)$ choices.
+
+For the half threshold, for any fixed $u$ all but $O_\eps(n/D_\eps)$ candidates $w$ share at least $2\eps^2 n$ such neighbors before bans. Indeed intersect the columns admissible at $u$ before bans, of size at least $2\eps n$, with the translate of the inverse symbol list for $w$, using Section~\ref{prod}. The column version uses right translates. Pick a fresh $w$ good for both $u,v$. Do the construction for $u,w$ and $w,v$ with fresh choices at both steps, so that $w$ occurs once in each matching.
+
+The two resulting symbol sets, after excluding distinguished symbols, are disjoint, of equal size and of equal image sum. This follows by summing the edge identities, since the differences elsewhere are precisely the prescribed differences. Use Lemma~\ref{select} to let each matching take the other's nondistinguished symbols with identical auxiliary coverage, avoiding all prior vertices except the specified options. If both sets are empty there is nothing to add. Delete common edges from both matchings. No initial edge can be common since it contains a distinguished vertex. This proves the avoidance assertion.
+
+For the distribution, assign arbitrary nonnegative prices of total one to the events in the lemma. Put $L=\log n$. Exclude vertices priced above $L^2/n$, and noninitial cells priced above $L^2/n$ if touching an imposed vertex or $L^2/n^2$ otherwise. The first cell type contributes at most $n/L^2$ exclusions. At most $3n/L$ vertices meet more than $n/L$ excluded cells of the second type. None of these vertices is imposed. Exclude these vertices and drop second-type bans incident with them. We are now within the avoidance assertion, and the dropped bans are automatically respected. Weight each event indicator by $n$ or $n^2$ according to its desired bound. The total price of the resulting vector is $O_\eps(L^3)$, at most $L^4$. By finite minimax (equivalently separation from the coordinatewise lower box), a single distribution satisfies all the bounds.
+\end{proof}
+
+\secx{Incidence and the regular case}\label{regular}
+Write $W\subseteq\mathbb R^V$ for the vectors whose sums on the three parts agree. We first need two consequences of Lemma~\ref{fraction}.
+\begin{lemma}\label{inv}
+For a sufficiently small fixed $\eta>0$ the following hold.
+\begin{enumerate}
+\item Demands of equal part totals and entries in $[1-\eta,1+\eta]$ can be attained with weights in $[0,C_0/n]$. This remains true when up to $\eps n/4$ vertices are removed \emph{independently} from each part and an additional $o(n)$ cells at each vertex are forbidden, interpreting the demands on the surviving parts.
+\item On the original lists there are unit-degree weights $y^0$ with $c_0/n\le y^0_e\le C_0/n$ on all allowed cells. There is a linear right inverse $S$ of $C$ on $W$, with $\|Su\|_\infty\le C_0\|u\|_\infty/n$.
+\end{enumerate}
+Constants here may depend on $\eps$. Both conclusions hold with an additional bounded number of deletions at each vertex.
+\end{lemma}
+\begin{proof}
+For (1) write $s$ for the common demand total and $l=\lfloor s/(1+\eta)\rfloor$. For small enough $\eta$, $l\ge m-\eps n/2$. In each part the demands multiplied by $l/s$ are the inclusion probabilities of a random $l$-subset. Indeed the vertices of the unit cube cut by a fixed integer sum are integral, since two fractional entries permit a perturbation. Average Lemma~\ref{fraction} on such sublists and multiply by $s/l$. For the positive lower bound in (2), put $\eta/(2n)$ on each allowed cell and apply (1) to the residual demands. Scaling any fractional matching from Lemma~\ref{fraction} by $n/C_0$ gives $K\ge n/C_0$.
+
+Here are details ensuring \emph{linearity} of the inverse. Subtract two solutions from (1) and scale. Each $u\in W$ has some signed preimage of norm at most $C_1\|u\|_\infty/n$. Thus
+\begin{equation}\label{dualnorm}
+                \|w\|_1\le(C_2/n)\|C^T w\|_1\qquad (w\in W).
+\end{equation}
+Indeed take $u$ equal to the orthogonal projection of $\operatorname{sign} w$ to $W$, obtained by equalizing the three part means, so $\|u\|_\infty\le3$. Put $B=CC^T/n$ restricted to $W$. On the full space its diagonal is at least a positive constant and each off-diagonal entry is at most $1/n$ by linearity of the hypergraph. For $w\in W$ of maximum norm one, either $\|Bw\|_\infty$ is bounded below by half the minimum diagonal or, looking at a largest coordinate of $w$, $\|w\|_1\ge c n$. In the latter case \eqref{dualnorm} and Cauchy--Schwarz yield
+\[
+ 3n\|Bw\|_\infty\ge \langle w,Bw\rangle
+       =\|C^T w\|_2^2/n\ge c' n ,
+\]
+since $|H|\le n^2$. Hence $B$ has bounded inverse on $W$. Take $S=C^TB^{-1}/n$.
+\end{proof}
+
+\head{Vine's criterion}
+We use \cite[Theorem 2.1]{vinetwo} with $N=3m$ points in three equal parts, one point per part in each edge. In this case it counts partitions into $d=\Omega(N)$ indexed matchings with prescribed uncovered sets of bounded size per class and per vertex. The required degrees of each vertex must equal the number of classes requiring it, with the same number of vertices required from each part in a given class. Under (I), (L), (X) below, the only further requirement is zero label sum on each required set. For $E$ the edges to partition, its count is $\exp(|E|(\log d-3+O(N^{-c})))$ for some $c>0$.
+
+Remove the prescribed $F_i$ from $H$ and declare their vertices gaps in their respective classes. This verifies the degree and size assumptions (E), even for empty prescriptions. Each required set has sum zero. Condition (I) is Lemma~\ref{inv}(2) after removal. For (L) use $A$ and $\pi$. Every difference $s\in A$ occurs in the first list since a lift $g$ gives at least $2m-n$ pairs $(gx,x)$. For $s\ne0$ each vertex occurs in at most two such pairs, hence there are $\Omega_\eps(n)$ disjoint pairs. This applies to all the binary digits of every cyclic factor, and $|A|\le n$. Condition (X) is Lemma~\ref{spread} after deletion of the prescriptions, taking the two matchings minus their respective initial edges. Increase the constant in the logarithmic bound if needed. Thus the criterion applies. Since $|E|=md-O(n)$ this proves the completion assertion and the regular endpoint of Theorem~\ref{packs}. In particular this step uses the abstract criterion in the companion paper, beyond the full-list group-table theorem \cite[Theorem C]{vine}.
+
+
+\secx{A packing theorem for linear hypergraphs}\label{general}
+We now separate the group input from the counting argument. Let $k\ge3$ be fixed. A hypergraph $H$ is linear if two distinct edges intersect in at most one vertex. Partition its $N=km$ vertices into parts $X_j$ of sizes $k_jm$, where $k_j\ge1$ are fixed with $\sum_j k_j=k$. Each edge has $k_j$ vertices in part $j$. The one-part case is allowed. Use $C,K,B(h),N_h$ as in Section 1 with edges in place of cells and perfect matchings of size $m$. Call a vector balanced if the sum of its entries on $X_j$ divided by $k_j$ is independent of $j$. Let $W$ denote this space.
+
+Assume the following hypotheses with constants uniform in $N$. The first three are Vine's hypotheses \cite[Section 2.1]{vinetwo}, in the present notation. Here and below a polylogarithmic bound means $(\log N)^{C_5}$ for a fixed $C_5$.
+\begin{itemize}
+\item[(I)] The incidence map $C$ has a linear right inverse on $W$ with maximum-norm operator bound $O(1/N)$.
+\item[(L)] Vertices carry labels $\pi(v)$ in a finite abelian group $A$ of polynomial order, summing to zero on each edge. Decompose the subgroup generated by same-part label differences into cyclic factors. For each generator $g$ of order $l$ in this decomposition and each digit $s=2^\nu g$, $0\le\nu\le\lfloor\log_2(l-1)\rfloor$, there are $\Omega(N)$ disjoint pairs in $X_1$ with label difference $s$.
+\item[(X)] Require the exchanges of Lemma~\ref{spread} with these labels for up to $1+2\log_2 |A|$ pairs, all but at most one pair in $X_1$. The two matchings have polylogarithmic size, and the probability bounds of the lemma use $N$ in place of $n$ and a polylogarithmic numerator. Specifically the two disjoint sets of added edges extend their respective initial matchings, cover all non-distinguished vertices equally together with those initial edges, and the two extended matchings have no common edge.
+\item[(F)] There are unit-degree edge weights $y^0$ with $c/N\le y^0_e\le C_6/N$ for positive constants $c,C_6$.
+\end{itemize}
+\begin{theorem}[Irregular packs under Vine's exchange hypotheses]\label{gen}
+Under (I), (L), (X), (F), suppose the sum of the labels of all vertices is zero. Then $K=\Omega(N)$ and, for fixed $\xi>0$, uniformly for $1\le h\le(1-\xi)K$,
+\[
+                 \log N_h=hm(\log h-k)+B(h)+o(hN).
+\]
+In particular the maximum number of edge-disjoint perfect matchings is $(1-o(1))K$. For $d$-regular $H$ the formula holds at $h=d$ by \cite[Theorem 2.1]{vinetwo}.
+\end{theorem}
+Condition (F) replaces a degree hypothesis. It implies the minimum degree is $\Omega(N)$ and $K\ge N/C_6$ by scaling. For the table, Section~\ref{regular} verifies all four conditions with $k=3$, $k_j=1$, $N=3m$. Thus Theorem~\ref{gen} will finish Theorem~\ref{packs} and both threshold assertions. Section~\ref{lines} gives a one-part application.
+
+\head{Stability of the inverse}
+Delete $o(N)$ vertices and at most $o(N)$ additional edges at each vertex. On the surviving vertices any balanced system of signed demands of maximum norm $u$ still has a signed solution of norm $O(u/N)$. Indeed extend the demands by zero, apply (I), then restrict the weights to surviving edges. The new residual is balanced since each retained edge has the same part profile. It has norm $o(u)$ since linearity bounds losses by $o(N)$ edges through each surviving vertex. Iterate and sum the geometric series. In particular demands $\alpha+o(\alpha)$ of balanced totals for $\alpha>0$ have a nonnegative solution with weights $O(\alpha/N)$. Start with $\alpha y^0$ on the remaining edges and correct the $o(\alpha)$ residual. The lower bound in (F) pays for every negative correction.
+
+\head{A useful dual estimate}
+For $w\in W$, \eqref{dualnorm} holds with $N$ in place of $n$ by (I). Indeed the orthogonal projection of the sign vector onto $W$ still replaces all part means by the overall mean since $|X_j|=k_jm$. This gives a bounded test vector as before.
+\secx{Temporary classes for incomplete packs}\label{schedule}
+We work throughout Sections~\ref{schedule}--\ref{small} in the setting of Theorem~\ref{gen}. Call the edges cells. Fix $\xi>0$ and a constant $\zeta>0$. For now let
+\[
+            \zeta N\le h\le(1-\xi)K.
+\]
+We use the parameters of \cite[Equation (2.4)]{vinetwo} with a sufficiently small fixed $a>0$ satisfying $8k(3k+1)a<1/5$. Write
+\[
+ t=N^{-a},\quad p_0=t^{k+1},\quad r=t+p_0,\quad
+ b=t^{8k},\quad q=N^{-a/13}.
+\]
+All polynomial error estimates are asymptotic and provide no practical bound on order. Constants may also depend on $\xi,\zeta$. We give the details of which parts of the resolution argument apply without regularity.
+
+Independently for every real class $i\le h$ and vertex $v$, put $v$ into $R_i$ or $T_i$ with probabilities $r,t$ respectively, disjointly. Independently reserve a set $E_0$ of cells by including each with probability $p_0$ and designating one of its $k$ vertices uniformly at random. We can fix choices satisfying all of the following.
+\begin{enumerate}
+\item Each class and vertex occurs in $O(tN)$ marked pairs. The degree of $E_0$ at every vertex is $O(p_0N)$.
+\item In each class, $|R_i\cap X_j|-|T_i\cap X_j|=p_0 k_j m+O(N^{2/3})$ for all parts.
+\item For each $(i,v)$ at least $c_1 p_0r^{k-1} N$ cells designated at $v$ have their other $k-1$ vertices in $R_i$.
+\end{enumerate}
+The first two properties follow by concentration. For the last use minimum degree $\Omega(N)$ and independence of the indicators through $v$ by disjointness outside $v$, then Chernoff and a union bound.
+
+Add a temporary class $i+h$ with $R_{i+h}=T_i$, $T_{i+h}=R_i$ for each real class. A defect is a matrix $\Delta$ on the $2h$ classes and $V$ with entries zero except possibly $+1$ at $T_i$ and $-1$ at $R_i$ in each row. Its column sums must vanish. In each row $i$ there must be an \emph{integer} $\delta_i$ with
+$\sum_{v\in X_j}\Delta_{iv}=k_j\delta_i$ for every $j$, and $\sum_v\Delta_{iv}\pi(v)=0$. If the real rows have the two row properties, appending their negatives always gives a defect.
+
+
+\begin{lemma}[Installation, after Vine]\label{install}
+There are disjoint sets $P_i\subset H\setminus E_0$ for all $2h$ classes, fixed before the defect is known. In $P_i$ the degrees are zero on $R_i$, two on $T_i$ and at most one elsewhere. We have $|P_i|=O(\sqrt q N)$ and maximum degree $O(\sqrt q N)$ in their union. For any defect their union can be repartitioned so the degrees in every class change by $-\Delta_{iv}$.
+\end{lemma}
+\begin{proof}
+We apply the construction in \cite[Sections 5--6]{vinetwo}, specifically the proofs of Theorem 5.1 and Proposition 6.1 there. The hypotheses of the overall resolution theorem need not hold. We spell out the transfer.
+
+Use the signed positions $\Gamma$ on $R_i,T_i$, no forbidden positions, and forbidden cells $E_0$ for moves. We have $2h=\Theta(N)$ with $2h\le 2(N-1)/(k-1)\le N$, $|H|\ge cN^2$, $|E_0|=o(N^2)$, and at most $O(tN)\le N^{1-0.99a}$ positions in each row and column. Here the number of rows is $2h$, independent of the weight parameter $D$ in the later greedy estimate. The upper bound on $2h$ follows from $K\le\min_v d_H(v)\le(N-1)/(k-1)$ by linearity. These are the size bounds used in Section 5 of that paper in place of its (2.3).
+\begin{itemize}
+\item Its Proposition 5.3 chooses moves of single cells between classes to correct the common part sums. It requires the lower bound on $|H|$, the upper bound $N$ on degrees and the position bounds just verified. The moved cells are distinct and avoid $E_0$. The additional signed positions have load $O(N^{1-0.99a}\log N)$.
+\item For the remaining zero-margin matrices, its Proposition 5.4 applies on each part, with $2h$ rows and $k_jm$ columns. The proof of its Theorem 5.1, Section 5.4, adds digit pairs so each operation respects the labels, balances binary carries and equalizes the choices by another use of Proposition 5.4. Use (L) for the digits. Its disjoint families have size $\Omega(N/\log N)$ per digit, above $N/(\log N)^2$ as required for the second application. The construction uses no other information about the cells at this step. If the subgroup of same-part differences is trivial, the first rectangles suffice, even for nontrivial $A$.
+\end{itemize}
+Thus we obtain its list of moves and balanced operations. A balanced operation transfers opposite sets of paired vertices between two classes as in Lemma~\ref{spread}. The list generates any prescribed defect by a sublist using each position at most once positively and once negatively. At most $qN$ positions per row and column are used, each $O(1)$ times. A positive use at a given position with a given other class is unique. A position of a move lies outside the marks and belongs to just one move. Positive positions of moves have no other positive use. These are precisely properties (a)--(e) of the cited theorem, including the sign convention on $\Gamma$.
+
+Here are the details relevant to applying its installation proof. Include the marked and used positions in sets $W_i$ of size at most $2qN$ and column load at most $2qN$. For each $v\in W_i\setminus R_i$ install an initial cell through $v$, with an extra one on $T_i$. A cell moved out of $i$ already supplies the initial cell at each of its $k$ vertices. For other initial cells list their $k-1$ auxiliary vertices at $i$ and at each other class in an operation using $(i,v)$ positively, only at $i$ for the extra cell. Use distinct auxiliary vertices at each listing class, outside its $W$, and avoid previously used cells, moved cells and $E_0$. As in \cite[Section 6]{vinetwo}, each choice involves $O(1)$ classes with $O(qN)$ listings apiece. Bound the number of cells listing any one vertex by $CqN$. At most $O(N/C)$ vertices are thereby excluded, since there are $O(qN^2)$ initial cells. Through $v$ at most $O_C(qN)+O(p_0N)$ cells are already unavailable. Linearity and the lower degree bound permit this choice for large $C$.
+
+In a balanced operation the initial cells are disjoint by the listing rule. Apply (X), avoiding as free vertices the two $W$ sets, vertices listed there, and vertices used freely at either class earlier. Avoid also vertices already used freely in $\sqrt q N$ operations, and exclude all reserved, moved, initial and previously installed cells from the new cells. The excluded vertices number $O(\sqrt q N\ell)$ for a polylogarithmic $\ell\ge\log N$ bounding sizes and probability numerators, since there are $O(qN^2)$ operations and $O(qN)$ per class. Excluded cells have maximum degree $O(\sqrt q N)$, counting imposed incidences by the initial load and bounded reuse. Hence the failure probability is $O(\sqrt q\,\ell^2)=o(1)$ by (X), separating cells touching the $O(\log N)$ imposed vertices. Install the two extensions in the respective initial classes.
+
+A free vertex occurs once in each participating class. An auxiliary vertex listed at its initial class is covered there by its initial cell alone. At another listing class it is covered by the opposite extension exactly once by uniqueness of positive use with that class. Thus the degrees and loads are as claimed. Execute the selected moves and swap both matchings of every selected balanced operation. Only initial cells can recur, and each transfers at most once by the positive-use rule. Consequently these simultaneous changes subtract exactly the prescribed defect. This is the verification of \cite[Proposition 6.1]{vinetwo}. No independence of the temporary marks, or requirement to fill the temporary classes, is used.
+\end{proof}
+
+\head{What a partial assignment must do}
+For each real $i$ let $U_i$ be the active vertices, those outside $R_i$ and outside the vertices of $P_i$. Use only cells of $H_* = H\setminus(E_0\cup\bigcup_{i=1}^{2h}P_i)$. Assign disjoint matchings to the real classes inside $U_i$, leaving at most $bN$ active vertices per class and at most $bN$ uncovered active occurrences of each vertex across classes. We show how to finish any such assignment.
+
+For each uncovered active occurrence $(i,v)$ use an unused cell of $E_0$ designated at $v$ with its other $k-1$ vertices in $R_i$, unused there so far. At most $bN$ cells designated at $v$ have been used and at most $(k-1)bN$ other candidates are lost to previous vertices in that class by linearity. Since $kb=o(p_0r^{k-1})$, property 3 suffices. This is the first step of \cite[Proposition 3.2]{vinetwo}. There is no requirement to use all remaining cells.
+
+Include $P_i$ for real classes. Degrees in each real class now equal one, except for double coverage of $T_i$ and possible holes in $R_i$. Subtract one to obtain the real rows of the defect. If class $i$ currently has $s_i$ cells, its part sums are $k_j(s_i-m)$, so $\delta_i=s_i-m$ is integral. The corresponding temporary row has parameter $-\delta_i$. Their label sums vanish since each cell and the full lists have sum zero. Use the negative rows in the temporary classes and apply Lemma~\ref{install}. Discard the temporary classes. Every real degree is now one and no cell was repeated. All assigned cells from $H_*$ remain in their classes.
+
+\secx{Sampling an irregular occupied set}\label{sample}
+For fixed $h$ in the linear range of Section~\ref{schedule} let $x^*$ optimize $B(h)$. Choose
+\[
+              \tau=q^{1/8},\qquad \alpha=\tau^2 .
+\]
+In particular $\sqrt q=o(\alpha)$, and every fixed power of $\log N$ times $\tau$ tends to zero.
+
+\head{Interior weights}
+Take a feasible degree-$K$ vector $z$. The vector $hz/K$ has entries at most $1-\xi$. The degree-$h$ vector $hy^0$ of (F) has entries between positive constants, possibly exceeding one. Mixing a small fixed positive proportion of the second into the first gives a degree-$h$ vector $z^0$ with all entries in $[c,1-c]$ for some $c>0$. Thus
+\[
+        x=(1-\tau)x^*+\tau z^0,\qquad
+        c\tau\le x_e\le1-c\tau,\qquad Cx=h\mathbf1.
+\]
+
+\head{Balancing unequal active lists}
+A pair $(i,e)$ with $i\le h$ is eligible when $e\in H_*$ and $e\subseteq U_i$. For each $i$ place weight $(1-\alpha)x_e/h$ on eligible pairs. At each active $v$ the total is $1-\alpha+O(\sqrt q)$. Indeed there are $O(\sqrt q N)$ missing cells at $v$ from reservations and installations. At most $O(\sqrt q N)$ others meet vertices outside $U_i$, by linearity. Each weighs $O(1/N)$.
+
+Write $m_{ij}=|U_i\cap X_j|/k_j$. Since $P_i$ covers every vertex it meets once except for the double occurrences at $T_i$, we have
+\[
+             m_{ij}=m-|P_i|+(|T_i\cap X_j|-|R_i\cap X_j|)/k_j
+                     =m-|P_i|-p_0m+O(N^{2/3}).
+\]
+These normalized totals need not agree. Let $\bar m_i=\sum_j k_j m_{ij}/k$ be their weighted mean and target degree $\bar m_i/m_{ij}=1+O(N^{-1/3})$ on each active vertex of part $j$. The residual demands have balanced part totals and entries $\alpha+o(\alpha)$. Use the stability observation of Section~\ref{general} on these active lists with the additional cell exclusions. This adds weights in $[0,C_7\alpha/N]$ and attains the targets exactly. Denote the final weights by $y_{ie}$, setting them to zero on ineligible pairs.
+
+Every $e\in H_*$ is eligible for all but $O(\sqrt q N)$ classes by the column loads on the marks and installed cells. Its sampling probability will be $s_e=\sum_{i\le h}y_{ie}$. Consequently
+\[
+ \left|s_e-x_e\right|=O(\alpha),\qquad
+ \tfrac12 c\tau\le s_e\le 1-\tfrac12 c\tau,\qquad
+            \frac{y_{ie}}{s_e}=\frac{1+O(\tau)}h
+                 \quad\text{when eligible}.
+\]
+Put $s_e=0$ outside $H_*$. Only $O(\sqrt q N^2)$ cells are excluded. By uniform continuity,
+$\sum_e H_2(s_e)=B(h)+o(N^2)$.
+
+\head{Typical samples}
+Include each $e\in H_*$ independently with probability $s_e$ to obtain $F$. The resources are the sampled cells and all active pairs $(i,v)$ with $v\in U_i$, $i\le h$. An eligible assignment of a sampled cell uses that cell and its $k$ active pairs. Give this $(k+1)$-element edge weight $y_{ie}/s_e$. Each cell sees weight one. Each active pair sees expected weight $1+O(N^{-1/3})$, a sum of at most $N$ independent terms bounded by $O(1/N)$. Hoeffding and a union bound put every weight sum within $N^{-1/4}$ of one with probability $1-o(1)$.
+
+Let $M$ be the resource count divided by $k+1$, rounded up. We have $\E |F|=\sum_i\bar m_i=hm+O(\sqrt q N^2)$, while there are $k\sum_i\bar m_i$ active pairs. With high probability $M=hm+O(\sqrt q N^2)$ by concentration. Also $-\log\Pr(F)$, evaluated at the random sample, is a sum of independent terms bounded by $O(\log N)$, with expectation $\sum_e H_2(s_e)$. With high probability it is within $N^{3/2}$ of its mean. Thus the number of samples with all these properties is at least
+\[
+                              \exp(B(h)-o(N^2)).
+\]
+
+\head{Assigning a sample}
+Use the weighted greedy estimate \cite[Proposition 4.2]{vinetwo}. We specify its parameters because the normalization by the \emph{number of classes} affects the answer. Its input is a linear $(k+1)$-uniform system on between $(k+1)M(1-O(\theta))$ and $(k+1)M$ resources, $N^{1.9}\le M\le N^2$, with weight sums $1\pm N^{-1/4}$ and positive weights at most $(1+O(\theta))/D$ for $D=\Theta(N)$, where $\theta=C_1\sqrt q$. Its test sets have size bounded by their scale in $[N^{0.7},(k+1)M]$, with at most $N^3$ tests. Its conclusion gives at least
+\[
+                 \exp\big(M(\log D-k-O(\theta\log N))\big)
+\]
+matchings of size $M(1-O(\theta))$ missing at most $b/2$ times the scale in each test. The parameter $D$ in this estimate is a weight bound. The proof in that section uses linear scale for its increment estimates, and the individual weight bound and $\log D=O(\log N)$ for counting.
+
+Here every two resources have at most one common assignment. Take $D=\lfloor h/(1+C_3\tau)\rfloor$ for a sufficiently large fixed $C_3$, so every weight is at most $1/D$. Take the sets of active pairs per class and per vertex, each with scale $N$. Thus the assignment count for each good $F$ is at least
+\[
+                      \exp\big(hm(\log h-k)-o(N^2)\big).
+\]
+Every assignment matching so counted extends by Section~\ref{schedule}. A completed ordered pack retains the entire assignment matching. It determines that matching up to the choice of $O(\sqrt q N^2)$ removed assignments, and then $F$ up to $O(\sqrt q N^2)$ extra cells. Even encoding each choice by $O(\log N)$ bits gives multiplicity at most $\exp(o(N^2))$. This proves the lower bound in the linear range.
+
+\secx{Entropy bounds and passage to a single class}\label{small}
+\head{Upper bound for growing $h$}
+For a uniform ordered pack first expose its occupied set. Its entropy is at most the sum of its individual cell entropies, at most $B(h)$ since the marginals have common degree $h$. Given this set, expose the class of each cell in independent uniform priority order, largest first. By the entropy chain rule a step costs at most the expected logarithm of the number of available classes. For a fixed pack and a cell of priority $u$, each other class is available only if a set of $k$ other cells has smaller priorities. They are distinct since $H$ is linear and every class covers each vertex. Thus Jensen's inequality bounds the expected cost per occupied cell by
+\[
+             \int_0^1\log(1+(h-1)u^k)\,du=\log h-k+o(1)
+                    \qquad(h\to\infty).
+\]
+The limit after subtracting $\log h$ follows by domination by $-k\log u$. This is the resolution entropy argument of \cite[Section 2.3]{vinetwo}, conditional on the occupied set.
+
+\head{The single-class optimizer}
+Write
+\[
+                  S=\max_{y\ge0,\ Cy=\mathbf1}
+                          \sum_e -y_e\log y_e .
+\]
+We prove that the maximizing vector $y$ has $c/N\le y_e\le C_4/N$ on all cells. It is positive, since mixing toward $y^0$ of (F) at a zero entry gives infinite positive one-sided derivative. By the multiplier rule on this affine space there are prices $a_v$ with
+\[
+                          \log(Ny_e)=\sum_{v\in e}a_v.
+\]
+Absorb any constant into the prices, and choose the part means equal by part shifts $b_j$ with $\sum_j k_j b_j=0$. Thus $a\in W$. Both $\sum_e y_e\log(Ny_e)$ and $\sum_e y^0_e\log(Ny_e)$ equal $\sum_v a_v$. This is bounded above by $O(N)$ by optimality against $y^0$, and below by $-O(N)$ since $x\log x\ge-1/e$ for $x\ge0$. The positive part of the second sum is $O(N)$ by $\log^+(Ny_e)\le Ny_e$ and $y^0_e\le C_6/N$. The negative part has the same bound. Hence $\sum_e|\log(Ny_e)|=O(N^2)$ by the lower bound on $y^0$. Now \eqref{dualnorm} yields $\sum_v|a_v|=O(N)$.
+
+At each $v$ there are $\Omega(N)$ incident cells with all other prices bounded in absolute value by a sufficiently large constant, by minimum degree and linearity. Since the weights sum to one there, $a_v$ is uniformly bounded above. This upper bound on the other $k-1$ prices and the degree bound $N$ then give a uniform lower bound on $a_v$. This proves the assertion.
+
+\head{Counting one perfect matching}
+Take a uniform perfect matching, independently give each vertex a uniform priority on $[0,1]$ and inspect the vertices in decreasing order. At an already covered vertex there is no entropy cost. Otherwise reveal its matching edge. Let $Z_v$ be the available $y$-mass at such an opening vertex. The conditional entropy of the choice is at most the conditional expectation of $-\log y_e+\log Z_v$ by relative entropy against the weights normalized on available choices. Along every perfect matching $\sum -\log y_e=S$ by the price identity.
+
+Fix a matching and vertex priority $u$. The vertex opens with probability $u^{k-1}$. For any alternative edge through it, the other $k-1$ vertices lie on distinct matching edges different from its own by linearity. Availability requires all $k(k-1)$ priorities on those edges to be below $u$, independently of opening. Here we may include in the available set every edge disjoint from the previously revealed matching edges. By Jensen's inequality and $N=km$,
+\[
+ \log N_1\le S+N\int_0^1 u^{k-1}\log(C_4/N+u^{k(k-1)})\,du
+                     = S-(k-1)m+o(N),
+\]
+where the limit uses $t=u^k$. 
+For $h\le N/(2C_4)$ we have uniformly
+\begin{equation}\label{taylor}
+              B(h)=hS-hm\log h+hm+O(h^2).
+\end{equation}
+For the upper estimate use $-(1-x)\log(1-x)\le x$ and normalize a feasible vector by $h$. For the lower estimate use $hy$ and $\sum_e(hy_e)^2=O(h^2)$. This proves the upper bound for $h=o(N)$ by $N_h\le N_1^h$.
+
+\head{Projection}
+For $1\le h\le l$ with $N_l>0$, apply the entropy chain rule to a uniform ordered $l$-pack. Each $h$-coordinate projection has entropy at most $\log N_h$. Summing the chain rule over all projections, a coordinate occurs $\binom{l-1}{h-1}$ times and conditioning on fewer predecessors can only increase its contribution. Thus $\log N_h/h\ge\log N_l/l$. Take $l=\lfloor\delta N\rfloor$ for any sufficiently small fixed $\delta>0$ so $l\le(1-\xi)K$ and \eqref{taylor} applies. The linear-range lower bound gives, for $h=o(N)$,
+\[
+                  \frac{\log N_h}h\ge S-(k-1)m-O(\delta N)-o_\delta(N).
+\]
+The constant on $\delta N$ is independent of $\delta$. Let $\delta$ decrease to zero and use \eqref{taylor} again. Every sequence of ratios $h/N$ has a subsequence converging either to zero or to a positive limit, so the error is uniform. This proves Theorem~\ref{gen}, including $\log N_1=S-(k-1)m+o(N)$, and completes both threshold proofs.
+
+\secx{One list and no designated rows}\label{lines}
+Here is a test of the transfer in Theorem~\ref{gen}. A line in binary projective space consists of three distinct nonzero vectors summing to zero. In this setting each matching partitions a \emph{single} prescribed set into lines. A partition of the whole geometry is covered by the resolution results of \cite{vinetwo}.
+\begin{theorem}\label{lines-thm}
+Let $G$ be abelian of order $n$ and let $V\subseteq G$ have size $N=3m$ and sum zero. Consider either case below.
+\begin{enumerate}
+\item $G=\mathbb F_2^r$, $0\notin V$, and $\rho=3/4$.
+\item $\gcd(n,6)=1$ and $\rho=\rho_p$ for the smallest prime $p\mid n$.
+\end{enumerate}
+For fixed $\eps>0$, all sufficiently large $n$ and $N\ge(\rho+\eps)n$, the unordered zero-sum triples of distinct elements of $V$ admit a perfect matching even if up to $\beta'_\eps n$ triples at each vertex are forbidden, for some $\beta'_\eps>0$. The packing formula of Theorem~\ref{gen} holds, including the regular endpoint. Both leading densities are sharp.
+\end{theorem}
+\begin{proof}
+For the binary lower bound take all $n/2$ points outside a hyperplane and $n/4-3$ nonzero points inside it with sum zero. For the latter, take $n/4-5$ points with nonzero sum, varying the last point if necessary. More than half of the hyperplane is still available excluding zero, so two distinct remaining points can supply the required nonzero sum. The outside points sum to zero for $r\ge3$. Each line with outside points uses two of them and one inside point, requiring $n/4$ inside points. This gives failure at $N=3n/4-3$.
+
+For the odd case use a quotient $\psi:G\to\Z/p$. Price each element by the least nonnegative representative of $\psi(x)+b$, with $3b=-1$ in the quotient. Every triple costs at least $p-1$. Take the largest multiple $N$ of three at most $\rho_p n-20$. Set $s=\lfloor\rho_p n\rfloor-20$. By concavity and Section~\ref{lower}, since $N\ge s-2$,
+\[
+       N(p-1)-3C(N)=F(N)\ge(N/s)F(s)\ge(N/s)10p>6(p-1)
+\]
+for large $n$, with $C$ there the cost of a cheapest set. Change at most two elements of that set to restore sum zero by the same stabilizer argument. The resulting cost is below $N(p-1)/3$.
+
+For the upper bound, take three copies of $V$ and forbid repeated entries and all orderings of forbidden triples. At a fixed entry the additional cost from repetitions is at most three in odd order and zero in the binary case. The total forbidden degree per copy is at most $2\beta'_\eps n+3$. Take $\beta'_\eps$ small compared with the allowances for slack $\eps/2$. Lemma~\ref{fraction} on every slightly shortened list gives weights on unordered triples by adding the six ordered weights and dividing by three. Each vertex then has degree one. The proof of Lemma~\ref{inv} with one part now gives (I) and (F). For (L) take the elements themselves as labels and use $2N-n$ available translates for any difference.
+
+It remains to prove (X). In the two initial matchings, remove the distinguished points from the two vertex sets. The two remaining sets are disjoint, with equal size and equal sum. Use a selector on these two sets to give each initial matching the remaining vertices of the other. Remove common edges. Lift each additional prohibited physical triple to all orderings at a cost of at most two exclusions per copy of an incident vertex. The minimax proof of Lemma~\ref{spread} applies verbatim once the selector avoids the extra $o(n)$ vertices and $o(n)$ local cell bans there.
+
+\head{Forgetting the tags}
+We justify the selector using Section~\ref{selectors} in additive notation. Require fresh physical labels to be distinct across all positions, except the deliberate agreements between matchings. To avoid a formal zero in the binary case choose an anchor $u$ and a starting value $z$ outside zero. For each of the two options, start at $w=z$ and for each entry $y$ use
+\[
+              e_w+e_y-e_u-e_{w+y-u},\qquad w\gets w+y-u.
+\]
+Subtract the second sum of rectangles from the first. The final $w$ agrees, giving exactly the requested difference. Require the anchor and all running values to be nonzero. For fixed $u$ each running value rules out at most one choice of $z$ for vanishing, so avoid all such choices. Drop zero rectangles. In odd order the same representation needs no zero exclusions.
+
+In the first walk the physical labels on a step are $a,a+\delta$, middle labels drawn from $t,t-\delta$, and $-a-t$. The new possible coincidence of the last label with a first label requires $2a=-t$ or $2a=-t-\delta$. In odd order this fixes the free $a$. In the binary case both $t$ and $t-\delta$ are nonzero, even at formal endpoints. Coincidence with a middle label fixes $a$ once the middle variables are fixed. First and middle positions use independent variables.
+
+On the replacement walks the physical positions are $b,b+\Delta,-c,-c-\Delta$, with matching middle label $c-b$. A coincidence with this middle label requires
+\[
+            c=2b\ \text{or}\ 2b+\Delta,\qquad
+            \text{or}\qquad b=2c\ \text{or}\ 2c+\Delta .
+\]
+In odd order this costs a free variable since at least one endpoint of the step is free. In the binary case it would force a physical position to be zero. Equalities across different steps with an unshared free variable cost that variable. If a middle label uses one fixed endpoint and its only free variable is a position being compared, the displayed same-step tests already cover that comparison. First and last position collisions also cost a variable or concern old endpoints already distinct. At length $l$ internal collisions cost $O_\eps(n^{l-2})$ walks, as does each specified old label. Avoiding $o(n)$ such labels costs $o(n^{l-1})$ walks in all. This proves (X), and Theorem~\ref{gen} completes the proof.
+\end{proof}
+\secx{Scope and prior results}
+The starting point is the random Hall--Paige theorem of M\"uyesser and Pokrovskiy \cite{mp}. Their random theorem has a deterministic consequence for near-full lists, and their Section 7.4 asks in particular for an asymptotic answer for cyclic groups. Theorem~\ref{main} concerns prescribed lists in all three parts. Leaving the third list free, prescribing a multiset of displacements with freedom to choose the rows and columns, or partitioning a single zero-sum set as in \cite{zy} gives different problems.
+
+\head{Overlap}
+The Cinna Davis project \cite{davis} obtains simultaneous vertex and local cell deletion tolerance $10^{-8}n$ in odd abelian tables and packing by iteration. Thus even a positive linear simultaneous allowance in this setting has precedent. Our local constant for $p\ge5$ may be smaller. Our contribution there is the sharp leading list density, with local resilience throughout the range above it. Li and Feng \cite{li,block} treat near-full abelian lists with Fourier conditions and blockers of small total size. Wang \cite{wang} counts transversals in a random-list perturbation model; at sampling probability one this includes a near-full range without cell bans, where Wang gives a more precise error bound for the log count of single transversals. Eberhard, Manners and Mrazovi\'c \cite{emm,emmq} give much finer counts for full tables and quasirandom Latin squares. Tang and Zhao \cite{tz} count near-spanning matchings. The one-class formula here has the entropy form studied in Dirac hypergraphs by Kwan, Safavi and Wang \cite{ksw}. The present three-graphs have degrees of order $n$ and codegrees at most one, outside the dense degree hypotheses of their Theorem 1.7.
+
+\head{Dependence on the resolution literature}
+Vine \cite{vine} gives decompositions, counts and bounded prescriptions on full group tables. Vine's companion \cite{vinetwo} supplies the criterion used in Section~\ref{regular}, and the correction and greedy results used in Sections~\ref{schedule}--\ref{sample}. The resolution entropy upper bound goes back to \cite{bds}. We claim no new general resolution algorithm. In the regular case the work here is to verify the inputs despite whole missing cosets and adversarial cell bans. In the irregular case the temporary classes and sampling are needed for the proof given here. The criterion of Hou and Zhang \cite{hz} also concerns regular systems. Its condition (H4) requires exchanges between individual vertices, obstructed for two distinct images in the same part since all edges have label sum zero.
+
+\head{Limits}
+The odd-order argument uses the odd order theorem and, in the nonabelian product step, the structure theorem of DeVos as stated in \cite{devos}. In the abelian case Kneser's theorem suffices there. For $p=2,3$ the rank and walk estimates use only intersections. The arithmetic removal input makes some constants extremely small. Nothing here settles the finite critical window, the optimal local damage allowance, exact packing at fractional capacity for irregular tables, or the individual threshold in general for even groups lacking quotients of orders two and three and having bounded nontrivial representation degree.
+
+\section*{Role of AI}
+AI assisted the derivations, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{mp} A. M\"uyesser and A. Pokrovskiy. \href{https://doi.org/10.1007/s00222-025-01328-x}{A random Hall-Paige conjecture}. \textit{Inventiones Mathematicae} (2025), Section 7.4, Problems 7.3 and 7.4.
+\bibitem{kneser} M. DeVos. \href{https://arxiv.org/abs/1303.3539}{A short proof of Kneser's addition theorem for abelian groups}. arXiv:1303.3539 (2013).
+\bibitem{devos} M. DeVos. \href{https://arxiv.org/abs/1301.0096}{The structure of critical product sets}. arXiv:1301.0096, Corollary 1.3, definitions on pp.~12--14, Theorem 2.3 on pp.~24--25.
+\bibitem{removal} D. Kr\'a\v l', O. Serra and L. Vena. \href{https://arxiv.org/abs/0804.4847}{A combinatorial proof of the removal lemma for groups}. arXiv:0804.4847 (2008).
+\bibitem{zy} Y. Zhang and Y. Yang. \href{https://arxiv.org/abs/2606.13764}{The least non-partitionable zero-sum subset for zero-sum triples in finite abelian groups}. arXiv:2606.13764 (2026).
+\bibitem{davis} C. Davis project (OpenAI Codex). \href{https://itsdavis.com/solved-conjectures/results/ryser-latin-square/resilience/}{Transversals after local deletions from odd abelian group tables}. Online note, 14 Dec 2026.
+\bibitem{vine} E. Vine. \href{https://hexagonmath.org/pdf/2612.08730v1}{Decompositions of group tables into transversals, and their chromatic number}. Hexagon 2612.08730v1 (2026).
+\bibitem{wang} Y. Wang. \href{https://zenodo.org/records/25264334}{Counting complete mappings between perturbed random subsets of a group}. Preprint (2026).
+\bibitem{li} D. Li and Z. Feng. \href{https://zenodo.org/records/25414077}{Effective near-full transversals in finite abelian groups}. Preprint (2026).
+\bibitem{block} D. Li and Z. Feng. \href{https://zenodo.org/records/25419516}{Minimum non-star blockers of transversals in abelian group tables}. Preprint (2026).
+\bibitem{ft} W. Feit and J. G. Thompson. \href{https://www.math.uni-bielefeld.de/~rehmann/DML/Planning/essen/feit-thompson.pdf}{Solvability of groups of odd order}. \textit{Pacific Journal of Mathematics} \textbf{13} (1963), 775--1029.
+\bibitem{gowers} W. T. Gowers. \href{https://arxiv.org/abs/0710.3877}{Quasirandom groups}. \textit{Combinatorics, Probability and Computing} \textbf{17} (2008), 363--387.
+\bibitem{vinetwo} E. Vine. \href{https://doi.org/10.5281/zenodo.25669021}{Counting resolutions of projective and affine geometries, and of triple systems with an abelian quotient}. Preprint (26 Dec 2026), Sections 2--6.
+\bibitem{hz} J. Hou and Y. Zhang. \href{https://arxiv.org/abs/2612.35504}{Resolutions of random designs and regular hypergraphs}. Preprint (2026).
+\bibitem{emm} S. Eberhard, F. Manners and R. Mrazovi\'c. \href{https://arxiv.org/abs/2003.01798}{An asymptotic for the Hall--Paige conjecture}. Preprint version (2020).
+\bibitem{emmq} S. Eberhard, F. Manners and R. Mrazovi\'c. \href{https://arxiv.org/abs/2209.02180}{Transversals in quasirandom Latin squares}. Preprint version (2022).
+\bibitem{tz} Y. Tang and Y. Zhao. \href{https://arxiv.org/abs/2609.11006}{Counting near-spanning matchings in Latin squares and Steiner triple systems}. Preprint (2026).
+\bibitem{ksw} M. Kwan, R. Safavi and Y. Wang. \href{https://mkwn.github.io/CPMDH.pdf}{Counting perfect matchings in Dirac hypergraphs}. Authors' manuscript, Theorem 1.7.
+\bibitem{bds} S. Boyadzhiyska, S. Das and T. Szab\'o. \href{https://doi.org/10.1007/s10623-020-00771-6}{Enumerating extensions of mutually orthogonal Latin squares}. \textit{Designs, Codes and Cryptography} \textbf{88} (2020), 2187--2206.
+\bibitem{cs} S. Cichacz and K. Suchan. \href{https://dmtcs.episciences.org/articles/10998/download}{Zero-sum partitions of Abelian groups of order $2^n$}. \textit{Discrete Mathematics and Theoretical Computer Science} (2023), Theorem 3.3.
+\end{thebibliography}
+\endgroup
+\end{document}

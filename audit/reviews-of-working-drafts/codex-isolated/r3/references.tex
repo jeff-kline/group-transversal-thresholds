@@ -1,0 +1,34 @@
+\secx{Scope and prior results}
+The starting point is the random Hall--Paige theorem of M\"uyesser and Pokrovskiy \cite{mp}. Its Section 7.4 asks in particular for an asymptotic answer for cyclic groups. Theorem~\ref{main} concerns prescribed lists in all three parts. Leaving the third list free, prescribing a multiset of displacements with freedom to choose the rows and columns, or partitioning a single zero-sum set as in \cite{zy} gives different problems.
+
+\head{Overlap}
+The Cinna Davis project \cite{davis} obtains simultaneous vertex and local cell deletion tolerance $10^{-8}n$ in odd abelian tables and packing by iteration. Thus even a positive linear simultaneous allowance in this setting has precedent. Our local constant for $p\ge5$ may be smaller. Our contribution there is the sharp leading list density, with local resilience throughout the range above it. Li and Feng \cite{li,block} treat near-full abelian lists with Fourier conditions and blockers of small total size. Wang \cite{wang} counts in a random-list perturbation model. Eberhard, Manners and Mrazovi\'c \cite{emm,emmq} give much finer counts for full tables and quasirandom Latin squares. Tang and Zhao \cite{tz} count near-spanning matchings. The one-class formula here has the entropy form studied in Dirac hypergraphs by Kwan, Safavi and Wang \cite{ksw}. The present three-graphs have degrees of order $n$ and codegrees at most one, outside the dense degree hypotheses of their Theorem 1.7.
+
+\head{Dependence on the resolution literature}
+Vine \cite{vine} gives decompositions, counts and bounded prescriptions on full group tables. Her companion \cite{vinetwo} supplies the criterion used in Section~\ref{regular}, and the correction and greedy results used in Sections~\ref{schedule}--\ref{sample}. The resolution entropy upper bound goes back to \cite{bds}. We claim no new general resolution algorithm. In the regular case the work here is to verify the inputs despite whole missing cosets and adversarial cell bans. In the irregular case the temporary classes and sampling are needed for the proof given here. The criterion of Hou and Zhang \cite{hz} also concerns regular systems. Its condition (H4) requires exchanges between individual vertices, obstructed for two distinct images in the same part since all edges have label sum zero.
+
+\head{Limits}
+The odd-order argument uses the odd order theorem and, in the nonabelian product step, the structure theorem of DeVos as stated in \cite{devos}. In the abelian case Kneser's theorem suffices there. For $p=2,3$ the rank and walk estimates use only intersections. The arithmetic removal input makes some constants extremely small. Nothing here settles the finite critical window, the optimal local damage allowance, exact packing at fractional capacity for irregular tables, or the individual threshold in general for even groups lacking quotients of orders two and three and having bounded nontrivial representation degree.
+
+\begin{thebibliography}{99}
+\bibitem{mp} A. M\"uyesser and A. Pokrovskiy. \href{https://doi.org/10.1007/s00222-025-01328-x}{A random Hall-Paige conjecture}. \textit{Inventiones Mathematicae} (2025), Section 7.4, Problems 7.3 and 7.4.
+\bibitem{kneser} M. DeVos. \href{https://arxiv.org/abs/1303.3539}{A short proof of Kneser's addition theorem for abelian groups}. arXiv:1303.3539 (2013).
+\bibitem{devos} M. DeVos. \href{https://arxiv.org/abs/1301.0096}{The structure of critical product sets}. arXiv:1301.0096, Corollary 1.3, definitions on pp.~12--14, Theorem 2.3 on pp.~24--25.
+\bibitem{removal} D. Kr\'a\v l', O. Serra and L. Vena. \href{https://arxiv.org/abs/0804.4847}{A combinatorial proof of the removal lemma for groups}. arXiv:0804.4847 (2008).
+\bibitem{zy} Y. Zhang and Y. Yang. \href{https://arxiv.org/abs/2606.13764}{The least non-partitionable zero-sum subset for zero-sum triples in finite abelian groups}. arXiv:2606.13764 (2026).
+\bibitem{davis} C. Davis project (OpenAI Codex). \href{https://itsdavis.com/solved-conjectures/results/ryser-latin-square/resilience/}{Transversals after local deletions from odd abelian group tables}. Online note, 14 Dec 2026.
+\bibitem{vine} E. Vine. \href{https://hexagonmath.org/pdf/2612.08730v1}{Decompositions of group tables into transversals, and their chromatic number}. Hexagon 2612.08730v1 (2026).
+\bibitem{wang} Y. Wang. \href{https://zenodo.org/records/25264334}{Counting complete mappings between perturbed random subsets of a group}. Preprint (2026).
+\bibitem{li} D. Li and Z. Feng. \href{https://zenodo.org/records/25414077}{Effective near-full transversals in finite abelian groups}. Preprint (2026).
+\bibitem{block} D. Li and Z. Feng. \href{https://zenodo.org/records/25419516}{Minimum non-star blockers of transversals in abelian group tables}. Preprint (2026).
+\bibitem{ft} W. Feit and J. G. Thompson. \href{https://www.math.uni-bielefeld.de/~rehmann/DML/Planning/essen/feit-thompson.pdf}{Solvability of groups of odd order}. \textit{Pacific Journal of Mathematics} \textbf{13} (1963), 775--1029.
+\bibitem{gowers} W. T. Gowers. \href{https://arxiv.org/abs/0710.3877}{Quasirandom groups}. \textit{Combinatorics, Probability and Computing} \textbf{17} (2008), 363--387.
+\bibitem{vinetwo} E. Vine. \href{https://doi.org/10.5281/zenodo.25669021}{Counting resolutions of projective and affine geometries, and of triple systems with an abelian quotient}. Preprint (26 Dec 2026), Sections 2--6.
+\bibitem{hz} J. Hou and Y. Zhang. \href{https://arxiv.org/abs/2612.35504}{Resolutions of random designs and regular hypergraphs}. Preprint (2026).
+\bibitem{emm} S. Eberhard, F. Manners and R. Mrazovi\'c. \href{https://arxiv.org/abs/2003.01798}{An asymptotic for the Hall--Paige conjecture}. Preprint version (2020).
+\bibitem{emmq} S. Eberhard, F. Manners and R. Mrazovi\'c. \href{https://arxiv.org/abs/2209.02180}{Transversals in quasirandom Latin squares}. Preprint version (2022).
+\bibitem{tz} Y. Tang and Y. Zhao. \href{https://arxiv.org/abs/2609.11006}{Counting near-spanning matchings in Latin squares and Steiner triple systems}. Preprint (2026).
+\bibitem{ksw} M. Kwan, R. Safavi and Y. Wang. \href{https://mkwn.github.io/CPMDH.pdf}{Counting perfect matchings in Dirac hypergraphs}. Authors' manuscript, Theorem 1.7.
+\bibitem{bds} S. Boyadzhiyska, S. Das and T. Szab\'o. \href{https://doi.org/10.1007/s10623-020-00771-6}{Enumerating extensions of mutually orthogonal Latin squares}. \textit{Designs, Codes and Cryptography} \textbf{88} (2020), 2187--2206.
+\bibitem{cs} S. Cichacz and K. Suchan. \href{https://dmtcs.episciences.org/articles/10998/download}{Zero-sum partitions of Abelian groups of order $2^n$}. \textit{Discrete Mathematics and Theoretical Computer Science} (2023), Theorem 3.3.
+\end{thebibliography}
