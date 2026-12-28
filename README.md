@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: v1.0.0 release candidate, December 28, 2026.** It has no DOI yet. Process-separated AI reviews have checked the proofs; no independent human expert has examined them, and this is not peer review. The [review record](audit/README.md) lists what each review covered and found. [Read the paper (PDF)](paper/main.pdf).
+**Status: version 1.0.0 admitted 2026-12-28.** Tag [`v1.0.0`](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911), all versions [10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 Choose one cell in each row and each column of a group's multiplication table so that every symbol appears once. The Hall–Paige theorem, conjectured in 1955, tells us which finite groups admit such a selection, called a transversal. [Müyesser and Pokrovskiy](https://doi.org/10.1007/s00222-025-01328-x) asked how many rows, columns and symbols we can erase and still guarantee one.
 
@@ -51,6 +51,10 @@ A fresh Codex examiner read the integrated proof of every numbered result in a s
 ## Paper
 
 The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](paper/main.tex) with `make paper`. [VERIFICATION.md](VERIFICATION.md) gives the build and the recorded hash.
+
+## Citation
+
+Jeffery Kline, *Sharp deletion thresholds for group multiplication tables*, version 1.0.0, 2026, [doi:10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911). All versions: [doi:10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 
