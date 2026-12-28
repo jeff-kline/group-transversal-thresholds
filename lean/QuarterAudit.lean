@@ -7,4 +7,8 @@ import Quarter
 #print axioms Quarter.lift_product
 #print axioms Quarter.repair
 #print axioms Quarter.from_deficit
+#print axioms Quarter.halves
+#print axioms Quarter.large_lists
+#print axioms Quarter.small_lists
+#print axioms Quarter.pair_obstruction
 #print axioms Quarter.quarter_obstruction

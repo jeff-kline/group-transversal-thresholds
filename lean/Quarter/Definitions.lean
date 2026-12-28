@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Restricted multiplication tables
@@ -7,6 +9,8 @@ Sections 1 and 2 of *Sharp deletion thresholds for group multiplication tables*.
 We take Z to consist of the actual symbols, so its inverse is the third list
 in the product-one notation of the paper. Each row x chooses column f x.
 -/
+@[expose] public section
+
 namespace Quarter
 universe u
 variable {G : Type u} [Group G]

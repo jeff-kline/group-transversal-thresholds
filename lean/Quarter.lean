@@ -1,2 +1,3 @@
-import Quarter.Repair
-import Quarter.Theorems
+module
+
+public import Quarter.Theorems

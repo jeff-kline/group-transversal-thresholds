@@ -1,6 +1,10 @@
-import Quarter.Parity
+module
+
+public import Quarter.Parity
 
 /-! Simultaneous repair in all abelian images. Elements are multiplied on the right. -/
+@[expose] public section
+
 namespace Quarter
 open scoped Classical
 universe u

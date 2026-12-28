@@ -1,6 +1,10 @@
-import Quarter.Definitions
+module
+
+public import Quarter.Definitions
 
 /-! The parity barrier from Section 1, for products in an arbitrary group. -/
+@[expose] public section
+
 namespace Quarter
 open scoped Classical
 universe u

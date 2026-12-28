@@ -1,15 +1,26 @@
-import Quarter.Definitions
+module
+
+public import Quarter.Construction
+public import Quarter.Two
+
+@[expose] public section
 
 namespace Quarter
 universe u
 variable {G : Type u} [Group G] [Fintype G]
 
-/-- Strengthened obstruction in Theorem 1 for groups with a subgroup
-of index two. No simplicity or commutativity assumption on G. -/
+/-- Lower-bound construction of Theorem 1 for a subgroup of index two,
+with no forbidden cells. This covers all sizes from 2 to ⌊(3k−3)/2⌋. -/
 theorem quarter_obstruction (H : Subgroup G) (hindex : H.index = 2)
     (k m : ℕ) (hn : Fintype.card G = 2 * k)
     (hm : 2 ≤ m) (hgap : 2 * m + 2 < 3 * k) :
     Obstruction G m := by
-  sorry
+  obtain ⟨E, O, he, ho, ein, out⟩ := halves H hindex hn
+  by_cases hs : m = 2
+  · subst m
+    exact pair_obstruction H (E := E) (O := O) (by omega) (by omega) ein out
+  by_cases hl : k ≤ m
+  · exact large_lists H he ho ein out hl hgap
+  · exact small_lists H he ho ein out (by omega) (by omega)
 
 end Quarter
