@@ -23,4 +23,4 @@ The primary object is a proof. The release has no numerical experiment or comput
 - Zenodo record 25730911: version DOI [10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911), all versions [10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). Title, creator, version v1.0.0, date, license GPL-3.0 and status match, and both DOIs resolve. DataCite registered the version DOI at 21:46 UTC.
 - The Zenodo file `jeff-kline/group-transversal-thresholds-v1.0.0.zip` (781780 bytes, MD5 ed3e53b9e31fee9750a0fa650d731dee, SHA-256 bbf9faebdbb5f39831a32b29fc8b53dd0d36dc8499bedb7f270c6474442ee021) is byte-identical to the GitHub `zipball/v1.0.0`, downloaded after the release.
 - `make verify` (102 entries) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 7df14633604ae83f513522f79cdd2fa32bfdaa4053b38febb2e36330593456c1).
-- Site entry: not yet made.
+- Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-group-transversal-thresholds), commit ae80579, deployed and read back on 28 December 2026, with the repository link and the version DOI.
