@@ -39,4 +39,9 @@ theorem transversal_compatible {X Y Z : Finset G} (ht : HasTransversal X Y Z) :
   rw [← reindex_product π hp, ← reindex_product π hf, ← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl (fun x _ => (map_mul π x (f x)).symm)
 
+/-- A single cell gives a transversal with its actual product as symbol. -/
+theorem singleton_transversal (x y : G) :
+    HasTransversal {x} {y} {x * y} := by
+  refine ⟨fun _ => y, ?_, ?_⟩ <;> simp only [Finset.coe_singleton, Set.bijOn_singleton]
+
 end Quarter

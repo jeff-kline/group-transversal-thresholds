@@ -62,24 +62,4 @@ theorem parity_bound (H : Subgroup G) {X Y Z : Finset G} (ht : HasTransversal X 
   · simp only [cost, ite_eq_right hx]
     split_ifs <;> omega
 
-/-- A translation carrying all k elements of H outside H cannot have its
-whole image in S if S contains fewer than k outside elements. -/
-theorem exit_large (H : Subgroup G) {E S : Finset G}
-    (he : ∀ x ∈ E, x ∈ H) (hs : E ⊆ S) (hlt : load H S < E.card)
-    (a : G) (ha : a ∉ H) : ∃ x ∈ S, x * a ∉ S := by
-  by_contra! hc
-  have hsub : E.image (fun x => x * a) ⊆ S := by
-    intro y hy
-    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
-    exact hc x (hs hx)
-  have hout : ∀ y ∈ E.image (fun x => x * a), y ∉ H := by
-    intro y hy
-    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
-    intro h
-    exact ha (by simpa using H.mul_mem (H.inv_mem (he x hx)) h)
-  have hle : load H (E.image (fun x => x * a)) ≤ load H S :=
-    Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => Nat.zero_le _)
-  rw [load_outside H hout, Finset.card_image_of_injective _ (fun _ _ e => mul_right_cancel e)] at hle
-  exact (Nat.not_le_of_lt hlt) hle
-
 end Quarter

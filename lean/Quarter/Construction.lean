@@ -31,11 +31,11 @@ theorem halves [Fintype G] (H : Subgroup G) (hindex : H.index = 2)
   exact (Finset.mem_sdiff.mp hx).2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
 
 /-- Dense regime. Inserting all even inputs and all odd outputs gives
-enough margin for two arbitrary changes of parity. -/
+a positive deficit. Above half size, start the repair at an odd input. -/
 theorem large_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     (he : E.card = k) (ho : O.card = k)
     (ein : ∀ x ∈ E, x ∈ H) (out : ∀ x ∈ O, x ∉ H)
-    (hm : k ≤ m) (hgap : 2 * m + 2 < 3 * k) : Obstruction G m := by
+    (hk : 3 ≤ k) (hm : k ≤ m) (hgap : 2 * m + 1 < 3 * k) : Obstruction G m := by
   obtain ⟨B, hb, hbc⟩ := Finset.exists_subset_card_eq (show m - k ≤ O.card by omega)
   obtain ⟨D, hd, hdc⟩ := Finset.exists_subset_card_eq (show m - k ≤ E.card by omega)
   have hdj : Disjoint E O := Finset.disjoint_left.mpr (fun _ hx hy => out _ hy (ein _ hx))
@@ -53,10 +53,13 @@ theorem large_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     rw [Finset.sum_union hOD]
     change load H O + load H D = _
     rw [load_outside H out, load_inside H (S := D) (fun x hx => ein x (hd hx)), ho, add_zero]
-  obtain ⟨b, hbO⟩ := Finset.card_pos.mp (show 0 < O.card by omega)
-  have mov : Movable H (E ∪ B) :=
-    exit_large H ein (S := E ∪ B) (fun _ hx => Finset.mem_union.mpr (Or.inl hx)) (by omega)
-  exact from_deficit (out b hbO) mov hS hZ (by omega)
+  by_cases hkm : k = m
+  · obtain ⟨x, hx⟩ := Finset.card_pos.mp (show 0 < (E ∪ B).card by omega)
+    exact from_deficit H hx hS hZ (by omega)
+  obtain ⟨x, hx⟩ := Finset.card_pos.mp (show 0 < B.card by omega)
+  have hmem : x ∈ E ∪ B := Finset.mem_union.mpr (Or.inr hx)
+  have hcost : cost H x = 1 := ite_eq_right (out x (hb hx))
+  exact from_deficit H hmem hS hZ (by omega)
 
 /-- Below half size, all inputs start inside H and all outputs outside. -/
 theorem small_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
@@ -68,13 +71,7 @@ theorem small_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
   have inside : ∀ x ∈ S, x ∈ H := fun x hx => ein x (hs hx)
   have hls := load_inside H inside
   have hlz : load H Z = m := (load_outside H (S := Z) (fun x hx => out x (hz hx))).trans hzc
-  obtain ⟨b, hb⟩ := Finset.card_pos.mp (show 0 < O.card by omega)
-  have mov : Movable H S := by
-    intro a ha
-    obtain ⟨x, hx⟩ := Finset.card_pos.mp (show 0 < S.card by omega)
-    refine ⟨x, hx, ?_⟩
-    intro hxa
-    exact ha (by simpa using H.mul_mem (H.inv_mem (inside x hx)) (inside _ hxa))
-  exact from_deficit (out b hb) mov hsc hzc (by omega)
+  obtain ⟨x, hx⟩ := Finset.card_pos.mp (show 0 < S.card by omega)
+  exact from_deficit H hx hsc hzc (by omega)
 
 end Quarter
