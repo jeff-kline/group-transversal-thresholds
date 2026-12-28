@@ -2,7 +2,7 @@
 
 **Current verdict: NOT YET ADMITTED.** Version 1.0.0 release candidate. Prepared 28 December 2026 by Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness and is not peer review.
 
-## Sharp density thresholds for transversals in group tables
+## Sharp deletion thresholds for group multiplication tables
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
@@ -14,6 +14,6 @@
 
 **Reach.** The same exchange and sampling argument gives Theorem 12, a packing law for labelled linear hypergraphs under four explicit hypotheses, and its application in Theorem 14: for large order, zero-sum sets of size divisible by three partition into lines in $\mathbb F_2^r$ (nonzero vectors, density at least $3/4+\varepsilon$) and into zero-sum triples in abelian groups of order coprime to six (density at least $\rho_p+\varepsilon$). Section 12 checks the hypotheses there.
 
-**Prose.** The author delegated the review of the title and abstract to a process-separated Claude review (28 December 2026). Its two rounds are in [audit/reviews/title-abstract-claude-r1.md](audit/reviews/title-abstract-claude-r1.md). No reader-facing text is recorded as approved by the author.
+**Prose.** The author approved, in dated entries kept with the release workspace: the title, the abstract (which is also the README introduction) and the rewritten Section 1, all on 28 December 2026. Earlier drafts went through process-separated Claude reviews and Codex checks, filed in [audit/reviews/](audit/reviews/).
 
 The primary object is a proof. The release has no numerical experiment or computer certificate. No independent human expert has examined the manuscript. The repository is a private GitHub repository, jeff-kline/group-transversal-thresholds, controlled by the author; it is not yet public.

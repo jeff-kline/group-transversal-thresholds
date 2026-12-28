@@ -1,0 +1,103 @@
+\secx{Introduction and results}
+Choose one cell in each row and each column of the multiplication table of a finite group so that every symbol appears exactly once. Such a selection is a transversal. Hall and Paige \cite{hp} conjectured in 1955 which finite groups have a complete mapping, equivalently a transversal of the whole multiplication table; the conjecture was proved by Wilcox \cite{wilcox}, Evans \cite{evans} and Bray et al.\ \cite{bray}.
+
+M\"uyesser and Pokrovskiy \cite[Section 7.4]{mp} ask how many entries one can delete from each of the three lists of rows, columns and symbols, in particular for cyclic groups. In other words, they ask how much of a table we can erase and still be sure of a transversal. A transversal also needs a sum condition: in an abelian group, the row and column labels kept must sum to the symbols kept.
+
+For addition modulo a large even integer $n$, the answer is one quarter. Erase the same number of rows, columns and symbols. Below one quarter by any fixed margin, the sum condition guarantees a transversal. Just above one quarter, some choices satisfy it but have no transversal.
+
+Parity explains the quarter. Keep $m$ entries of each list, with $m>n/2$. Use all even labels in the row and column lists, but all odd labels in the symbol list. Producing the $n/2$ odd symbols needs $n/2$ pairs of opposite parity, and the two lists together have only $2(m-n/2)$ odd inputs. Thus a transversal of these lists needs
+\[
+                    2(m-n/2)\ge n/2,\qquad m\ge 3n/4 .
+\]
+These cheapest choices need not satisfy the sum condition. Section~\ref{lower} repairs this with at most two changes, and for other primes it replaces parity by residue costs.
+
+The rest of this section sets up the problem for all groups, states the three main theorems, answers the deletion questions, shows which prime sets the threshold, counts collections of transversals, and outlines the proofs and their relation to earlier work.
+
+For a general group we test sums in the largest abelian quotient. Write $\pi:G\to A=G/G'$ for abelianization, with $A$ written additively, and take three lists $X_1,X_2,X_3\subseteq G$ of the same size $m$, tagging labels in different parts separately. A table edge is a triple $xyz=1$ in this order, and a perfect matching partitions all labels into edges. Inverting the third list gives the row, column and symbol formulation. We call the lists compatible if
+\[
+ \sum_{i=1}^3\sum_{x\in X_i}\pi(x)=0.
+\]
+Summing the edge equations shows that compatibility is necessary. Let $n=|G|>1$. In even order put $p=2$. In odd order let $p$ be the smallest prime divisor of $|A|$; here $A$ is nontrivial by the odd order theorem \cite{ft}. Define
+\[
+ \rho_p=\begin{cases}
+ 3/4 &p=2,3,\\
+ (2p+1)/(3p)&p\equiv1\pmod 3,\\
+ (2p+1)/(3p)-1/(3p^2)&p\ge5,\quad p\equiv2\pmod 3 .
+ \end{cases}
+\]
+So $\rho_p=3/4$ for $p=2,3$, and $\rho_p$ tends to $2/3$ as $p$ grows.
+
+Forbidden edges model the deletion of single cells. Let $\mathcal F$ be a set of forbidden table edges on the lists, and write $\Delta(\mathcal F)$ for the maximum number of them incident with any \emph{one} retained row, column or symbol. An edge outside $\mathcal F$ is allowed. We extend $\mathcal F$ by the empty set outside the lists.
+\begin{theorem}\label{main}
+For each $0<\eps<1/20$ there are $\beta=\beta(\eps)>0$ and $n_0(\eps)$ such that for every group of order $n\ge n_0(\eps)$ and every three compatible lists, the conditions
+\[
+ m\ge(\rho_p+\eps)n,\qquad \Delta(\mathcal F)\le\beta n
+\]
+guarantee a perfect matching of allowed edges. If $p=2$ or $3$, one may take $\beta=\eps/100$.
+
+If $G$ has a quotient of order $p$, or of order three in even order, then for every $2\le m\le\lfloor\rho_p n\rfloor-20$ there are compatible lists without a perfect matching even for $\mathcal F=\varnothing$.
+\end{theorem}
+\begin{theorem}[The half threshold]\label{half}
+For fixed $0<\eps<1/20$ there are $D_\eps,\beta>0$ such that the same guarantee holds for $m\ge(1/2+\eps)n$ if every nontrivial irreducible complex representation of $G$ has dimension at least $D_\eps$ and $n$ is sufficiently large. For every $2\le m\le\lfloor n/2\rfloor$ there are counterexamples without bans.
+\end{theorem}
+In Theorem~\ref{half} we take $D_\eps>1$, so that $G$ is perfect. For the lower bound, put $1$ in $X_1$ and take $X_3$ disjoint from $X_2^{-1}$: there is no sum constraint and no way to cover $1$.
+
+\head{The deletion questions}
+We return to the question of M\"uyesser and Pokrovskiy. When no entries are retained the empty matching works, and the case of one entry is automatic for abelian groups. We therefore look at the nontrivial sizes $m\ge2$, and at two quantities: the first size that always works, and the first size from which all sizes work. Both are
+\[
+                        \rho_p n+o(n)
+\]
+for cyclic groups, all abelian groups, every odd-order group and each even-order group with a quotient of order two or three. The corresponding deletion count is thus $(1-\rho_p)n+o(n)$. For the worst group of each order, use the smallest prime dividing $n$, since $\rho_p$ is nonincreasing along the primes and cyclic groups attain the bound. No finite monotonicity assumption is needed. For sequences with minimum nontrivial representation degree tending to infinity, the two sizes are $n/2+o(n)$.
+
+The prime that sets the threshold need not be the smallest prime dividing $n$. For example, let $G=(\mathbb F_{125}^{\,j},+)\rtimes C_{31}$ with faithful scalar action. Each nonidentity scalar minus one is invertible, so $G'$ is the additive part. The smallest prime divisor of the order is $5$, but $p=31$. As $j$ grows the leading threshold is $21/31$ (about $67.74\%$), below the worst-case $18/25$ for this order.
+
+\head{Many transversals}
+Next we count families of cell-disjoint transversals. In either upper regime, write $V$ for the tagged lists and $H$ for the allowed cells. Any two distinct cells have at most one common vertex, and every vertex has degree at least $2m-n-\beta n$. Let $N_h$ count ordered packs of $h$ cell-disjoint perfect matchings, and write $C$ for the incidence map from cell weights to vertex sums. Define
+\[
+ K=\max\{s:Cx=s\mathbf 1,\ 0\le x\le1\},\quad
+ B(h)=\max_{\substack{Cx=h\mathbf 1\\0\le x\le1}}\ \sum_{e\in H} H_2(x_e),
+\]
+where $H_2(x)=-x\log x-(1-x)\log(1-x)$, logs are natural and $0\log0=0$. Every pack marks a feasible set of cells for the first program.
+\begin{theorem}[Counting packs]\label{packs}
+In either upper regime on compatible lists, $K\ge c_\eps n$. For fixed $0<\xi<1$, uniformly for integers $1\le h\le(1-\xi)K$,
+\[
+              \log N_h=hm(\log h-3)+B(h)+o(hn).
+\]
+In particular the maximum pack size is $(1-o(1))K$. If $H$ is $d$-regular, then $K=d$ and the formula holds also at $h=d$, with $B(d)=0$.
+\end{theorem}
+The two terms have separate meanings. We first choose the occupied cells and then color them by the matching that uses them. The entropy program measures the first choice, while the term $hm(\log h-3)$ accounts for assigning the colors under three simultaneous constraints in the linear range. For a single matching we give the equivalent formula in Section~\ref{small}.
+
+The upper regimes use the same $\beta$ throughout. For example, at density $76\%$ in even order one can ban $n/10{,}000$ cells per label. With no initial bans one may iterate Theorem~\ref{main} to obtain more than $n/10{,}000$ disjoint transversals, and Theorem~\ref{packs} gives the asymptotic optimum. On the full compatible table, concavity shows that the constant vector $h/n$ optimizes $B(h)$.
+
+We can also complete partial transversals. In a $d$-regular compatible table as above, fix disjoint partial transversals $F_i$, $1\le i\le d$. If each has bounded size and each vertex belongs to boundedly many, they extend simultaneously to a partition of $H$ into perfect matchings, with $\log$ count $md(\log d-3+o(1))$. Also, whenever the full lists are compatible, \emph{any} collection of at most $\beta n$ disjoint whole transversals in the full table extends to a decomposition, because after their deletion the residual table is regular and the deletions meet the local bound. So linearly many entire classes may be prescribed. In the full table such a decomposition labels the cells by a Latin square orthogonal to the table.
+
+\head{Proofs and earlier work}
+The arithmetic obstruction prices residues in a prime quotient. For sufficiency we sort labels by a dual functional. A structural theorem of DeVos and a coprimality argument show that only one subgroup index can obstruct the relevant prefixes, and we correlate the three ranks for that index. This gives a fractional matching with controlled weights on every sufficiently large sublist. At the half threshold we replace the subgroup argument by mixing, both for ranks and for two kinds of walks. The walks implement formal group identities with auxiliary labels inside the lists.
+
+For the integral step we use Vine's resolution method \cite{vine,vinetwo}. Once we establish a bounded incidence inverse and distributed exchanges, the regular assertion and bounded prescriptions follow from Vine's abstract criterion. For irregular tables the degrees need not be close to a common value, so we add temporary classes to balance errors and sample the occupied cells using adjusted assignment weights. This yields both terms in the counting formula. We derive the range down to a single transversal by projection and a separate entropy bound. Thus the upper bounds in Theorems~\ref{main} and \ref{half} follow from Theorem~\ref{packs} for $h=1$ without using the regular case.
+
+As for dependencies, the nonabelian odd-order case with $p\ge5$ invokes DeVos's critical-product classification \cite{devos}. In the proof presented here, even the single-matching assertion uses the correction and greedy arguments of Vine's companion preprint \cite{vinetwo}. Section~\ref{schedule} explains which steps remain valid without regularity. Theorem~\ref{gen} requires all four hypotheses stated there; in particular it makes no general assertion about difference matrices.
+
+The group-specific inputs to the general result are proved here. The table below shows where this paper advances earlier work, and distinguishes these inputs from the resolution results we invoke directly.
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.435\textwidth}@{\hspace{.04\textwidth}}p{.515\textwidth}@{}}
+\toprule
+\textbf{Precedent} & \textbf{Contribution here}\\
+\midrule
+M\"uyesser--Pokrovskiy \cite{mp}. Random lists and deletion questions. &
+A sharp leading density for worst-case lists, including the cyclic asymptotic.\\[4pt]
+Davis project \cite{davis}. Simultaneous small linear local deletions in odd abelian tables. &
+Arbitrary groups above the stated densities. Local resilience persists down to any fixed slack.\\[4pt]
+Vine \cite{vine,vinetwo}. Bounded gaps in group tables and an abstract criterion for resolutions. &
+Verification on damaged lists. Temporary classes and sampling for irregular packs in Theorem~\ref{gen}.\\[4pt]
+Eberhard--Manners--Mrazovi\'c \cite{emm,emmq}. Precise full-table counts. &
+An entropy formula on restricted lists from one transversal through the linear range.\\[4pt]
+Cichacz--Suchan \cite{cs}. Zero-sum partitions of all nonzero elements in noncyclic abelian 2-groups. &
+Arbitrary dense zero-sum subsets in binary geometry, including a sharp barrier.\\[4pt]
+Zhang--Yang \cite{zy}. Smallest zero-sum sets failing to partition. &
+Upper and lower density bounds at the large-set end for two families in Theorem~\ref{lines-thm}.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}

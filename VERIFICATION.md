@@ -14,4 +14,4 @@ The nonabelian odd-order case with $p\ge5$ uses Theorem 2.3 and Corollary 1.3 of
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex`, `glyphtounicode.tex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021).
 
-SHA-256 of `paper/main.pdf`: `aefe055eeabc64cc85c37a09f97d348a1ee76cfa50cf6f8cfbd3e3d1246bc2d4`
+SHA-256 of `paper/main.pdf`: `7df14633604ae83f513522f79cdd2fa32bfdaa4053b38febb2e36330593456c1`

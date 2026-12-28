@@ -22,8 +22,12 @@ Codex's own summary of these reviews, as delivered with the frozen sources, is `
 | `reviews/codex-C4-computations.md` | Codex, informed | whether any claim depends on the project's exploratory programs | none does | the programs are not part of the release |
 | `reviews/codex-C5-front-equivalence.md` | Codex, informed | sentence-by-sentence claims equivalence of the rewritten Section 1 (`inputs/front-before-rewrite.tex` → `inputs/front-after-rewrite-writer.tex`) | no sentence changes a claim | two optional clarifications applied ("the upper bounds in Theorems 1 and 2"; "the deletions meet the local bound") |
 | `reviews/codex-C2-ledger.md` | Codex, informed | coverage ledger summarized above | — | basis of this record |
+| `reviews/records-claims-claude-r1.md` | cold Claude (Sonnet) reviewer, two rounds | claims consistency of README, ADMISSION, VERIFICATION and this record against the paper | PASS WITH FIXES, both rounds | all required fixes applied (hypotheses in the README bullets, credit to Müyesser–Pokrovskiy's near-full consequence, review counts, Cichacz–Suchan scope) |
+| `reviews/abstract-v8-claude-check.md`, `reviews/codex-C7-merged-abstract.md` | cold Claude reviewer; Codex, informed | the shortened abstract (`inputs/abstract-merged-v8.tex`, v9), the title, and the Hall–Paige references | PASS WITH FIXES; references confirmed against the journals | fixes applied in v10 (`inputs/abstract-v10.tex`), which the author approved |
+| `reviews/codex-C8-intro-equivalence.md` | Codex, informed | claims equivalence of the second rewrite of Section 1 (`inputs/intro-before-v2.tex` → `inputs/intro-after-v2-writer.tex`) | PASS after recheck | four fixes applied (scope of the parity repair, $n/2<m\le\lfloor3n/4\rfloor-20$; kept-list transversal defined; "fraction of each list" twice); the author approved Section 1 |
+| `reviews/final-prose-claude-check.md` | cold Claude (Sonnet) reviewer | abstract v10, the rewritten Section 1 and the README | PASS WITH FIXES (records only) | hashes refreshed; approvals recorded in ADMISSION; $\rho_p$ and $K$ defined in the README |
 
-The rewrite of Section 1 was made by a fresh Claude writer under fixed constraints: theorem statements, displays, the table and every `\ref`, `\cite` and `\label` byte-identical, which was checked mechanically.
+Section 1 was rewritten twice by fresh Claude writers under fixed constraints: theorem statements, displays, the table and every `\ref`, `\cite` and `\label` byte-identical, which was checked mechanically.
 
 ## What no review has covered
 
