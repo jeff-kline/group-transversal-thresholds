@@ -1,6 +1,6 @@
 module
 
-public import Quarter.Parity
+public import Quarter.Weight
 
 /-! Size two in Section 2. Use disjoint columns and symbols to isolate row 1. -/
 @[expose] public section
@@ -10,10 +10,11 @@ open scoped Classical
 universe u
 variable {G : Type u} [Group G]
 
-theorem pair_obstruction (H : Subgroup G) (hi : H.index = 2) {E O : Finset G}
+theorem pair_obstruction (c : G → ℕ) {K : ℕ} (cap : ∀ x, c x ≤ K)
+    (hp : 0 < K) (hzero : c 1 = 0) {E O : Finset G}
     (he : 3 ≤ E.card) (ho : 2 ≤ O.card)
-    (ein : ∀ x ∈ E, x ∈ H) (out : ∀ x ∈ O, x ∉ H) :
-    ParityObstruction H 2 := by
+    (ein : ∀ x ∈ E, c x = 0) (out : ∀ x ∈ O, c x = K) :
+    WeightObstruction c 2 := by
   obtain ⟨a, ha, b, hb, hab⟩ := Finset.one_lt_card.mp (show 1 < O.card by omega)
   have hex : ∃ h ∈ E, h ∉ ({1, a * b} : Finset G) := by
     by_contra! hf
@@ -42,15 +43,12 @@ theorem pair_obstruction (H : Subgroup G) (hi : H.index = 2) {E O : Finset G}
       Finset.prod_insert (show a ∉ ({b} : Finset G) by simp [hab]),
       Finset.prod_singleton, map_one, one_mul]
     rw [← map_mul, hr, map_mul]
-  · have habH : a * b ∈ H := (Subgroup.mul_mem_iff_of_index_two hi).mpr
-      ⟨fun h => (out a ha h).elim, fun h => (out b hb h).elim⟩
-    have hrH : r ∈ H := H.mul_mem habH (H.inv_mem (ein h hh))
-    unfold load
+  · unfold mass
     rw [Finset.sum_insert (show 1 ∉ ({r} : Finset G) by simp [hr1]),
       Finset.sum_insert (show 1 ∉ ({h} : Finset G) by simp [h1]),
       Finset.sum_insert (show a ∉ ({b} : Finset G) by simp [hab])]
-    simp only [Finset.sum_singleton, cost, ite_eq_left H.one_mem, ite_eq_left hrH,
-      ite_eq_left (ein h hh), ite_eq_right (out a ha), ite_eq_right (out b hb)]
-    decide
+    simp only [Finset.sum_singleton, hzero, ein h hh, out a ha, out b hb]
+    have hrle := cap r
+    omega
 
 end Quarter

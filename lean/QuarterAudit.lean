@@ -1,9 +1,11 @@
 import Quarter
 
 #print axioms Quarter.ParityObstruction.obstruction
+#print axioms Quarter.WeightObstruction.obstruction
 #print axioms Quarter.adjust_one
 #print axioms Quarter.compatible_iff_abelianization
 #print axioms Quarter.compatible_parity
+#print axioms Quarter.cost_le
 #print axioms Quarter.cyclic_100
 #print axioms Quarter.even_cyclic
 #print axioms Quarter.from_deficit
@@ -14,6 +16,7 @@ import Quarter
 #print axioms Quarter.load_le_card
 #print axioms Quarter.load_outside
 #print axioms Quarter.load_range
+#print axioms Quarter.mass_bound
 #print axioms Quarter.pair_obstruction
 #print axioms Quarter.parity_bound
 #print axioms Quarter.parity_obstruction_iff
@@ -22,11 +25,18 @@ import Quarter
 #print axioms Quarter.quarter_parity_obstruction
 #print axioms Quarter.quarter_product_one
 #print axioms Quarter.quotient_obstruction
-#print axioms Quarter.reindex_load
+#print axioms Quarter.reindex_mass
 #print axioms Quarter.reindex_product
 #print axioms Quarter.repair
+#print axioms Quarter.residue_le
+#print axioms Quarter.residue_mul
 #print axioms Quarter.singleton_transversal
 #print axioms Quarter.small_lists
 #print axioms Quarter.split_correction
 #print axioms Quarter.table_of_counts
+#print axioms Quarter.three_fibres
+#print axioms Quarter.three_lists
+#print axioms Quarter.three_obstruction
+#print axioms Quarter.three_weight_obstruction
 #print axioms Quarter.transversal_compatible
+#print axioms Quarter.weighted_deficit

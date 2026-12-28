@@ -18,7 +18,9 @@ theorem quarter_parity_obstruction (H : Subgroup G) (hindex : H.index = 2)
   obtain ⟨E, O, he, ho, ein, out⟩ := halves H hindex hn
   by_cases hs : m = 2
   · subst m
-    exact pair_obstruction H hindex (E := E) (O := O) (by omega) (by omega) ein out
+    exact pair_obstruction (cost H) (cost_le H) (by decide) (ite_eq_left H.one_mem)
+      (E := E) (O := O) (by omega) (by omega)
+      (fun x hx => ite_eq_left (ein x hx)) (fun x hx => ite_eq_right (out x hx))
   by_cases hl : k ≤ m
   · exact large_lists H he ho ein out hk hl (by omega)
   · exact small_lists H he ho ein out (by omega) (by omega)

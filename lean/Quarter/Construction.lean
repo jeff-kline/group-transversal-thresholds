@@ -1,6 +1,7 @@
 module
 
 public import Quarter.Repair
+public import Quarter.Parity
 
 /-! Exact finite constructions for Theorem 1, order-two quotient branch. -/
 @[expose] public section
@@ -9,6 +10,11 @@ namespace Quarter
 open scoped Classical
 universe u
 variable {G : Type u} [Group G]
+
+theorem from_deficit (H : Subgroup G) {S Z : Finset G} {m : ℕ} {x : G}
+    (hx : x ∈ S) (hsm : S.card = m) (hzm : Z.card = m)
+    (hgap : 2 * load H S + 2 < load H Z + cost H x) : ParityObstruction H m :=
+  weighted_deficit (cost H) (cost_le H) hx hsm hzm hgap
 
 /-- Both parity classes have the claimed sizes. -/
 theorem halves [Fintype G] (H : Subgroup G) (hindex : H.index = 2)
