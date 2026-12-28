@@ -38,7 +38,7 @@ theorem large_lists (H : Subgroup G) {E O : Finset G} {k m : ℕ}
     (hm : k ≤ m) (hgap : 2 * m + 2 < 3 * k) : Obstruction G m := by
   obtain ⟨B, hb, hbc⟩ := Finset.exists_subset_card_eq (show m - k ≤ O.card by omega)
   obtain ⟨D, hd, hdc⟩ := Finset.exists_subset_card_eq (show m - k ≤ E.card by omega)
-  have hdj : Disjoint E O := Finset.disjoint_left.mpr (fun hx hy => out _ hy (ein _ hx))
+  have hdj : Disjoint E O := Finset.disjoint_left.mpr (fun _ hx hy => out _ hy (ein _ hx))
   have hEB : Disjoint E B := hdj.mono_right hb
   have hOD : Disjoint O D := hdj.symm.mono_right hd
   have hS : (E ∪ B).card = m := by rw [Finset.card_union_of_disjoint hEB]; omega
