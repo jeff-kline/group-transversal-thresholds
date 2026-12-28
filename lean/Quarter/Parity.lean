@@ -23,14 +23,14 @@ theorem load_outside (H : Subgroup G) {S : Finset G}
     _ = ∑ _x ∈ S, (1 : ℕ) := by
       apply Finset.sum_congr rfl
       intro x hx
-      exact if_neg (h x hx)
+      exact ite_eq_right (h x hx)
     _ = _ := by simp
 
 theorem load_inside (H : Subgroup G) {S : Finset G}
     (h : ∀ x ∈ S, x ∈ H) : load H S = 0 := by
   apply Finset.sum_eq_zero
   intro x hx
-  exact if_pos (h x hx)
+  exact ite_eq_left (h x hx)
 
 /-- Reindex a charge along either of the two bijections of a transversal. -/
 theorem reindex_load (H : Subgroup G) {X Y : Finset G} {f : G → G}
@@ -57,9 +57,9 @@ theorem parity_bound (H : Subgroup G) {X Y Z : Finset G} (ht : HasTransversal X 
   by_cases hx : x ∈ H
   · by_cases hy : f x ∈ H
     · simp [cost, hx, hy, H.mul_mem hx hy]
-    · simp only [cost, if_pos hx, if_neg hy]
+    · simp only [cost, ite_eq_left hx, ite_eq_right hy]
       split <;> omega
-  · simp only [cost, if_neg hx]
+  · simp only [cost, ite_eq_right hx]
     split_ifs <;> omega
 
 /-- A translation carrying all k elements of H outside H cannot have its
