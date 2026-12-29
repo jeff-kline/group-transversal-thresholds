@@ -4,13 +4,15 @@
 
 ## Version 1.1.0 (release candidate)
 
-29 December 2026. This version adds Lean 4 proofs of the second paragraph of Theorem 1 (compatible lists without a transversal), a sentence of the abstract that says so, and a credit to Grüttmüller (Discrete Applied Mathematics 138 (2004) 89–97) for the cyclic cases, with a dated correction. No theorem or proof in the paper changed.
+29 December 2026. This version adds Lean 4 proofs of the second paragraph of Theorem 1 (compatible lists without a transversal), a sentence of the abstract that says so, and a credit to Grüttmüller (Discrete Applied Mathematics 138 (2004) 89–97) for the cyclic cases, with a dated correction. No theorem or proof in the paper changed. The Lean code is the branch `lean` at commit de6cf55, merged into this version by commit 989044f.
+
+**Prose.** The author approved the new and changed sentences (the abstract sentence on Lean, the credit to Grüttmüller, the correction, the README's Lean table with the sentences under it, and the bullet in *What is new*) on 29 December 2026 (UTC), and approved three of them again after the first check changed them.
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
-| P1 · Prior work and credit | pending | The credit to Grüttmüller was found during our own review on 28 December 2026 and checked against his preprint (Rostock preprint 00/10, proof of Theorem 2.2) and the Crossref record of the printed paper. The rescan for this version is still to be done. |
-| A1 · Claims and evidence | pending | The comparison of the Lean statements with the paper and the check of every sentence about Lean are still to be done. |
-| R1 · Reproduction and archive | pending | CI run on the candidate commit, `make lean`, `make verify` and `make paper` on a clean extraction are still to be done. |
+| P1 · Prior work and credit | PASS, bounded | The credit to Grüttmüller was found during our own review on 28 December 2026 and checked against his preprint (Rostock preprint 00/10, proof of Theorem 2.2) and the Crossref record of the printed paper. [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026: no formalization of this question found, and no work that changes Theorem 1. The version makes no new claim of priority. |
+| A1 · Claims and evidence | PASS, AI-reviewed | [Check of the Lean statements and of every sentence about Lean](audit/lean-prose-check.md): two rounds by cold Claude agents; eight findings in the first round, all in prose or records and all fixed; the second round found the changes correct. Every tracked Lean file is compiled by the CI build (import-closure scan). The README table gives `yes` only for the second paragraph of Theorem 1. |
+| R1 · Reproduction and archive | pending | CI run [52414678782](https://github.com/jeff-kline/group-transversal-thresholds/actions/runs/52414678782) on 33d2222, the last commit to change `lean/`, passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `make verify` and `make paper` on a clean extraction of the candidate are still to be done. |
 
 ## Version 1.0.0: Sharp deletion thresholds for group multiplication tables
 

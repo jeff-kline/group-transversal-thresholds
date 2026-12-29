@@ -29,13 +29,22 @@ Codex's own summary of these reviews, as delivered with the frozen sources, is `
 
 Section 1 was rewritten twice by fresh Claude writers under fixed constraints: theorem statements, displays, the table and every `\ref`, `\cite` and `\label` byte-identical, which was checked mechanically.
 
+## Version 1.1.0 checks (29 December 2026, UTC)
+
+| File | Who | What it covered | Result | What was done |
+|---|---|---|---|---|
+| `reviews/lean-fidelity-claude-r1.md` | cold Claude (Opus) agent, read-only, fresh context | the Lean statements named in the README against Theorem 1 and Section 2; non-vacuity; every sentence about Lean; the table rows; the arithmetic of the credit to Grüttmüller | FIXES NEEDED: eight findings, all in prose or records; no Lean statement wrong | all eight fixed; see `lean-prose-check.md` |
+| `reviews/lean-prose-claude-r2.md` | cold Claude (Sonnet) agent, read-only | the eight changed sentences and the pinned axiom report | CLEAN | — |
+| `lean-prose-check.md` | coordinator | dispositions of both rounds | Verdict: CLEAN | — |
+| `P1-RESCAN-v1.1.md` | coordinator | short prior-work rescan; source check of Grüttmüller's construction | no change to the claims; credit added | — |
+
 ## What no review has covered
 
 - The clarifications in `codex-isolated/final.diff` (most recommended by the integrated examiner, the parity example added by the writer) were not read by the examiner in their final words.
 - The ledger mentions the working note `checks/DEPENDENCY.md`, an unexamined exploration of replacing two preprint inputs. It is outside the paper and not part of this release.
 - The release edits (title, abstract, Section 1 rewrite, the two clarifications above) were checked for claims, not by a new end-to-end proof reading.
 - No review reproved the cited results: the odd order theorem, DeVos's classification, the removal lemma, or Vine's two preprints. The use of the companion's correction and greedy arguments outside the regular setting, including for a single transversal, is a principal dependency.
-- No formal verification exists.
+- Lean proves only the second paragraph of Theorem 1 (with the larger ranges described in the README). The rest of the paper has no formal verification.
 
 ## Files kept as returned, and redactions
 

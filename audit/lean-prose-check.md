@@ -15,4 +15,6 @@
 
 Role of AI: its sentence on comparing the formal statements with the paper rests on this check and on Codex's check of the table rows.
 
-Verdict: pending (round 2 re-checks the changed sentences)
+**Round 2, 29 December 2026 (UTC).** A second cold Claude agent (Sonnet, read-only) checked the eight changed sentences at commit 44e8ddf against the Lean source and the paper, and the pinned axiom report (73 lines, standard axioms only). Report, as returned: [`reviews/lean-prose-claude-r2.md`](reviews/lean-prose-claude-r2.md). All MATCH. Its optional remark, that the list of ingredients under the table omits the quasirandom (representation-theoretic) input of Theorem 2, was not adopted: the sentence names the main ingredients and does not claim to be complete.
+
+Verdict: CLEAN
