@@ -1,8 +1,18 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 28 December 2026. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED for version 1.0.0**, 28 December 2026. Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## Sharp deletion thresholds for group multiplication tables
+## Version 1.1.0 (release candidate)
+
+29 December 2026. This version adds Lean 4 proofs of the second paragraph of Theorem 1 (compatible lists without a transversal), a sentence of the abstract that says so, and a credit to Grüttmüller (Discrete Applied Mathematics 138 (2004) 89–97) for the cyclic cases, with a dated correction. No theorem or proof in the paper changed.
+
+| Gate | Status | Evidence and limits |
+|---|---|---|
+| P1 · Prior work and credit | pending | The credit to Grüttmüller was found during our own review on 28 December 2026 and checked against his preprint (Rostock preprint 00/10, proof of Theorem 2.2) and the Crossref record of the printed paper. The rescan for this version is still to be done. |
+| A1 · Claims and evidence | pending | The comparison of the Lean statements with the paper and the check of every sentence about Lean are still to be done. |
+| R1 · Reproduction and archive | pending | CI run on the candidate commit, `make lean`, `make verify` and `make paper` on a clean extraction are still to be done. |
+
+## Version 1.0.0: Sharp deletion thresholds for group multiplication tables
 
 | Gate | Status | Evidence and limits |
 |---|---|---|

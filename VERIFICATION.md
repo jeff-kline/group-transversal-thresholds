@@ -14,6 +14,10 @@ The nonabelian odd-order case with $p\ge5$ uses Theorem 2.3 and Corollary 1.3 of
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex`, `glyphtounicode.tex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021).
 
-SHA-256 of `paper/main.pdf`: `3396cf16f6958ab26c70c5ad2224e9ad22eaeb663577721a0d4a2d56dae17a6d`
+SHA-256 of `paper/main.pdf` (version 1.1.0 candidate): `1b9f5773540f21d140f18fc215f9e2211c8d7e57d322fc23176daeb2f132f011`
 
-This living PDF differs from the tagged one only in its title block, which now shows the version, the DOI and the date of first release, in its running header ("Version 1.0.0" for "Release candidate 1.0.0"), and in its section "Release history". The tagged PDF has SHA-256 `7df14633604ae83f513522f79cdd2fa32bfdaa4053b38febb2e36330593456c1`, and `make paper` on the Zenodo archive reproduces it.
+Version 1.0.0: the tagged PDF has SHA-256 `7df14633604ae83f513522f79cdd2fa32bfdaa4053b38febb2e36330593456c1`, and `make paper` on its Zenodo archive reproduces it. The [release record](ADMISSION.md) gives the archive's details.
+
+## Formal proofs in Lean
+
+The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover. GitHub Actions builds them on every push that touches `lean/` ([workflow](.github/workflows/lean.yml)); the build fails on any warning, on `sorry`, `admit`, `native_decide` or a new axiom, and on any declaration listed in `lean/QuarterAudit.lean` whose axioms go beyond `propext`, `Classical.choice` and `Quot.sound`. [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt) is the axiom report of the CI run on the candidate commit. `make lean` rebuilds the files (it needs `elan` and downloads the Mathlib cache) and compares the report with that file.

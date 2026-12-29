@@ -6,7 +6,12 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate prepared 28 December 2026. This version has not been released or archived.
+- 1.1.0: release candidate prepared 29 December 2026. It adds Lean 4 proofs of the second paragraph of Theorem 1, one sentence of the abstract that says so, and the credit to Grüttmüller described below. No theorem or proof changed. This version has not been released or archived.
+- 1.0.0: released 28 December 2026, tag [`v1.0.0`](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.0.0), DOI [10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911).
+
+## 29 December 2026
+
+**Correcting the record.** Version 1.0.0 gave compatible lists without a transversal in the second paragraph of Theorem 1, and for cyclic groups described their sizes as reaching $\lfloor\rho_p n\rfloor-20$, without citing earlier work. Grüttmüller (Discrete Applied Mathematics 138 (2004) 89–97) had constructed partial transversals of the addition table of $\mathbb Z_n$, $n$ odd, that do not extend to a transversal. Their complements are compatible lists without a transversal for every $2\le m\le\lfloor(2n-2)/3\rfloor$, which for cyclic groups of prime order $p\ge5$ reaches $\lfloor\rho_p p\rfloor-1$. We found this during our own review on 28 December 2026; none was reported to us. We are correcting the record: the credit belongs to Grüttmüller for these cyclic cases, and version 1.1.0 cites his work in Section 13 and in the README. No theorem, proof or other claim changes. The tag v1.0.0 and its archive are unchanged.
 
 Corrections made before the first release are listed in the [review record](audit/README.md).
 
