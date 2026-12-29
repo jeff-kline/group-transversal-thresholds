@@ -80,9 +80,11 @@ The [review record](audit/README.md) identifies which proofs the AI examiners ch
 
 Jeffery Kline, *Sharp deletion thresholds for group multiplication tables*, version 1.1.0, 2026, [doi:10.5281/zenodo.25734231](https://doi.org/10.5281/zenodo.25734231). All versions: [doi:10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.10771](https://hexagonmath.org/abs/2612.10771) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-GPL-3.0-only; see [LICENSE](LICENSE).
+GPL-3.0-only; see [LICENSE](LICENSE). The paper itself (`paper/main.tex` and `paper/main.pdf`) is also available under CC BY 4.0.
 
 ## Correction (29 December 2026)
 
