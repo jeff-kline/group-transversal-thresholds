@@ -36,6 +36,7 @@ Section 1 was rewritten twice by fresh Claude writers under fixed constraints: t
 | `reviews/lean-fidelity-claude-r1.md` | cold Claude (Opus) agent, read-only, fresh context | the Lean statements named in the README against Theorem 1 and Section 2; non-vacuity; every sentence about Lean; the table rows; the arithmetic of the credit to Grüttmüller | FIXES NEEDED: eight findings, all in prose or records; no Lean statement wrong | all eight fixed; see `lean-prose-check.md` |
 | `reviews/lean-prose-claude-r2.md` | cold Claude (Sonnet) agent, read-only | the eight changed sentences and the pinned axiom report | CLEAN | — |
 | `lean-prose-check.md` | coordinator | dispositions of both rounds | Verdict: CLEAN | — |
+| `reviews/codex-C9-v1.1-credit-and-table.md` | Codex, informed (reply received after the tag) | the credit to Grüttmüller against his Theorem 2.2 proof, and the README Lean table rows, at 33d2222 and 99f0f53 | MATCH at the tagged commit; at 33d2222 the credit lacked $k\le n-2$, the same finding as the first Claude check, already fixed | — |
 | `P1-RESCAN-v1.1.md` | coordinator | short prior-work rescan; source check of Grüttmüller's construction | no change to the claims; credit added | — |
 
 ## What no review has covered
