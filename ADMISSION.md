@@ -1,8 +1,8 @@
 # Release record
 
-**Current verdict: ADMITTED for version 1.0.0**, 28 December 2026. Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED.** Version 1.1.0, 29 December 2026. Version 1.0.0 was admitted on 28 December 2026. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## Version 1.1.0 (release candidate)
+## Version 1.1.0
 
 29 December 2026. This version adds Lean 4 proofs of the second paragraph of Theorem 1 (compatible lists without a transversal), a sentence of the abstract that says so, and a credit to Grüttmüller (Discrete Applied Mathematics 138 (2004) 89–97) for the cyclic cases, with a dated correction. No theorem or proof in the paper changed. The Lean code is the branch `lean` at commit de6cf55, merged into this version by commit 989044f.
 
@@ -12,7 +12,14 @@
 |---|---|---|
 | P1 · Prior work and credit | PASS, bounded | The credit to Grüttmüller was found during our own review on 28 December 2026 and checked against his preprint (Rostock preprint 00/10, proof of Theorem 2.2) and the Crossref record of the printed paper. [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026: no formalization of this question found, and no work that changes Theorem 1. The version makes no new claim of priority. |
 | A1 · Claims and evidence | PASS, AI-reviewed | [Check of the Lean statements and of every sentence about Lean](audit/lean-prose-check.md): two rounds by cold Claude agents; eight findings in the first round, all in prose or records and all fixed; the second round found the changes correct. Every tracked Lean file is compiled by the CI build (import-closure scan). The README table gives `yes` only for the second paragraph of Theorem 1. |
-| R1 · Reproduction and archive | PASS | CI run [52414678782](https://github.com/jeff-kline/group-transversal-thresholds/actions/runs/52414678782) on 33d2222, the last commit to change `lean/`, passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `make verify` (146 entries) and `make paper` pass on a clean extraction of the candidate, and the rebuilt PDF is byte-identical to the committed one. `make lean` was not run on the author's laptop; the CI run is the same build. The archive is checked after the tag. |
+| R1 · Reproduction and archive | PASS | CI run [52414678782](https://github.com/jeff-kline/group-transversal-thresholds/actions/runs/52414678782) on 33d2222, the last commit to change `lean/`, passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). [Run 52416607975](https://github.com/jeff-kline/group-transversal-thresholds/actions/runs/52416607975) built the tagged commit 99f0f53 and gave the same axiom report. `make verify` (146 entries) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. `make lean` was not run on the author's laptop; the CI runs are the same build. Tag, archive and DOI: see Publication below. |
+
+**Publication.**
+- GitHub published v1.1.0 on 29 December 2026 at 00:28 UTC. The annotated tag `v1.1.0` (tag object f1775d5, tagger the author's GitHub noreply identity) points to commit 99f0f5396e90aba1e6568c9094476fc74cd3c3a1. [Release](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.1.0)
+- Zenodo record 25734231: version DOI [10.5281/zenodo.25734231](https://doi.org/10.5281/zenodo.25734231), registered 00:29 UTC, all versions [10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match.
+- The Zenodo file `jeff-kline/group-transversal-thresholds-v1.1.0.zip` (865952 bytes, MD5 867a94ccf869a11d96efa80f6edd0ccf, SHA-256 68fdf4050ccc8634fe0f9949222df8927923e39172378bcd05b190c77303be9e) is byte-identical to the GitHub `zipball/v1.1.0`.
+- `make verify` (146 entries) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 084b3c4dbd3ee281a411bf81d7d24a5c08b0b3abf60ebec8af6abe860a9618ec).
+- Site entry: switch of the DOI link to version 1.1.0 pending the author's approval.
 
 ## Version 1.0.0: Sharp deletion thresholds for group multiplication tables
 

@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.0 admitted 2026-12-28. Version 1.1.0, which adds proofs in Lean 4 and a credit to earlier work, is a release candidate and is not yet admitted.** Tag [`v1.0.0`](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911), all versions [10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
+**Status: version 1.1.0 admitted 2026-12-29.** Tag [`v1.1.0`](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.1.0), version DOI [10.5281/zenodo.25734231](https://doi.org/10.5281/zenodo.25734231), all versions [10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 Choose one cell in each row and each column of a group's multiplication table so that every symbol appears once. The Hall–Paige theorem, conjectured in 1955, tells us which finite groups admit such a selection, called a transversal. [Müyesser and Pokrovskiy](https://doi.org/10.1007/s00222-025-01328-x) asked how many rows, columns and symbols we can erase and still guarantee one.
 
@@ -78,7 +78,7 @@ The [review record](audit/README.md) identifies which proofs the AI examiners ch
 
 ## Citation
 
-Jeffery Kline, *Sharp deletion thresholds for group multiplication tables*, version 1.0.0, 2026, [doi:10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911). All versions: [doi:10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *Sharp deletion thresholds for group multiplication tables*, version 1.1.0, 2026, [doi:10.5281/zenodo.25734231](https://doi.org/10.5281/zenodo.25734231). All versions: [doi:10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

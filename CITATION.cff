@@ -3,6 +3,8 @@ message: "Please cite this work using the version information below."
 title: "Sharp deletion thresholds for group multiplication tables"
 type: software
 version: "1.1.0"
+date-released: 2026-12-29
+doi: "10.5281/zenodo.25734231"
 repository-code: "https://github.com/jeff-kline/group-transversal-thresholds"
 authors:
   - family-names: Kline
@@ -15,6 +17,9 @@ keywords:
   - group tables
   - hypergraph matchings
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25734231"
+    description: "Version 1.1.0"
   - type: doi
     value: "10.5281/zenodo.25730911"
     description: "Version 1.0.0"

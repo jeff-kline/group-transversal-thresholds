@@ -6,7 +6,7 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.1.0: release candidate prepared 29 December 2026. It adds Lean 4 proofs of the second paragraph of Theorem 1, one sentence of the abstract that says so, and the credit to Grüttmüller described below. No theorem or proof changed. This version has not been released or archived.
+- 1.1.0: admitted 29 December 2026; tag [`v1.1.0`](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.1.0) (commit 99f0f53), version DOI [10.5281/zenodo.25734231](https://doi.org/10.5281/zenodo.25734231). It adds Lean 4 proofs of the second paragraph of Theorem 1, one sentence of the abstract that says so, and the credit to Grüttmüller described below. No theorem or proof changed. The tagged copy calls itself a release candidate, and its PDF carries no DOI for version 1.1.0. The living copy shows the DOI and the release times.
 - 1.0.0: released 28 December 2026, tag [`v1.0.0`](https://github.com/jeff-kline/group-transversal-thresholds/releases/tag/v1.0.0), DOI [10.5281/zenodo.25730911](https://doi.org/10.5281/zenodo.25730911).
 
 ## 29 December 2026
