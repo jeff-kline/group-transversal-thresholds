@@ -19,7 +19,7 @@
 - Zenodo record 25734231: version DOI [10.5281/zenodo.25734231](https://doi.org/10.5281/zenodo.25734231), registered 00:29 UTC, all versions [10.5281/zenodo.25730910](https://doi.org/10.5281/zenodo.25730910). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match.
 - The Zenodo file `jeff-kline/group-transversal-thresholds-v1.1.0.zip` (865952 bytes, MD5 867a94ccf869a11d96efa80f6edd0ccf, SHA-256 68fdf4050ccc8634fe0f9949222df8927923e39172378bcd05b190c77303be9e) is byte-identical to the GitHub `zipball/v1.1.0`.
 - `make verify` (146 entries) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 084b3c4dbd3ee281a411bf81d7d24a5c08b0b3abf60ebec8af6abe860a9618ec).
-- Site entry: switch of the DOI link to version 1.1.0 pending the author's approval.
+- Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-group-transversal-thresholds), commit 64425be, deployed and read back on 29 December 2026: the DOI link points to version 1.1.0, a revision marker links to the corrections, and the blurb ends with a sentence on the Lean proofs that the author approved.
 
 ## Version 1.0.0: Sharp deletion thresholds for group multiplication tables
 
