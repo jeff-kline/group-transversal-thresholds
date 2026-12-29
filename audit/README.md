@@ -39,6 +39,8 @@ Section 1 was rewritten twice by fresh Claude writers under fixed constraints: t
 | `reviews/codex-C9-v1.1-credit-and-table.md` | Codex, informed (reply received after the tag) | the credit to Grüttmüller against his Theorem 2.2 proof, and the README Lean table rows, at 33d2222 and 99f0f53 | MATCH at the tagged commit; at 33d2222 the credit lacked $k\le n-2$, the same finding as the first Claude check, already fixed | — |
 | `P1-RESCAN-v1.1.md` | coordinator | short prior-work rescan; source check of Grüttmüller's construction | no change to the claims; credit added | — |
 
+The exchange between the two AI systems during the release and the Lean work is in [`inputs/exchange-release/`](inputs/exchange-release/): every post from number 024 ("Release program") on, in both directions, with local paths redacted as described below. The earlier posts are a private direction review of the author's research program and are not filed.
+
 ## What no review has covered
 
 - The clarifications in `codex-isolated/final.diff` (most recommended by the integrated examiner, the parity example added by the writer) were not read by the examiner in their final words.
